@@ -1,0 +1,5326 @@
+[
+ {
+  "cid": 119,
+  "label": "python_doctest_runner",
+  "size": 18,
+  "n_problems": 11,
+  "n_families": 4,
+  "families": [
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 17,
+   "wildbench": 1
+  },
+  "conditions": {
+   "unconstrained": 8,
+   "gap_forced": 10
+  },
+  "coverage": 0.4444444444444444,
+  "category": "verification_checking",
+  "example_names": [
+   "python_doctest_runner",
+   "run_python_doctests",
+   "doctest_validator",
+   "python_doctest_check",
+   "python_doctest_validator",
+   "python_static_lint"
+  ],
+  "example_desc": "Validates that Python docstring examples pass when executed. Specifically checks that >>> lines produce the expected output.",
+  "mean_dense_top": 0.7526404592725966,
+  "priority": 5.5220147773066675
+ },
+ {
+  "cid": 27,
+  "label": "execute_python_code",
+  "size": 131,
+  "n_problems": 49,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 31,
+   "wildchat": 5,
+   "code": 94,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 110,
+   "gap_forced": 21
+  },
+  "coverage": 0.8015267175572519,
+  "category": "code_execution",
+  "example_names": [
+   "execute_python_code",
+   "python_interpreter",
+   "python_code_executor",
+   "code_executor",
+   "execute_python",
+   "python_code_execution"
+  ],
+  "example_desc": "Performs static analysis on Python code to detect syntax errors, undefined variables, type mismatches, logic errors, and code quality issues. Returns a structured list of all problems found with line numbers, severity, and suggested fixes.",
+  "mean_dense_top": 0.7943462952402712,
+  "priority": 5.435024328152081
+ },
+ {
+  "cid": 141,
+  "label": "filter_positive_numbers",
+  "size": 16,
+  "n_problems": 7,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 16
+  },
+  "conditions": {
+   "gap_forced": 15,
+   "unconstrained": 1
+  },
+  "coverage": 0.625,
+  "category": "computation",
+  "example_names": [
+   "filter_positive_numbers",
+   "filter_by_index_and_value",
+   "filter_list_by_conditions",
+   "filter_list_by_index_and_predicate",
+   "filter_numbers_by_digit_property",
+   "filter_odd_numbers"
+  ],
+  "example_desc": "Takes a list of integers and returns elements that satisfy two conditions: the value matches a parity filter (odd/even) AND the index matches a position filter (odd/even index). Used to extract specific elements based on both their value and their position in the list.",
+  "mean_dense_top": 0.7486141622066498,
+  "priority": 4.67874346877963
+ },
+ {
+  "cid": 57,
+  "label": "bracket_validator",
+  "size": 16,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 16
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 7
+  },
+  "coverage": 0.3125,
+  "category": "verification_checking",
+  "example_names": [
+   "bracket_validator",
+   "bracket_balance_checker",
+   "bracket_balance_validator",
+   "bracket_sequence_analyzer",
+   "bracket_sequence_validator",
+   "bracket_structure_analyzer"
+  ],
+  "example_desc": "Determines if a string containing brackets has balanced pairs (e.g., every '(' has a matching ')'). It uses a counter or stack approach to track opening and closing brackets. Call this when you need to validate nesting structures in code, expressions, or text.",
+  "mean_dense_top": 0.6699314340949059,
+  "priority": 4.531775690755952
+ },
+ {
+  "cid": 74,
+  "label": "substring_checker",
+  "size": 9,
+  "n_problems": 2,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 9
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 3
+  },
+  "coverage": 0.4444444444444444,
+  "category": "computation",
+  "example_names": [
+   "substring_checker",
+   "check_cyclic_substring",
+   "cyclic_rotation_substring_check",
+   "is_substring",
+   "kmp_substring_search",
+   "regex_full_match"
+  ],
+  "example_desc": "Determines if a pattern string or any of its cyclic rotations appear as a substring within a larger text string. It's a specialized function for this specific pattern-matching problem.",
+  "mean_dense_top": 0.7471616135703193,
+  "priority": 4.272381122598205
+ },
+ {
+  "cid": 80,
+  "label": "find_common_elements",
+  "size": 19,
+  "n_problems": 5,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 2,
+   "agentic": 8,
+   "math": 9
+  },
+  "conditions": {
+   "gap_forced": 10,
+   "unconstrained": 9
+  },
+  "coverage": 0.631578947368421,
+  "category": "computation",
+  "example_names": [
+   "find_common_elements",
+   "inclusion_exclusion_solver",
+   "solve_set_inclusion_exclusion",
+   "check_value_exists_in_collection",
+   "collections.query_collection",
+   "compute_set_intersection"
+  ],
+  "example_desc": "Checks whether a specific value exists within a collection (list, set, or array). Returns a boolean indicating presence or absence. This is useful for membership testing when searching for specific elements.",
+  "mean_dense_top": 0.7802237899679887,
+  "priority": 3.960731458293596
+ },
+ {
+  "cid": 106,
+  "label": "custom_round",
+  "size": 11,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 10,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 3,
+   "gap_forced": 8
+  },
+  "coverage": 0.5454545454545454,
+  "category": "computation",
+  "example_names": [
+   "custom_round",
+   "custom_rounding_logic",
+   "math_helpers.round_number",
+   "numeric_rounding",
+   "parse_and_round",
+   "parse_and_round_string"
+  ],
+  "example_desc": "Rounds a given number to the nearest integer. If the number is equidistant from two integers, it rounds away from zero.",
+  "mean_dense_top": 0.7482338601892645,
+  "priority": 2.996215332731208
+ },
+ {
+  "cid": 70,
+  "label": "check_all_below_threshold",
+  "size": 12,
+  "n_problems": 4,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 12
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 7
+  },
+  "coverage": 0.5833333333333334,
+  "category": "computation",
+  "example_names": [
+   "check_all_below_threshold",
+   "check_balance_below_threshold",
+   "compare_all_list_elements",
+   "cumulative_sum_checker",
+   "list_comparator",
+   "list_threshold_check"
+  ],
+  "example_desc": "This tool checks if all numbers in a given list are strictly less than a specified threshold. It should be called when you need to verify that every element in a numeric list meets a below-threshold condition. It performs a simple iteration and comparison, returning a boolean result.",
+  "mean_dense_top": 0.6955201973517736,
+  "priority": 2.6823965207235
+ },
+ {
+  "cid": 110,
+  "label": "dataframe_manipulator",
+  "size": 13,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 11,
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 7
+  },
+  "coverage": 0.6153846153846154,
+  "category": "computation",
+  "example_names": [
+   "dataframe_manipulator",
+   "dataframe_column_expand_merge",
+   "dataframe_column_to_row_mapper",
+   "dataframe_indexer",
+   "dataframe_insert_subset",
+   "execute_dataframe_transformation"
+  ],
+  "example_desc": "This tool merges a subset DataFrame (df_sub) into a target DataFrame (df) by expanding each column of df_sub to correspond to multiple rows in df, using configurable row indexing and column mapping. It handles cases where df_sub columns map to fixed row ranges in df, with support for custom start/en",
+  "mean_dense_top": 0.7386491023577176,
+  "priority": 2.535259127695637
+ },
+ {
+  "cid": 134,
+  "label": "monitor_command_execution",
+  "size": 7,
+  "n_problems": 2,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 7
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 4
+  },
+  "coverage": 0.5714285714285714,
+  "category": "verification_checking",
+  "example_names": [
+   "monitor_command_execution",
+   "file_integrity_monitor",
+   "file_progress_monitor",
+   "powershell_command_inspector",
+   "process_manager",
+   "process_monitor"
+  ],
+  "example_desc": "Monitor a file\u2019s size over time to confirm an ongoing operation (e.g., concatenation or copy) is making progress. Reports throughput, ETA to an expected size, and detects stalls based on quiescence thresholds. Useful for confirming that a command without console output is working.",
+  "mean_dense_top": 0.7632183517728534,
+  "priority": 2.354169190003092
+ },
+ {
+  "cid": 221,
+  "label": "quantum_confinement_energy_estimator",
+  "size": 6,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 6
+  },
+  "conditions": {
+   "unconstrained": 4,
+   "gap_forced": 2
+  },
+  "coverage": 0.3333333333333333,
+  "category": "computation",
+  "example_names": [
+   "quantum_confinement_energy_estimator",
+   "quantum_mechanics_estimator",
+   "quantum_uncertainty_calculator",
+   "quantum_uncertainty_kinetic",
+   "relativistic_confinement_energy",
+   "uncertainty_principle_calculator"
+  ],
+  "example_desc": "Given a confinement length scale, compute \u0394p via the Heisenberg uncertainty relation and estimate kinetic energy using either nonrelativistic or relativistic formulas. Use this to quickly assess energy scales for particles confined to small regions (e.g., nuclear dimensions) with consistent units an",
+  "mean_dense_top": 0.7281407316525778,
+  "priority": 2.310490601866485
+ },
+ {
+  "cid": 60,
+  "label": "center_of_mass_calculator",
+  "size": 37,
+  "n_problems": 6,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 31,
+   "wildchat": 5,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 13,
+   "gap_forced": 24
+  },
+  "coverage": 0.8378378378378378,
+  "category": "computation",
+  "example_names": [
+   "center_of_mass_calculator",
+   "physics_calculator",
+   "physics_center_of_mass_calculator",
+   "physics_momentum_calculator",
+   "calculate_final_state_by_com_conservation",
+   "calculate_system_center_of_mass"
+  ],
+  "example_desc": "Calculates the final positions of objects in a 1D system, assuming the system's total center of mass is conserved. This is useful for problems where objects move relative to each other without any net external forces acting on the system (e.g., a person walking on a boat in still water).",
+  "mean_dense_top": 0.783730555225063,
+  "priority": 2.208870980008734
+ },
+ {
+  "cid": 204,
+  "label": "ntstatus_decoder",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "anthropic",
+   "google",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 3
+  },
+  "conditions": {
+   "gap_forced": 3
+  },
+  "coverage": 0.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "ntstatus_decoder",
+   "ntstatus_error_decoder",
+   "windows_api_diagnostics.lookup_error_code"
+  ],
+  "example_desc": "Decodes NTSTATUS codes to their named constants, severity, facility, and human-readable descriptions. Optionally maps to Win32 error codes and provides common causes and remediation tips (e.g., privilege requirements for PROCESS_ALL_ACCESS). Use it after a failed native call to understand the exact ",
+  "mean_dense_top": 0.7286567290623983,
+  "priority": 2.0794415416798357
+ },
+ {
+  "cid": 177,
+  "label": "list_map",
+  "size": 7,
+  "n_problems": 3,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 7
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 1
+  },
+  "coverage": 0.7142857142857143,
+  "category": "computation",
+  "example_names": [
+   "list_map",
+   "list_mapper",
+   "list_processing.map_operation",
+   "list_transform",
+   "map_function_over_list",
+   "string_processor"
+  ],
+  "example_desc": "Applies a given unary function or operation to every element of a list and returns the new list with transformed elements. Used when you need to apply the same transformation to all items in a collection, such as adding a constant, converting types, or applying any element-wise operation.",
+  "mean_dense_top": 0.7670725839478629,
+  "priority": 1.980420515885558
+ },
+ {
+  "cid": 18,
+  "label": "algorithm_visualizer",
+  "size": 53,
+  "n_problems": 19,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 5,
+   "math": 25,
+   "code": 22,
+   "wildchat": 1
+  },
+  "conditions": {
+   "unconstrained": 21,
+   "gap_forced": 32
+  },
+  "coverage": 0.9056603773584906,
+  "category": "computation",
+  "example_names": [
+   "algorithm_visualizer",
+   "combinatorial_calculator",
+   "count_constrained_sequences",
+   "algorithm_tracer",
+   "analytic_geometry_optimizer",
+   "calendar_constraint_solver"
+  ],
+  "example_desc": "Traces execution of numerical algorithms step-by-step, showing intermediate values at each computation stage. Used to debug discrepancies between reference implementation and rewrite.",
+  "mean_dense_top": 0.8117036167180763,
+  "priority": 1.9783137655545218
+ },
+ {
+  "cid": 169,
+  "label": "inspect_native_windows_api",
+  "size": 6,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 6
+  },
+  "conditions": {
+   "unconstrained": 3,
+   "gap_forced": 3
+  },
+  "coverage": 0.5,
+  "category": "search_retrieval",
+  "example_names": [
+   "inspect_native_windows_api",
+   "nt_native_api_reference",
+   "windows_api_documentation_retriever",
+   "windows_api_reference",
+   "windows_native_api_validator",
+   "windows_sdk_symbol_reference"
+  ],
+  "example_desc": "\u67e5\u8be2\u6307\u5b9aWindows\u539f\u751fAPI\uff08\u5982NtOpenProcess\uff09\u5728\u7279\u5b9a\u7cfb\u7edf\u7248\u672c\u4e2d\u7684\u51c6\u786e\u51fd\u6570\u539f\u578b\u3001\u53c2\u6570\u7ed3\u6784\u548c\u8c03\u7528\u89c4\u8303\uff0c\u5305\u62ec\u6b63\u786e\u7684\u5934\u6587\u4ef6\u548c\u94fe\u63a5\u4f9d\u8d56\u3002",
+  "mean_dense_top": 0.7067758738994598,
+  "priority": 1.7328679513998633
+ },
+ {
+  "cid": 140,
+  "label": "filter_and_sum_list",
+  "size": 5,
+  "n_problems": 3,
+  "n_families": 3,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta"
+  ],
+  "corpora": {
+   "code": 5
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 2
+  },
+  "coverage": 0.6,
+  "category": "computation",
+  "example_names": [
+   "filter_and_sum_list",
+   "filter_list",
+   "filter_list_by_condition",
+   "list_filter",
+   "list_filter_sum"
+  ],
+  "example_desc": "Filters a list based on a given condition and sums the elements that satisfy the condition. It is used to sum the odd numbers at even positions.",
+  "mean_dense_top": 0.7004802703857422,
+  "priority": 1.6635532333438687
+ },
+ {
+  "cid": 244,
+  "label": "subarray_xor_odd_count",
+  "size": 5,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 5
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 2
+  },
+  "coverage": 0.2,
+  "category": "computation",
+  "example_names": [
+   "subarray_xor_odd_count",
+   "subarray_xor_parity_counter",
+   "xor_parity_subarray_counter",
+   "xor_popcount_odd_subarrays",
+   "xor_subarray_counter"
+  ],
+  "example_desc": "Computes the number of subarrays in a given array where the XOR of all elements has an odd number of set bits. It uses prefix XOR and efficient counting to handle large inputs within constraints. Call it for each test case when given array size and elements.",
+  "mean_dense_top": 0.5249591588973999,
+  "priority": 1.6635532333438687
+ },
+ {
+  "cid": 38,
+  "label": "oracle_bone_corpus_query",
+  "size": 12,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 12
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 7
+  },
+  "coverage": 0.75,
+  "category": "domain_specialist",
+  "example_names": [
+   "oracle_bone_corpus_query",
+   "archaeological_evidence_verifier",
+   "oracle_bone_database.lookup_inscription",
+   "oracle_bone_database.search_inscriptions",
+   "oracle_bone_inscription_corpus_query",
+   "oracle_bone_inscription_database"
+  ],
+  "example_desc": "Cross-references claims about ancient Chinese material culture against published excavation reports, museum catalogs, and oracle bone inscription databases. Verifies whether specific practices (deity figures, deity seats, divination confirmation) are attested in primary archaeological sources.",
+  "mean_dense_top": 0.7686252991358439,
+  "priority": 1.6479184330021643
+ },
+ {
+  "cid": 41,
+  "label": "digit_extractor",
+  "size": 64,
+  "n_problems": 19,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 44,
+   "wildbench": 9,
+   "agentic": 1,
+   "math": 10
+  },
+  "conditions": {
+   "gap_forced": 44,
+   "unconstrained": 20
+  },
+  "coverage": 0.921875,
+  "category": "computation",
+  "example_names": [
+   "digit_extractor",
+   "interval_intersection",
+   "interval_intersection_length",
+   "list_sum_calculator",
+   "modular_addition",
+   "sum_and_compare"
+  ],
+  "example_desc": "Performs a custom reduction over an array with maintained state. Takes an array, an initial state, and an operation description, applying the operation cumulatively to produce a final result. Supports early termination and complex state tracking.",
+  "mean_dense_top": 0.8269260795786977,
+  "priority": 1.6382910870998388
+ },
+ {
+  "cid": 39,
+  "label": "array_circular_shift_check",
+  "size": 13,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 13
+  },
+  "conditions": {
+   "unconstrained": 6,
+   "gap_forced": 7
+  },
+  "coverage": 0.6153846153846154,
+  "category": "computation",
+  "example_names": [
+   "array_circular_shift_check",
+   "array_rotation_checker",
+   "check_rotated_sorted_array",
+   "check_sorted_after_rotations",
+   "execute_rotation_test",
+   "find_rotation_break_point"
+  ],
+  "example_desc": "Checks if an array can be sorted in non-decreasing order by performing right circular shifts.",
+  "mean_dense_top": 0.6955365263498746,
+  "priority": 1.5995704166767966
+ },
+ {
+  "cid": 28,
+  "label": "analyze_pytorch_code_memory_profile",
+  "size": 21,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 21
+  },
+  "conditions": {
+   "unconstrained": 12,
+   "gap_forced": 9
+  },
+  "coverage": 0.7142857142857143,
+  "category": "code_execution",
+  "example_names": [
+   "analyze_pytorch_code_memory_profile",
+   "analyze_pytorch_memory_state",
+   "clear_pytorch_cuda_cache",
+   "cuda_allocator_config_optimizer",
+   "cuda_gpu_memory_inspector",
+   "cuda_memory_diagnostics"
+  ],
+  "example_desc": "Statically analyzes PyTorch code to identify memory-intensive operations, model architecture issues, and data loading patterns that contribute to high memory usage. Provides line-by-line memory estimates and flags common memory pitfalls. Call this with the user's training script or model definition ",
+  "mean_dense_top": 0.7249229436828977,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 45,
+  "label": "australian_theater_context",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "moonshot",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 3
+  },
+  "conditions": {
+   "gap_forced": 2,
+   "unconstrained": 1
+  },
+  "coverage": 0.3333333333333333,
+  "category": "domain_specialist",
+  "example_names": [
+   "australian_theater_context",
+   "australian_theatre_analysis",
+   "get_historical_context"
+  ],
+  "example_desc": "Provides information about Australian plays, playwrights, and cultural contexts, particularly focusing on Indigenous representation and themes. Call this when analyzing works by Aboriginal playwrights or plays dealing with Indigenous issues.",
+  "mean_dense_top": 0.7702994147936503,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 128,
+  "label": "execute_windows_c_code",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "google",
+   "moonshot",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 3
+  },
+  "conditions": {
+   "unconstrained": 3
+  },
+  "coverage": 0.3333333333333333,
+  "category": "code_execution",
+  "example_names": [
+   "execute_windows_c_code",
+   "windows_sandbox_executor"
+  ],
+  "example_desc": "Compiles and executes a given C/C++ code snippet in a sandboxed Windows environment. It returns the standard output, standard error, and exit code, which is essential for debugging Windows API calls and understanding runtime behavior.",
+  "mean_dense_top": 0.71166463692983,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 2,
+  "label": "abs_controller_designer",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "moonshot"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 0.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "abs_controller_designer",
+   "design_abs_control_cycle"
+  ],
+  "example_desc": "Implements and validates ABS control algorithms including threshold-based cycling, PID slip regulation, and modern sliding-mode controllers. Generates controller logic that can be integrated into Simulink/MATLAB simulations with tunable parameters for slip target, pressure modulation rates, and valv",
+  "mean_dense_top": 0.6004153192043304,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 95,
+  "label": "consumer_grievance_escalate_to_authority",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "google"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 0.0,
+  "category": "communication",
+  "example_names": [
+   "consumer_grievance_escalate_to_authority",
+   "consumer_protection.file_complaint"
+  ],
+  "example_desc": "Submits a formal escalation of a consumer complaint to a designated regulatory authority (e.g., consumer court, e-commerce ombudsman) with provided evidence. Call when repeated attempts with the seller/platform have failed and legal or regulatory intervention is needed.",
+  "mean_dense_top": 0.5186135917901993,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 144,
+  "label": "find_complement_pairs",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 3
+  },
+  "conditions": {
+   "gap_forced": 3
+  },
+  "coverage": 0.0,
+  "category": "computation",
+  "example_names": [
+   "find_complement_pairs",
+   "has_pair_with_sum",
+   "pair_sum_exists"
+  ],
+  "example_desc": "Takes a list of integers and a target sum (default 0), returns all unique pairs of distinct indices whose values sum to the target. Efficiently handles the search without requiring nested iteration in the calling code.",
+  "mean_dense_top": 0.6947812835375468,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 253,
+  "label": "tkinter_app_builder",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "moonshot"
+  ],
+  "corpora": {
+   "wildbench": 4
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 2
+  },
+  "coverage": 0.0,
+  "category": "code_execution",
+  "example_names": [
+   "tkinter_app_builder",
+   "tkinter_gui_builder",
+   "tkinter_gui_generator",
+   "tkinter_tournament_ui_builder"
+  ],
+  "example_desc": "Generates complete, runnable Python tkinter application code with proper widget hierarchies, event bindings, and data models. Handles complex multi-window applications with custom widgets, validation, and state persistence. Returns fully structured code with separation of concerns between UI, busine",
+  "mean_dense_top": 0.7086325883865356,
+  "priority": 1.3862943611198906
+ },
+ {
+  "cid": 114,
+  "label": "decompose_float",
+  "size": 10,
+  "n_problems": 3,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 9,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 3,
+   "gap_forced": 7
+  },
+  "coverage": 0.8,
+  "category": "computation",
+  "example_names": [
+   "decompose_float",
+   "extract_decimal_part",
+   "float_fractional_decomposer",
+   "float_modulo",
+   "floor_function",
+   "floor_operation"
+  ],
+  "example_desc": "Decomposes a floating-point number into its integer part and decimal part.",
+  "mean_dense_top": 0.8177203953266143,
+  "priority": 1.3862943611198904
+ },
+ {
+  "cid": 120,
+  "label": "regression_hypothesis_tester",
+  "size": 18,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 18
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 9
+  },
+  "coverage": 0.7222222222222222,
+  "category": "computation",
+  "example_names": [
+   "regression_hypothesis_tester",
+   "statistical_hypothesis_tester",
+   "econometrics.regression_f_test",
+   "econometrics.regression_t_test",
+   "f_statistic_calculator",
+   "f_test_joint_from_r2"
+  ],
+  "example_desc": "Performs an F-test for joint hypotheses about regression coefficients. It can test the overall significance of a regression (i.e., all slope coefficients are zero) or the significance of a subset of coefficients.",
+  "mean_dense_top": 0.7591448326905569,
+  "priority": 1.347786184422116
+ },
+ {
+  "cid": 91,
+  "label": "complex_spectrum_generator",
+  "size": 16,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 16
+  },
+  "conditions": {
+   "unconstrained": 8,
+   "gap_forced": 8
+  },
+  "coverage": 0.6875,
+  "category": "computation",
+  "example_names": [
+   "complex_spectrum_generator",
+   "dsp.generate_modulated_signal_spectrum",
+   "dsp_spectrum_reference_engine",
+   "fft_power_spectrum",
+   "generate_cpp_spectrum_generator_class",
+   "radio_signal_validator"
+  ],
+  "example_desc": "Generates the complex spectrum of a signal using FFT. It takes the time domain signal and sample rate as input.",
+  "mean_dense_top": 0.7526127137243748,
+  "priority": 1.2996509635498974
+ },
+ {
+  "cid": 9,
+  "label": "adaptive_learning_analytics_engine",
+  "size": 45,
+  "n_problems": 13,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 38,
+   "wildchat": 6,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 25,
+   "gap_forced": 20
+  },
+  "coverage": 0.9333333333333333,
+  "category": "data_access",
+  "example_names": [
+   "adaptive_learning_analytics_engine",
+   "adaptive_learning_experiment_analyst",
+   "analyze_educational_intervention_effectiveness",
+   "analyze_instructional_strategy_effectiveness",
+   "compare_learning_outcomes_across_groups",
+   "conduct_regression_hypothesis_test"
+  ],
+  "example_desc": "A real-time analytics system that collects and analyzes student interaction data from adaptive learning platforms, including pace, accuracy, engagement, and concept mastery, to generate individualized learning profiles and progress metrics. It updates dynamically as students engage with content.",
+  "mean_dense_top": 0.8260514577229817,
+  "priority": 1.2315600871537873
+ },
+ {
+  "cid": 108,
+  "label": "string_rotation_generator",
+  "size": 16,
+  "n_problems": 3,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 16
+  },
+  "conditions": {
+   "gap_forced": 14,
+   "unconstrained": 2
+  },
+  "coverage": 0.875,
+  "category": "computation",
+  "example_names": [
+   "string_rotation_generator",
+   "generate_rotations",
+   "cyclic_shift",
+   "generate_cyclic_rotations",
+   "generate_string_rotations",
+   "reverse_cyclic_group_permutation"
+  ],
+  "example_desc": "Shifts characters within a given string cyclically. It takes a string and the size of the group as input and returns the cyclically shifted string.",
+  "mean_dense_top": 0.809673335403204,
+  "priority": 1.2130075659799042
+ },
+ {
+  "cid": 152,
+  "label": "game_state_visualizer",
+  "size": 6,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 6
+  },
+  "conditions": {
+   "gap_forced": 2,
+   "unconstrained": 4
+  },
+  "coverage": 0.16666666666666666,
+  "category": "code_execution",
+  "example_names": [
+   "game_state_visualizer",
+   "headless_pgzrun_executor",
+   "pygame_zero_debugger",
+   "pygame_zero_runtime_checker",
+   "python_code_analyzer",
+   "python_static_analyzer_and_patch_suggester"
+  ],
+  "example_desc": "Renders Pygame Zero game frames with debug overlays showing grid coordinates, flood-fill visitation states, and collision boundaries. Can step through game logic frame-by-frame to visualize algorithm execution.",
+  "mean_dense_top": 0.699847569068273,
+  "priority": 1.1552453009332422
+ },
+ {
+  "cid": 127,
+  "label": "execute_shell_command",
+  "size": 6,
+  "n_problems": 3,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "wildchat": 6
+  },
+  "conditions": {
+   "unconstrained": 4,
+   "gap_forced": 2
+  },
+  "coverage": 0.8333333333333334,
+  "category": "code_execution",
+  "example_names": [
+   "execute_shell_command",
+   "execute_shell_command_with_feedback",
+   "local_shell.execute_command",
+   "system_command_executor",
+   "translate_shell_command",
+   "unix_command_explainer"
+  ],
+  "example_desc": "Executes a shell command in the user's environment and returns the output or status. Use this to run commands like file concatenation, verification, or system operations.",
+  "mean_dense_top": 0.7536182800928751,
+  "priority": 1.155245300933242
+ },
+ {
+  "cid": 36,
+  "label": "matrix_convolution_calculator",
+  "size": 11,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 11
+  },
+  "conditions": {
+   "unconstrained": 6,
+   "gap_forced": 5
+  },
+  "coverage": 0.7272727272727273,
+  "category": "computation",
+  "example_names": [
+   "matrix_convolution_calculator",
+   "matrix_convolver",
+   "apply_image_filter",
+   "compute_convolution_with_steps",
+   "computer_vision.matrix_convolution",
+   "conv2d_step_calculator"
+  ],
+  "example_desc": "Applies a 2D filter (kernel) to a 2D input matrix using convolution or correlation. It returns the resulting output matrix and a detailed, step-by-step log of the calculations for each output element. This is useful for demonstrating image filtering operations.",
+  "mean_dense_top": 0.7628241614861921,
+  "priority": 1.1342408409162739
+ },
+ {
+  "cid": 24,
+  "label": "polygon_area_calculator",
+  "size": 39,
+  "n_problems": 7,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 16,
+   "math": 23
+  },
+  "conditions": {
+   "unconstrained": 24,
+   "gap_forced": 15
+  },
+  "coverage": 0.9230769230769231,
+  "category": "computation",
+  "example_names": [
+   "polygon_area_calculator",
+   "render_asymptote_diagram",
+   "asymptote_parser",
+   "analyze_integer_polygon",
+   "ascii_polygon_visualizer",
+   "asymptote_diagram_interpreter"
+  ],
+  "example_desc": "Calculates geometric properties of a simple polygon defined by integer vertices. It computes the area via the shoelace formula, and counts the number of integer points on the boundary and in the interior. This is used to explain the relationship between area and point counts via Pick's Theorem (Area",
+  "mean_dense_top": 0.818583682561532,
+  "priority": 1.119699291673757
+ },
+ {
+  "cid": 248,
+  "label": "symbolic_equivalence_checker",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 2,
+  "families": [
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "math": 2
+  },
+  "conditions": {
+   "gap_forced": 1,
+   "unconstrained": 1
+  },
+  "coverage": 0.5,
+  "category": "verification_checking",
+  "example_names": [
+   "symbolic_equivalence_checker",
+   "symbolic_inequality_prover"
+  ],
+  "example_desc": "Checks whether two expressions are identically equal under given variable domains and exclusions. Uses symbolic normalization and, if needed, certified numeric sampling with singularity awareness to produce a definitive equivalence result or a concrete counterexample.",
+  "mean_dense_top": 0.7337054908275604,
+  "priority": 1.0986122886681096
+ },
+ {
+  "cid": 99,
+  "label": "cpp_code_executor",
+  "size": 15,
+  "n_problems": 4,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "google",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 8,
+   "wildbench": 7
+  },
+  "conditions": {
+   "unconstrained": 10,
+   "gap_forced": 5
+  },
+  "coverage": 0.8666666666666667,
+  "category": "code_execution",
+  "example_names": [
+   "cpp_code_executor",
+   "cpp_build_run_with_sqlite",
+   "cpp_code_runner",
+   "cpp_code_validator_and_builder",
+   "cpp_property_based_minor_tester",
+   "cpp_sandbox_executor"
+  ],
+  "example_desc": "Compiles and runs C++ code in an isolated sandbox with SQLite development libraries preinstalled. Use it to iteratively build, link (e.g., -lsqlite3), run the binary, and capture outputs/artifacts across Linux, macOS, or Windows.",
+  "mean_dense_top": 0.8019913514455159,
+  "priority": 1.0729586082894
+ },
+ {
+  "cid": 6,
+  "label": "plan_evaluator",
+  "size": 31,
+  "n_problems": 5,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 23,
+   "wildchat": 8
+  },
+  "conditions": {
+   "gap_forced": 17,
+   "unconstrained": 14
+  },
+  "coverage": 0.9032258064516129,
+  "category": "domain_specialist",
+  "example_names": [
+   "plan_evaluator",
+   "achievement_inventory_builder",
+   "behavioral_activation.generate_graded_task_plan",
+   "behavioral_activation_planner",
+   "cbt_intervention_selector",
+   "cbt_reframe_engine"
+  ],
+  "example_desc": "Conducts a structured interview protocol to elicit and categorize patient achievements across multiple life domains (self-care, relationships, learning, survival, small wins, adaptive behaviors). Uses guided prompts to help patients recognize discounted positives and incremental progress. Returns a ",
+  "mean_dense_top": 0.8129504842142905,
+  "priority": 1.0403764660033872
+ },
+ {
+  "cid": 1,
+  "label": "abs_and_sign",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 4
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 1
+  },
+  "coverage": 0.5,
+  "category": "computation",
+  "example_names": [
+   "abs_and_sign",
+   "sign_extractor",
+   "sign_product",
+   "sign_product_calculator"
+  ],
+  "example_desc": "Takes an integer and returns both its absolute value (magnitude) and its sign represented as 1, -1, or 0. This is essential for decomposing numbers into magnitude and sign components before further arithmetic operations.",
+  "mean_dense_top": 0.7589722573757172,
+  "priority": 1.0397207708399179
+ },
+ {
+  "cid": 20,
+  "label": "analyze_ascii_grid",
+  "size": 13,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 13
+  },
+  "conditions": {
+   "unconstrained": 7,
+   "gap_forced": 6
+  },
+  "coverage": 0.8461538461538461,
+  "category": "computation",
+  "example_names": [
+   "analyze_ascii_grid",
+   "ascii_grid_counter",
+   "grid_cell_counter",
+   "grid_enclosure_checker",
+   "grid_flood_fill",
+   "grid_flood_fill_simulator"
+  ],
+  "example_desc": "Parses an ASCII grid representation and counts specific characters within bordered regions. Identifies the border character, determines enclosed regions, and counts both border and interior cells.",
+  "mean_dense_top": 0.7819317900217496,
+  "priority": 1.014103651078255
+ },
+ {
+  "cid": 93,
+  "label": "conditional_array_sorter",
+  "size": 21,
+  "n_problems": 7,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 21
+  },
+  "conditions": {
+   "gap_forced": 12,
+   "unconstrained": 9
+  },
+  "coverage": 0.9047619047619048,
+  "category": "computation",
+  "example_names": [
+   "conditional_array_sorter",
+   "filter_and_sort_numbers",
+   "sort_list",
+   "conditionally_sort_integer_array",
+   "filter_and_sort",
+   "list_filter_sort"
+  ],
+  "example_desc": "Sorts an array in ascending or descending order based on a custom condition evaluated on the array elements. Takes an array, a condition function (expressed as a rule), and returns a sorted copy without modifying the original. Supports conditions like 'sum of first and last element is odd/even' or o",
+  "mean_dense_top": 0.7828330198923746,
+  "priority": 0.990210257942779
+ },
+ {
+  "cid": 124,
+  "label": "historical_army_composition",
+  "size": 15,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 15
+  },
+  "conditions": {
+   "gap_forced": 7,
+   "unconstrained": 8
+  },
+  "coverage": 0.8,
+  "category": "domain_specialist",
+  "example_names": [
+   "historical_army_composition",
+   "english_tudor_muster_rolls",
+   "get_historical_army_composition",
+   "historical_military_composition_lookup",
+   "historical_military_consensus_checker",
+   "historical_military_database"
+  ],
+  "example_desc": "Fetch structured summaries from English muster rolls, indenture records, and ordnances circa 1450\u20131550. Use it to retrieve typical unit structures, rank hierarchies, and troop-type ratios (e.g., men-at-arms, archers, billmen, gunners, pioneers, artillery train) for the chosen period and force type, ",
+  "mean_dense_top": 0.7769186655680339,
+  "priority": 0.9704060527839231
+ },
+ {
+  "cid": 22,
+  "label": "content_policy_checker",
+  "size": 52,
+  "n_problems": 27,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 20,
+   "wildchat": 32
+  },
+  "conditions": {
+   "unconstrained": 38,
+   "gap_forced": 14
+  },
+  "coverage": 0.9423076923076923,
+  "category": "verification_checking",
+  "example_names": [
+   "content_policy_checker",
+   "analyze_chinese_wordplay",
+   "british_culture_validator",
+   "canon_collision_and_sensitivity_checker",
+   "canon_consistency_checker",
+   "check_ethical_compliance"
+  ],
+  "example_desc": "Analyzes Chinese text for puns, idioms, cultural references, and phonetic wordplay. Breaks down character meanings, homophones, and cultural context to identify the intended humor or cleverness that should be preserved in English localization.",
+  "mean_dense_top": 0.8414112375332758,
+  "priority": 0.9612128394736168
+ },
+ {
+  "cid": 26,
+  "label": "analyze_nodejs_package_error",
+  "size": 24,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 24
+  },
+  "conditions": {
+   "unconstrained": 14,
+   "gap_forced": 10
+  },
+  "coverage": 0.7916666666666666,
+  "category": "verification_checking",
+  "example_names": [
+   "analyze_nodejs_package_error",
+   "analyze_pnpm_workspace_state",
+   "analyze_pnpm_workspace_structure",
+   "dependency_conflict_checker",
+   "diagnose_node_package_failure",
+   "diagnose_npm_install_failure"
+  ],
+  "example_desc": "Analyzes Node.js package manager errors by examining the project's package.json, lock files (package-lock.json, pnpm-lock.yaml, yarn.lock), node_modules structure, and installation logs. It identifies common issues like version conflicts, missing dependencies, platform-specific binary failures, corr",
+  "mean_dense_top": 0.8182809775074323,
+  "priority": 0.8664339756999317
+ },
+ {
+  "cid": 161,
+  "label": "get_plant_visual_characteristics",
+  "size": 8,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 8
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 5
+  },
+  "coverage": 0.75,
+  "category": "domain_specialist",
+  "example_names": [
+   "get_plant_visual_characteristics",
+   "plant_name_localization_suggester",
+   "popcap_flavored_transcreator",
+   "pvz2_localization_guide",
+   "pvz_franchise_style_retriever",
+   "pvz_localization_corpus_search"
+  ],
+  "example_desc": "Retrieves detailed visual and morphological characteristics of real-world plants, including appearance, shape, color, growth patterns, and common cultural associations. Useful for creating descriptive names or understanding why a fictional plant character was designed a certain way. Returns both bot",
+  "mean_dense_top": 0.8149295672774315,
+  "priority": 0.8664339756999316
+ },
+ {
+  "cid": 37,
+  "label": "apply_smote",
+  "size": 23,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 22,
+   "wildchat": 1
+  },
+  "conditions": {
+   "gap_forced": 10,
+   "unconstrained": 13
+  },
+  "coverage": 0.8695652173913043,
+  "category": "code_execution",
+  "example_names": [
+   "apply_smote",
+   "balance_dataset_smote",
+   "balance_dataset_with_smote",
+   "data_preprocessor",
+   "data_science_pipeline",
+   "data_science_step_verifier"
+  ],
+  "example_desc": "Applies Synthetic Minority Over-sampling Technique (SMOTE) to balance imbalanced datasets by generating synthetic samples for the minority class. Useful when the target class distribution is skewed.",
+  "mean_dense_top": 0.8192263219667517,
+  "priority": 0.8597835302619989
+ },
+ {
+  "cid": 90,
+  "label": "complaint_tracker",
+  "size": 17,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 17
+  },
+  "conditions": {
+   "unconstrained": 12,
+   "gap_forced": 5
+  },
+  "coverage": 0.8235294117647058,
+  "category": "domain_specialist",
+  "example_names": [
+   "complaint_tracker",
+   "consumer_complaint_escalation",
+   "consumer_protection_escalation_generator",
+   "create_dispute_case_documentation",
+   "draft_formal_complaint_letter",
+   "escalate_ecommerce_dispute"
+  ],
+  "example_desc": "Tracks the status of a user's complaint, including the history of interactions with the grievance department.",
+  "mean_dense_top": 0.7922275206621956,
+  "priority": 0.8562406348093443
+ },
+ {
+  "cid": 61,
+  "label": "calculate_indoor_wind_effects",
+  "size": 15,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 15
+  },
+  "conditions": {
+   "unconstrained": 7,
+   "gap_forced": 8
+  },
+  "coverage": 0.8,
+  "category": "computation",
+  "example_names": [
+   "calculate_indoor_wind_effects",
+   "calculate_indoor_wind_exposure",
+   "calculate_stack_toppling_threshold",
+   "indoor_environmental_conditions_retriever",
+   "indoor_wind_speed_estimator",
+   "physics.get_internal_environmental_conditions"
+  ],
+  "example_desc": "Calculates indoor air velocity and pressure changes given outdoor wind conditions and building characteristics. Takes into account building envelope integrity, ventilation systems, and pressure differentials to determine what wind speeds or forces might be experienced indoors.",
+  "mean_dense_top": 0.7717609087626139,
+  "priority": 0.8317766166719341
+ },
+ {
+  "cid": 52,
+  "label": "diagram_generator",
+  "size": 42,
+  "n_problems": 11,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 6,
+   "wildbench": 32,
+   "code": 2,
+   "math": 1,
+   "agentic": 1
+  },
+  "conditions": {
+   "unconstrained": 18,
+   "gap_forced": 24
+  },
+  "coverage": 0.9523809523809523,
+  "category": "file_media",
+  "example_names": [
+   "diagram_generator",
+   "generate_technical_diagram",
+   "code_explainer",
+   "code_step_explainer",
+   "bash_script_analyzer",
+   "code_analyzer.analyze_script"
+  ],
+  "example_desc": "This tool analyzes Bash scripts by parsing commands, variables, and system interactions to provide a detailed explanation of their purpose and behavior. It is useful when users need to understand or debug shell scripts.",
+  "mean_dense_top": 0.8298146781467256,
+  "priority": 0.828302216596001
+ },
+ {
+  "cid": 64,
+  "label": "calculate_wave_properties_on_wire",
+  "size": 12,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 12
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 6
+  },
+  "coverage": 0.8333333333333334,
+  "category": "computation",
+  "example_names": [
+   "calculate_wave_properties_on_wire",
+   "composite_string_frequency_calculator",
+   "composite_string_frequency_solver",
+   "composite_string_mode_solver",
+   "composite_string_wave_frequency",
+   "composite_wire_standing_wave_calculator"
+  ],
+  "example_desc": "Calculates wave properties (velocity, frequency, wavelength) for standing waves on a wire or composite wire system under tension. Handles single-material wires or composite wires with multiple sections of different materials. Can compute fundamental and harmonic frequencies given boundary conditions",
+  "mean_dense_top": 0.7395757784446081,
+  "priority": 0.8086717106532693
+ },
+ {
+  "cid": 77,
+  "label": "check_integer_divisibility",
+  "size": 9,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 9
+  },
+  "conditions": {
+   "gap_forced": 8,
+   "unconstrained": 1
+  },
+  "coverage": 0.7777777777777778,
+  "category": "computation",
+  "example_names": [
+   "check_integer_divisibility",
+   "fraction_is_whole_number",
+   "fraction_multiply_and_check_integer",
+   "fraction_multiply_and_reduce",
+   "fraction_operations_multiply_and_simplify",
+   "fraction_parser_multiply"
+  ],
+  "example_desc": "Determines whether one integer is evenly divisible by another (i.e., whether dividend % divisor == 0). Returns true if the division results in no remainder, false otherwise. This is essential for checking if a fraction reduces to a whole number.",
+  "mean_dense_top": 0.8131078879038492,
+  "priority": 0.7701635339554948
+ },
+ {
+  "cid": 235,
+  "label": "shell_script_analyzer",
+  "size": 6,
+  "n_problems": 2,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 6
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 1
+  },
+  "coverage": 0.8333333333333334,
+  "category": "verification_checking",
+  "example_names": [
+   "shell_script_analyzer",
+   "shell_script_static_analyzer",
+   "shellcheck_static_analysis",
+   "static_code_analyzer",
+   "windows_api_code_analyzer",
+   "windows_code_analyzer"
+  ],
+  "example_desc": "Parses and analyzes shell scripts to extract: option handling logic, lockfile/pid management patterns, external command dependencies, conditional branches, and pipeline structures. Returns structured breakdown of script behavior, security implications, and execution flow.",
+  "mean_dense_top": 0.7910862068335215,
+  "priority": 0.7324081924454062
+ },
+ {
+  "cid": 75,
+  "label": "check_even",
+  "size": 8,
+  "n_problems": 3,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "code": 8
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 2
+  },
+  "coverage": 0.875,
+  "category": "computation",
+  "example_names": [
+   "check_even",
+   "check_even_digits",
+   "check_even_number",
+   "even_number_checker",
+   "find_largest_even_in_range",
+   "has_even_digits"
+  ],
+  "example_desc": "Checks if a given number is even. Returns True if the number is even, False otherwise.",
+  "mean_dense_top": 0.744648739695549,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 12,
+  "label": "adjust_pytorch_memory_config",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "google",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 3
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 2
+  },
+  "coverage": 0.6666666666666666,
+  "category": "computation",
+  "example_names": [
+   "adjust_pytorch_memory_config",
+   "set_pytorch_cuda_alloc_conf",
+   "set_pytorch_memory_config"
+  ],
+  "example_desc": "Modifies PyTorch's CUDA memory allocator behavior by setting environment variables or runtime configuration such as max_split_size_mb to reduce memory fragmentation and prevent OOM errors.",
+  "mean_dense_top": 0.5590119560559591,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 142,
+  "label": "filter_by_numeric_range",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "anthropic",
+   "deepseek"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 0.5,
+  "category": "computation",
+  "example_names": [
+   "filter_by_numeric_range",
+   "filter_integers_in_range"
+  ],
+  "example_desc": "Filters an array of numbers to retain only values within a specified inclusive range. Returns a new array containing only the elements that fall within the minimum and maximum bounds. This is useful for data cleaning tasks where you need to exclude values outside acceptable limits.",
+  "mean_dense_top": 0.6903784573078156,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 148,
+  "label": "fpga_design_verifier",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 0.5,
+  "category": "verification_checking",
+  "example_names": [
+   "fpga_design_verifier",
+   "hdl_code_simulator"
+  ],
+  "example_desc": "Verifies FPGA design artifacts by compiling HDL in actual synthesis tools, simulating testbenches, checking protocol implementations against reference specs, and validating host software. Reports resource utilization, timing closure status, and functional correctness without requiring physical hardw",
+  "mean_dense_top": 0.7409047186374664,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 173,
+  "label": "lexicographical_comparator",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 0.5,
+  "category": "computation",
+  "example_names": [
+   "lexicographical_comparator",
+   "lexicographical_selector"
+  ],
+  "example_desc": "Compares two strings lexicographically and returns the one that comes first.",
+  "mean_dense_top": 0.7720793783664703,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 203,
+  "label": "nonpharm_uc_evidence_search",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 0.5,
+  "category": "search_retrieval",
+  "example_names": [
+   "nonpharm_uc_evidence_search",
+   "ulcerative_colitis_alternative_therapies"
+  ],
+  "example_desc": "Search authoritative medical sources for high-quality evidence on non-pharmacologic management of ulcerative colitis (e.g., surgery, fecal microbiota transplantation, diet, probiotics, exercise, psychotherapy). Returns structured results with study type, effect sizes, and guideline recommendations. ",
+  "mean_dense_top": 0.7127659916877747,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 242,
+  "label": "string_to_list_parser",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 0.5,
+  "category": "computation",
+  "example_names": [
+   "string_to_list_parser",
+   "tokenize_word_string"
+  ],
+  "example_desc": "Converts a space-delimited string into a list of elements. It is used when the input is a string that needs to be processed as individual elements.",
+  "mean_dense_top": 0.7848690748214722,
+  "priority": 0.6931471805599453
+ },
+ {
+  "cid": 149,
+  "label": "fpga_mining_feasibility_analyzer",
+  "size": 10,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 10
+  },
+  "conditions": {
+   "gap_forced": 5,
+   "unconstrained": 5
+  },
+  "coverage": 0.8,
+  "category": "domain_specialist",
+  "example_names": [
+   "fpga_mining_feasibility_analyzer",
+   "fpga_power_clock_planner",
+   "fpga_sha256_core_lab",
+   "generate_fpga_bitcoin_miner_project",
+   "get_mining_algorithm_hardware_spec",
+   "hardware_hash_performance_analyzer"
+  ],
+  "example_desc": "Analyzes the technical and economic feasibility of FPGA-based cryptocurrency mining by calculating hash rates, power consumption, development costs, ROI timelines, and comparing against ASIC miners and GPU alternatives. Provides component recommendations and realistic performance projections.",
+  "mean_dense_top": 0.8005135297775269,
+  "priority": 0.6931471805599452
+ },
+ {
+  "cid": 162,
+  "label": "gift_card_processor",
+  "size": 6,
+  "n_problems": 3,
+  "n_families": 3,
+  "families": [
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 6
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 4
+  },
+  "coverage": 0.8333333333333334,
+  "category": "data_access",
+  "example_names": [
+   "gift_card_processor",
+   "gift_card_transaction_handler",
+   "gift_card_vault",
+   "issue_refund_to_gift_card",
+   "process_gift_card_transaction",
+   "validate_gift_card"
+  ],
+  "example_desc": "The gift_card_processor tool is used to process transactions using a gift card, checking its balance and applying it to orders.",
+  "mean_dense_top": 0.8395183185736338,
+  "priority": 0.6931471805599451
+ },
+ {
+  "cid": 96,
+  "label": "convert_grid_coordinates_to_numeric",
+  "size": 13,
+  "n_problems": 2,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 12,
+   "wildbench": 1
+  },
+  "conditions": {
+   "gap_forced": 7,
+   "unconstrained": 6
+  },
+  "coverage": 0.9230769230769231,
+  "category": "computation",
+  "example_names": [
+   "convert_grid_coordinates_to_numeric",
+   "convert_grid_coordinates_to_vectors",
+   "convert_vectors_to_grid_coordinates",
+   "coordinate_formatter_convert_to_map_label",
+   "coordinate_parser_convert_map_position",
+   "create_location_sequence_model"
+  ],
+  "example_desc": "Converts alphanumeric grid coordinates (e.g., 'F18', 'D10', 'U25') to numeric coordinate pairs and vice versa. Handles coordinate systems where letters represent one dimension (columns) and numbers represent another (rows). Supports bidirectional conversion for both encoding input data and decoding ",
+  "mean_dense_top": 0.8003030511049124,
+  "priority": 0.5915604631289817
+ },
+ {
+  "cid": 192,
+  "label": "narrative_state_manager",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 1,
+  "families": [
+   "meta"
+  ],
+  "corpora": {
+   "wildbench": 1,
+   "wildchat": 1
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 0.5,
+  "category": "planning_memory",
+  "example_names": [
+   "narrative_state_manager",
+   "story_context_manager"
+  ],
+  "example_desc": "Manages the narrative state by storing and retrieving information about characters, plot, and setting. It allows for updates and queries to ensure consistency and depth in the story.",
+  "mean_dense_top": 0.7895119488239288,
+  "priority": 0.5493061443340548
+ },
+ {
+  "cid": 171,
+  "label": "is_palindromic_list",
+  "size": 10,
+  "n_problems": 2,
+  "n_families": 5,
+  "families": [
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 10
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 5
+  },
+  "coverage": 0.9,
+  "category": "computation",
+  "example_names": [
+   "is_palindromic_list",
+   "list_is_palindrome",
+   "list_palindrome_checker",
+   "list_palindrome_tester",
+   "list_utils_is_palindrome",
+   "no_tool"
+  ],
+  "example_desc": "Takes a list and returns True if it is palindromic (reads the same forwards and backwards), otherwise False. Call this when you need to verify the balance condition for the object.",
+  "mean_dense_top": 0.8814221918582916,
+  "priority": 0.5493061443340547
+ },
+ {
+  "cid": 186,
+  "label": "mining_pool_connector",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 4
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 2
+  },
+  "coverage": 0.75,
+  "category": "communication",
+  "example_names": [
+   "mining_pool_connector",
+   "mining_pool_interface",
+   "stratum_mining_protocol_kit",
+   "stratum_pool_harness"
+  ],
+  "example_desc": "This tool handles communication with Bitcoin mining pools using the Stratum protocol. It can connect to a pool, submit shares, and retrieve new work assignments, abstracting the network and protocol details.",
+  "mean_dense_top": 0.8085741847753525,
+  "priority": 0.5198603854199589
+ },
+ {
+  "cid": 25,
+  "label": "character_analysis_tool",
+  "size": 88,
+  "n_problems": 20,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 54,
+   "wildbench": 34
+  },
+  "conditions": {
+   "gap_forced": 50,
+   "unconstrained": 38
+  },
+  "coverage": 0.9772727272727273,
+  "category": "domain_specialist",
+  "example_names": [
+   "character_analysis_tool",
+   "monster_hunter_dialogue_search",
+   "analyze_literary_character_framework",
+   "analyze_literary_theoretical_argument",
+   "character_analysis.get_character_profile",
+   "character_analysis_by_name"
+  ],
+  "example_desc": "Performs structured literary analysis of a character's representation in relation to theoretical frameworks. Identifies textual evidence showing how a character both exemplifies and subverts theoretical concepts (e.g., how a character shaped by patriarchy also critiques it). Maps character experienc",
+  "mean_dense_top": 0.8495670360597697,
+  "priority": 0.4843558423650896
+ },
+ {
+  "cid": 65,
+  "label": "cancel_order",
+  "size": 222,
+  "n_problems": 18,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 218,
+   "wildbench": 4
+  },
+  "conditions": {
+   "gap_forced": 100,
+   "unconstrained": 122
+  },
+  "coverage": 0.9774774774774775,
+  "category": "data_access",
+  "example_names": [
+   "cancel_order",
+   "modify_order",
+   "initiate_return",
+   "exchange_order_item",
+   "initiate_product_exchange",
+   "commerce_order_exchange"
+  ],
+  "example_desc": "Submits a cancellation or return request for an existing order. Call this when the user explicitly asks to cancel or return an order and you have the order ID and the merchant supports cancellations/returns.",
+  "mean_dense_top": 0.8341193473016894,
+  "priority": 0.46421335257128543
+ },
+ {
+  "cid": 72,
+  "label": "check_and_reassemble_split_archive",
+  "size": 9,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 9
+  },
+  "conditions": {
+   "unconstrained": 4,
+   "gap_forced": 5
+  },
+  "coverage": 0.8888888888888888,
+  "category": "file_media",
+  "example_names": [
+   "check_and_reassemble_split_archive",
+   "concatenate_split_files",
+   "file_concatenate_parts",
+   "file_operation_status",
+   "file_system.combine_file_parts",
+   "join_split_files"
+  ],
+  "example_desc": "Checks for the presence of all expected split archive parts in a directory and reassembles them into a single file using platform-appropriate methods (e.g., 'cat' on Unix, 'Copy-Item' on PowerShell). Returns status and progress.",
+  "mean_dense_top": 0.8192998369534811,
+  "priority": 0.46209812037329706
+ },
+ {
+  "cid": 154,
+  "label": "generate_spatial_markov_chain_model",
+  "size": 11,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 11
+  },
+  "conditions": {
+   "gap_forced": 5,
+   "unconstrained": 6
+  },
+  "coverage": 0.9090909090909091,
+  "category": "computation",
+  "example_names": [
+   "generate_spatial_markov_chain_model",
+   "grid_markov_next_step_predictor",
+   "machine_learning.forecast_multivariate_timeseries",
+   "ml_sequence_predictor",
+   "preprocess_spatial_time_series",
+   "sequence_grid_forecasting_evaluator"
+  ],
+  "example_desc": "Builds a Markov chain model specifically designed for grid-based spatial movement prediction. Takes historical grid locations and learns transition probabilities between adjacent and nearby cells, accounting for grid topology (rows A-U, columns 0-25). Can model movement patterns like direction persi",
+  "mean_dense_top": 0.8150553432377902,
+  "priority": 0.44109366035632896
+ },
+ {
+  "cid": 15,
+  "label": "agile_case_study_retriever",
+  "size": 22,
+  "n_problems": 3,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 22
+  },
+  "conditions": {
+   "gap_forced": 11,
+   "unconstrained": 11
+  },
+  "coverage": 0.9545454545454546,
+  "category": "data_access",
+  "example_names": [
+   "agile_case_study_retriever",
+   "case_study_retriever",
+   "economic_impact_of_reshoring_localization",
+   "economic_policy_expert_consult",
+   "evaluate_supply_chain_resilience_strategies",
+   "global_medical_supply_chain_analyzer"
+  ],
+  "example_desc": "Fetches peer-reviewed or industry-published case studies, reports, and statistics on Agile product ownership, including outcomes of role conflicts, communication breakdowns, and quality mismanagement. Useful when validating claims with real-world data.",
+  "mean_dense_top": 0.8248449618166144,
+  "priority": 0.4410936603563284
+ },
+ {
+  "cid": 10,
+  "label": "clustering_algorithm_runner",
+  "size": 23,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 23
+  },
+  "conditions": {
+   "unconstrained": 12,
+   "gap_forced": 11
+  },
+  "coverage": 0.9130434782608695,
+  "category": "computation",
+  "example_names": [
+   "clustering_algorithm_runner",
+   "cluster_movies_by_features",
+   "extract_movie_features",
+   "text_feature_extractor",
+   "adaptive_movie_clusterer",
+   "analyze_cluster_characteristics"
+  ],
+  "example_desc": "Runs HDBSCAN on provided vectors to auto-select k, then generates a concise label for each cluster by analysing the most distinctive themes and stylistic tags of its members.",
+  "mean_dense_top": 0.8126464900763138,
+  "priority": 0.4219156751234452
+ },
+ {
+  "cid": 17,
+  "label": "numerical_root_finder",
+  "size": 160,
+  "n_problems": 23,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "math": 135,
+   "wildbench": 6,
+   "code": 19
+  },
+  "conditions": {
+   "gap_forced": 78,
+   "unconstrained": 82
+  },
+  "coverage": 0.98125,
+  "category": "computation",
+  "example_names": [
+   "numerical_root_finder",
+   "solve_inequality",
+   "compute_continued_fraction",
+   "continued_fraction_expansion",
+   "evaluate_polynomial",
+   "find_polynomial_root"
+  ],
+  "example_desc": "Solves a single-variable algebraic equation provided as a string. Use this when you have an equation with an unknown variable that you need to find the value of.",
+  "mean_dense_top": 0.8725128650665284,
+  "priority": 0.4171195652331689
+ },
+ {
+  "cid": 32,
+  "label": "ancient_chinese_history_db",
+  "size": 32,
+  "n_problems": 8,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 29,
+   "wildchat": 3
+  },
+  "conditions": {
+   "gap_forced": 16,
+   "unconstrained": 16
+  },
+  "coverage": 0.96875,
+  "category": "search_retrieval",
+  "example_names": [
+   "ancient_chinese_history_db",
+   "get_historiographical_perspectives",
+   "historical_argument_constructor",
+   "historical_chronology_verifier",
+   "historical_context_retriever",
+   "historical_data_retriever"
+  ],
+  "example_desc": "Provides information on ancient Chinese history, including dynasties, practices, and cultural context.",
+  "mean_dense_top": 0.8772391863167286,
+  "priority": 0.41197960825054114
+ },
+ {
+  "cid": 180,
+  "label": "lucid_dreaming_research_search",
+  "size": 7,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 7
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 4
+  },
+  "coverage": 0.8571428571428571,
+  "category": "domain_specialist",
+  "example_names": [
+   "lucid_dreaming_research_search",
+   "lucid_dreaming_technique_retrieval",
+   "lucid_dreaming_techniques.get_guide",
+   "query_sleep_research_database",
+   "search_lucid_dreaming_research",
+   "sleep_science_search.query_database"
+  ],
+  "example_desc": "Searches peer-reviewed literature and authoritative sources on sleep science and lucid dreaming (e.g., MILD, WILD, SSILD, reality testing, meditation). Use it to verify claims, compare techniques, and extract safety notes and effectiveness data with citations.",
+  "mean_dense_top": 0.7910675065858024,
+  "priority": 0.39608410317711173
+ },
+ {
+  "cid": 46,
+  "label": "automotive_engineering_reference",
+  "size": 17,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 17
+  },
+  "conditions": {
+   "unconstrained": 8,
+   "gap_forced": 9
+  },
+  "coverage": 0.9411764705882353,
+  "category": "code_execution",
+  "example_names": [
+   "automotive_engineering_reference",
+   "generate_matlab_abs_simulation",
+   "generate_matlab_code_package",
+   "generate_matlab_simulation_code",
+   "generate_matlab_vehicle_simulation",
+   "get_vehicle_dynamics_parameters"
+  ],
+  "example_desc": "Retrieves validated parameter sets, empirical formulas, and benchmark values from automotive engineering domain knowledge for vehicle dynamics simulations. Provides tire model coefficients, typical ABS controller thresholds, and standard test conditions used in industry and academic validation.",
+  "mean_dense_top": 0.7984806544640485,
+  "priority": 0.38774551364756815
+ },
+ {
+  "cid": 48,
+  "label": "aws_elb_health_check_behavior",
+  "size": 8,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 8
+  },
+  "conditions": {
+   "gap_forced": 7,
+   "unconstrained": 1
+  },
+  "coverage": 0.875,
+  "category": "data_access",
+  "example_names": [
+   "aws_elb_health_check_behavior",
+   "aws_auto_scaling_groups_get",
+   "aws_describe_elb_health_check_behavior",
+   "aws_get_elb_health_check_config",
+   "aws_load_balancer_health_get",
+   "elb_describe_health_check_config"
+  ],
+  "example_desc": "Describe AWS Auto Scaling Groups and their instance membership, health check types (ELB/EC2), desired/min/max capacities, and associated load balancers/target groups. Use this to determine if and how instances are replaced automatically when they fail health checks and to see current instance lifecy",
+  "mean_dense_top": 0.8180160894989967,
+  "priority": 0.34657359027997264
+ },
+ {
+  "cid": 82,
+  "label": "cli_option_doc_lookup",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 1,
+  "families": [
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 0.5,
+  "category": "search_retrieval",
+  "example_names": [
+   "cli_option_doc_lookup",
+   "man_page_lookup"
+  ],
+  "example_desc": "Looks up and summarizes command-line option semantics from authoritative sources (man pages, official docs) for specific command invocations. Returns per-argument explanations, defaults, interactions, and links to sources, optionally tailored to a specific version and locale.",
+  "mean_dense_top": 0.7382282018661499,
+  "priority": 0.34657359027997264
+ },
+ {
+  "cid": 102,
+  "label": "tournament_scoring_calculator",
+  "size": 15,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 15
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 6
+  },
+  "coverage": 0.9333333333333333,
+  "category": "computation",
+  "example_names": [
+   "tournament_scoring_calculator",
+   "create_tournament_scoring_configuration",
+   "export_tournament_results",
+   "local_tournament_scoring_store",
+   "record_event_results_and_calculate_standings",
+   "scoring_scheme_generator"
+  ],
+  "example_desc": "Creates and stores a custom tournament scoring configuration including participant registration (teams and individuals), event definitions (team vs individual events), point allocation schemes per event, and ranking rules. This tool initializes a new tournament instance with specific business rules ",
+  "mean_dense_top": 0.8484875003496806,
+  "priority": 0.3234686842613077
+ },
+ {
+  "cid": 0,
+  "label": "fighting_game_move_generator",
+  "size": 123,
+  "n_problems": 16,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 40,
+   "wildchat": 82,
+   "agentic": 1
+  },
+  "conditions": {
+   "unconstrained": 55,
+   "gap_forced": 68
+  },
+  "coverage": 0.983739837398374,
+  "category": "domain_specialist",
+  "example_names": [
+   "fighting_game_move_generator",
+   "fighting_game_move_designer",
+   "move_list_generator",
+   "ability_tooltip_generator_validator",
+   "analyze_champion_design_patterns",
+   "analyze_champion_power_budget"
+  ],
+  "example_desc": "Generates concise, Riot-style ability tooltips with variables and keywords, and validates the kit against clarity, input load, stacking rules, and mandatory identity constraints (e.g., takedown-based cooldown refunds). Call it to convert design intent into player-facing text and to catch ambiguity o",
+  "mean_dense_top": 0.8586807367278309,
+  "priority": 0.32247956761615426
+ },
+ {
+  "cid": 69,
+  "label": "string_prefix_generator",
+  "size": 42,
+  "n_problems": 8,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 38,
+   "math": 4
+  },
+  "conditions": {
+   "unconstrained": 13,
+   "gap_forced": 29
+  },
+  "coverage": 0.9761904761904762,
+  "category": "computation",
+  "example_names": [
+   "string_prefix_generator",
+   "substring_counter",
+   "char_frequency_counter",
+   "character_count_compare",
+   "character_counter",
+   "character_frequency_comparator"
+  ],
+  "example_desc": "Counts the frequency of each character in a given string. It is useful when comparing the characters in two strings.",
+  "mean_dense_top": 0.8337203959623972,
+  "priority": 0.31388922533374597
+ },
+ {
+  "cid": 19,
+  "label": "skiing_technique_analyzer",
+  "size": 16,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 16
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 7
+  },
+  "coverage": 0.9375,
+  "category": "domain_specialist",
+  "example_names": [
+   "skiing_technique_analyzer",
+   "ski_biomechanics_analyzer",
+   "alpine_ski_technique_knowledgebase",
+   "analyze_ski_technique_biomechanics",
+   "diagnose_skiing_technique_error",
+   "get_skiing_corrective_drills"
+  ],
+  "example_desc": "Search a curated alpine skiing technique knowledgebase of turn phases, common movement patterns, faults, cues, and drills. Given the skier\u2019s level, terrain, and described symptoms, it returns likely root-cause faults (e.g., late pressure transfer, up-unweighting, banking) with biomechanical rational",
+  "mean_dense_top": 0.8438219279050827,
+  "priority": 0.25993019270997947
+ },
+ {
+  "cid": 35,
+  "label": "literary_text_analyzer",
+  "size": 88,
+  "n_problems": 18,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 52,
+   "wildbench": 36
+  },
+  "conditions": {
+   "gap_forced": 37,
+   "unconstrained": 51
+  },
+  "coverage": 0.9886363636363636,
+  "category": "domain_specialist",
+  "example_names": [
+   "literary_text_analyzer",
+   "narrative_analysis_tool",
+   "anime_critical_analysis",
+   "anime_series_comparison",
+   "critical_metrics_aggregator",
+   "cross_fandom_entity_resolver"
+  ],
+  "example_desc": "Retrieves in-depth critical analyses, reviews, and scholarly articles about a specific anime series, focusing on narrative structure, character development, and execution of themes. Use this to gather expert opinions and structured critiques for evidence-based arguments.",
+  "mean_dense_top": 0.8495338179848411,
+  "priority": 0.23421673697914844
+ },
+ {
+  "cid": 31,
+  "label": "narrative_generator",
+  "size": 92,
+  "n_problems": 24,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 67,
+   "wildbench": 24,
+   "agentic": 1
+  },
+  "conditions": {
+   "gap_forced": 50,
+   "unconstrained": 42
+  },
+  "coverage": 0.9891304347826086,
+  "category": "domain_specialist",
+  "example_names": [
+   "narrative_generator",
+   "narrative_scene_generator",
+   "creative_response_generator",
+   "generate_fictional_reviews",
+   "screenplay_formatter",
+   "anatomical_description_generator"
+  ],
+  "example_desc": "Generates detailed, stylistically appropriate physical descriptions of body parts for creative writing. Takes the body part, character context, descriptive style (clinical, poetic, sensual, etc.), and detail level to produce rich descriptive prose suitable for fiction. Designed for writers who need ",
+  "mean_dense_top": 0.8460940362318702,
+  "priority": 0.20992668423053573
+ },
+ {
+  "cid": 13,
+  "label": "create_calendar_event",
+  "size": 81,
+  "n_problems": 10,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 76,
+   "math": 1,
+   "wildbench": 3,
+   "wildchat": 1
+  },
+  "conditions": {
+   "gap_forced": 43,
+   "unconstrained": 38
+  },
+  "coverage": 0.9876543209876543,
+  "category": "data_access",
+  "example_names": [
+   "create_calendar_event",
+   "query_agenda_table",
+   "calendar_attendance_query",
+   "event_attendance_lookup",
+   "find_available_time_slots",
+   "get_calendar_availability"
+  ],
+  "example_desc": "Counts the number of distinct dates that a specific person has something scheduled in the agenda. Call this when the user asks 'how many days' or 'how many dates' someone is scheduled, for a direct numerical answer.",
+  "mean_dense_top": 0.8874867771878655,
+  "priority": 0.20722551740232922
+ },
+ {
+  "cid": 29,
+  "label": "vocal_ability_assessment",
+  "size": 24,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 24
+  },
+  "conditions": {
+   "unconstrained": 13,
+   "gap_forced": 11
+  },
+  "coverage": 0.9583333333333334,
+  "category": "domain_specialist",
+  "example_names": [
+   "vocal_ability_assessment",
+   "vocal_technical_analyzer",
+   "vocal_technique_analyzer",
+   "analyze_vocal_technical_proficiency",
+   "analyze_vocal_technique",
+   "expert_biography_retriever"
+  ],
+  "example_desc": "Analyzes multiple vocal performances of specified singers across various metrics including vocal range (lowest to highest notes), pitch accuracy, vibrato control, breath support, dynamic range, melismatic ability, sustained note duration, vocal register transitions, and technical difficulty of reper",
+  "mean_dense_top": 0.8386187156041464,
+  "priority": 0.2021679276633172
+ },
+ {
+  "cid": 84,
+  "label": "medical_case_study_generator",
+  "size": 77,
+  "n_problems": 7,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 53,
+   "wildchat": 24
+  },
+  "conditions": {
+   "unconstrained": 37,
+   "gap_forced": 40
+  },
+  "coverage": 0.987012987012987,
+  "category": "domain_specialist",
+  "example_names": [
+   "medical_case_study_generator",
+   "medical_evidence_search",
+   "notifiable_disease_reporting_lookup",
+   "clinical_filter",
+   "clinical_guideline_fetcher",
+   "clinical_guideline_lookup"
+  ],
+  "example_desc": "Accepts patient attributes and proposed non-pharmacologic therapy, then flags contraindications, necessary lab monitoring and expected benefit downgrade based on ECCO, ACG or AGA guidance. Call before giving final recommendations.",
+  "mean_dense_top": 0.8553068366917697,
+  "priority": 0.16203440584518206
+ },
+ {
+  "cid": 11,
+  "label": "arithmetic_calculator",
+  "size": 228,
+  "n_problems": 43,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 21,
+   "math": 198,
+   "agentic": 3,
+   "wildchat": 4,
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 126,
+   "unconstrained": 102
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "arithmetic_calculator",
+   "calculator",
+   "basic_arithmetic_calculator",
+   "calculator.evaluate_expression",
+   "binomial_probability_calculator",
+   "arithmetic_solver"
+  ],
+  "example_desc": "Adds two integers together. Useful for accumulating quantities.",
+  "mean_dense_top": 0.9128088812556183,
+  "priority": 0.0
+ },
+ {
+  "cid": 4,
+  "label": "text_summarizer",
+  "size": 178,
+  "n_problems": 36,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 102,
+   "wildchat": 76
+  },
+  "conditions": {
+   "gap_forced": 63,
+   "unconstrained": 115
+  },
+  "coverage": 1.0,
+  "category": "verification_checking",
+  "example_names": [
+   "text_summarizer",
+   "citation_formatter",
+   "academic_essay_composer",
+   "academic_paper_formatter",
+   "academic_paper_generator",
+   "academic_outline_generator"
+  ],
+  "example_desc": "Analyzes a draft essay for compliance with assignment rules: correct parenthetical page citations, quotation mark usage for quoted words, citations for paraphrases, and evidence distribution across the specified page span. Use it before finalizing to get a structured report of issues and coverage ac",
+  "mean_dense_top": 0.8617721210035045,
+  "priority": 0.0
+ },
+ {
+  "cid": 3,
+  "label": "academic_literature_search",
+  "size": 199,
+  "n_problems": 23,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 75,
+   "agentic": 106,
+   "wildchat": 18
+  },
+  "conditions": {
+   "gap_forced": 93,
+   "unconstrained": 106
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "academic_literature_search",
+   "dblp_citation_query",
+   "academic_paper_search",
+   "dblp_author_collaborators",
+   "academic_source_retriever",
+   "dblp_author_lookup"
+  ],
+  "example_desc": "This tool allows searching for academic articles related to renewable energy communities in Europe, specifically in Germany and Spain. It can filter results based on keywords, publication date, and journal name.",
+  "mean_dense_top": 0.8776151076633127,
+  "priority": 0.0
+ },
+ {
+  "cid": 50,
+  "label": "translate_text",
+  "size": 84,
+  "n_problems": 20,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 57,
+   "wildbench": 27
+  },
+  "conditions": {
+   "gap_forced": 42,
+   "unconstrained": 42
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "translate_text",
+   "text_refiner",
+   "text_translator",
+   "back_translation_consistency_checker",
+   "compare_game_localization",
+   "cultural_translation_suggestion"
+  ],
+  "example_desc": "Performs back-translation using independent MT engines and compares with the source to flag semantic drift, omissions/additions, terminology mismatches, and tone/register issues. Use after drafting a translation to audit fidelity and get targeted revision suggestions.",
+  "mean_dense_top": 0.8939419225567863,
+  "priority": 0.0
+ },
+ {
+  "cid": 58,
+  "label": "local_business_search",
+  "size": 91,
+  "n_problems": 10,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 83,
+   "wildchat": 1,
+   "wildbench": 7
+  },
+  "conditions": {
+   "gap_forced": 44,
+   "unconstrained": 47
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "local_business_search",
+   "business_directory_search",
+   "park_status_checker",
+   "business_hours_checker",
+   "business_hours_lookup",
+   "business_locator"
+  ],
+  "example_desc": "Search for businesses by name and location to retrieve their addresses.",
+  "mean_dense_top": 0.8912427228885692,
+  "priority": 0.0
+ },
+ {
+  "cid": 33,
+  "label": "trigonometric_identity_solver",
+  "size": 49,
+  "n_problems": 8,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "math": 49
+  },
+  "conditions": {
+   "gap_forced": 31,
+   "unconstrained": 18
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "trigonometric_identity_solver",
+   "trigonometric_calculator",
+   "geometry_angle_at_vertex",
+   "symbolic_geometry_optimizer",
+   "trigonometric_inverse",
+   "vector_angle_calculator"
+  ],
+  "example_desc": "Computes the angle between two 3D vectors using the dot product formula: cos(\u03b8) = (u\u00b7v)/(||u|| ||v||). Returns the acute angle between the vectors, which represents the angle between lines with those direction vectors. Handles both skew and intersecting lines.",
+  "mean_dense_top": 0.8742828636753316,
+  "priority": 0.0
+ },
+ {
+  "cid": 187,
+  "label": "modify_order_item",
+  "size": 40,
+  "n_problems": 8,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 40
+  },
+  "conditions": {
+   "unconstrained": 22,
+   "gap_forced": 18
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "modify_order_item",
+   "update_order",
+   "update_order_item",
+   "modify_order",
+   "modify_order_items",
+   "modify_order_line"
+  ],
+  "example_desc": "Modifies an existing order by exchanging a product with a new one and updates the payment method if necessary. It is used when a user needs to change their order details.",
+  "mean_dense_top": 0.8081210255622864,
+  "priority": 0.0
+ },
+ {
+  "cid": 55,
+  "label": "get_historical_commodity_price",
+  "size": 99,
+  "n_problems": 7,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 99
+  },
+  "conditions": {
+   "gap_forced": 50,
+   "unconstrained": 49
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "get_historical_commodity_price",
+   "get_historical_commodity_prices",
+   "historical_commodity_price",
+   "get_commodity_price_history",
+   "get_commodity_price",
+   "commodity_futures_daily_change"
+  ],
+  "example_desc": "Fetches a time series of beverage volumes for a specified beverage type (e.g., coffee) over a date range, with optional grouping by date, hour, product, or location. Use when comparing adjacent days, validating single-day totals, or analyzing trends.",
+  "mean_dense_top": 0.9032492125877226,
+  "priority": 0.0
+ },
+ {
+  "cid": 5,
+  "label": "get_airbnb_listing_details",
+  "size": 68,
+  "n_problems": 5,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 68
+  },
+  "conditions": {
+   "gap_forced": 31,
+   "unconstrained": 37
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "get_airbnb_listing_details",
+   "get_listing_details",
+   "search_airbnb_listings",
+   "airbnb_listing_lookup",
+   "airbnb_listing_search",
+   "airbnb_listings_search_by_location"
+  ],
+  "example_desc": "Searches major accommodation and real-estate platforms to locate a specific listing by title, numeric id, and location. Returns candidate matches with platform, canonical listing_id, URL, and confidence. Use when the listing platform is unknown or the provided id/title may be ambiguous.",
+  "mean_dense_top": 0.9385276331621057,
+  "priority": 0.0
+ },
+ {
+  "cid": 30,
+  "label": "pdf_text_extractor",
+  "size": 33,
+  "n_problems": 5,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 31,
+   "wildchat": 1,
+   "agentic": 1
+  },
+  "conditions": {
+   "unconstrained": 17,
+   "gap_forced": 16
+  },
+  "coverage": 1.0,
+  "category": "file_media",
+  "example_names": [
+   "pdf_text_extractor",
+   "fetch_and_extract_pdf_content",
+   "webpage_video_extractor",
+   "analyze_webpage_download_capability",
+   "authenticated_hls_batch_downloader",
+   "batch_video_downloader"
+  ],
+  "example_desc": "Analyzes a webpage to determine if videos are downloadable, what authentication is required, the video hosting method (embedded, streaming protocol, direct links), and any DRM or technical restrictions. Returns technical details about how videos are served and what tools/methods would be compatible ",
+  "mean_dense_top": 0.893999153917486,
+  "priority": 0.0
+ },
+ {
+  "cid": 73,
+  "label": "prime_factorization",
+  "size": 34,
+  "n_problems": 5,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "math": 23,
+   "code": 10,
+   "wildchat": 1
+  },
+  "conditions": {
+   "gap_forced": 15,
+   "unconstrained": 19
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "prime_factorization",
+   "integer_factorization",
+   "is_prime",
+   "modular_arithmetic_solver",
+   "check_coprimality",
+   "check_primality"
+  ],
+  "example_desc": "Checks whether two integers are coprime (i.e., their greatest common divisor is 1). Returns the GCD and a boolean indicating coprimality. This is fundamental for determining when linear congruences have solutions.",
+  "mean_dense_top": 0.8923113521407632,
+  "priority": 0.0
+ },
+ {
+  "cid": 51,
+  "label": "base_converter",
+  "size": 21,
+  "n_problems": 4,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "math": 8,
+   "code": 13
+  },
+  "conditions": {
+   "unconstrained": 12,
+   "gap_forced": 9
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "base_converter",
+   "base_converter_tool",
+   "convert_base",
+   "convert_base_and_compare_digits",
+   "convert_integer_to_base",
+   "convert_number_base"
+  ],
+  "example_desc": "Converts a decimal integer to a specified base (2-36) and returns the digit representation as a string or list of digits. Handles bases up to 36 using standard alphanumeric digits.",
+  "mean_dense_top": 0.9020765594073704,
+  "priority": 0.0
+ },
+ {
+  "cid": 188,
+  "label": "modular_exponentiation",
+  "size": 18,
+  "n_problems": 3,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 5,
+   "math": 13
+  },
+  "conditions": {
+   "gap_forced": 15,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "modular_exponentiation",
+   "modular_inverse_exists",
+   "modular_exponentiation_mod_pow",
+   "modular_pow",
+   "modulo_reduce_sum",
+   "number_theory.modular_exponentiation"
+  ],
+  "example_desc": "Computes (base^exponent) mod modulus efficiently using binary exponentiation (square-and-multiply algorithm). This handles arbitrarily large exponents without overflow by applying the modulo operation at each step. Essential for cryptographic operations and number theory problems.",
+  "mean_dense_top": 0.8218328489197625,
+  "priority": 0.0
+ },
+ {
+  "cid": 47,
+  "label": "query_flight_database",
+  "size": 25,
+  "n_problems": 2,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 25
+  },
+  "conditions": {
+   "gap_forced": 11,
+   "unconstrained": 14
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "query_flight_database",
+   "flight_data_retrieval",
+   "aviationstack_historical_flights",
+   "flight_actual_duration",
+   "flight_delay_data.get_delay",
+   "flight_distance_filter"
+  ],
+  "example_desc": "Fetches historical flights worldwide for a given UTC date, with route metadata including origin/destination airports and, where available, precomputed route distance. Supports server-side filtering by minimum/maximum distance to reduce pagination. Use this to retrieve all flights on a date and direc",
+  "mean_dense_top": 0.930581226348877,
+  "priority": 0.0
+ },
+ {
+  "cid": 123,
+  "label": "energy_community_project_finder",
+  "size": 12,
+  "n_problems": 2,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 12
+  },
+  "conditions": {
+   "gap_forced": 8,
+   "unconstrained": 4
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "energy_community_project_finder",
+   "eu_energy_communities_repository_lookup",
+   "eu_energy_communities_source_finder",
+   "eu_energy_policy_data_access",
+   "eu_policy_and_legislation_retriever",
+   "eur_lex_document_search"
+  ],
+  "example_desc": "Searches a directory of renewable energy community projects across Europe. Use this to find specific examples of energy communities and retrieve their details, such as location, technology, legal structure, and size.",
+  "mean_dense_top": 0.8207866897185644,
+  "priority": 0.0
+ },
+ {
+  "cid": 21,
+  "label": "get_current_planetary_positions",
+  "size": 25,
+  "n_problems": 1,
+  "n_families": 7,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 25
+  },
+  "conditions": {
+   "unconstrained": 14,
+   "gap_forced": 11
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "get_current_planetary_positions",
+   "analyze_astrological_aspects",
+   "astrological_analysis",
+   "astrological_connection_analyzer",
+   "astrology.get_monthly_transit_analysis",
+   "calculate_astrological_aspects"
+  ],
+  "example_desc": "Analyzes the astrological aspects and transits between current celestial positions and a zodiac sign's typical birth chart placements. This should be called to interpret how current planetary movements affect the specific sign and generate meaningful predictions.",
+  "mean_dense_top": 0.9230903625488281,
+  "priority": 0.0
+ },
+ {
+  "cid": 145,
+  "label": "web_search",
+  "size": 26,
+  "n_problems": 11,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 14,
+   "wildbench": 11,
+   "agentic": 1
+  },
+  "conditions": {
+   "unconstrained": 14,
+   "gap_forced": 12
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "web_search",
+   "find_illustrative_examples",
+   "find_supporting_evidence",
+   "literary_allusion_retriever",
+   "mimesis_statistics_generator",
+   "open_web_search_retrieve"
+  ],
+  "example_desc": "Searches for real-world examples, stories, case studies, or historical anecdotes that illustrate a given concept or theme. Prioritizes relatable, concrete examples over abstract ones and can filter by domain (personal development, history, science, etc.).",
+  "mean_dense_top": 0.8813999203535227,
+  "priority": 0.0
+ },
+ {
+  "cid": 157,
+  "label": "neighborhood_boundary_lookup",
+  "size": 22,
+  "n_problems": 5,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 22
+  },
+  "conditions": {
+   "gap_forced": 17,
+   "unconstrained": 5
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "neighborhood_boundary_lookup",
+   "geocoding.get_coordinates_for_location",
+   "geocoding_lookup",
+   "get_us_postal_code_from_address",
+   "lookup_business_postal_code",
+   "municipal_boundary_lookup"
+  ],
+  "example_desc": "Translates a human-readable location name (like an address, neighborhood, or city) into its precise geographic coordinates (latitude and longitude) and its bounding box. Use this to find the coordinates for a named place before using another tool that requires a lat/lng input.",
+  "mean_dense_top": 0.8979127136143771,
+  "priority": 0.0
+ },
+ {
+  "cid": 109,
+  "label": "execute_sql_query",
+  "size": 15,
+  "n_problems": 3,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 13,
+   "wildchat": 2
+  },
+  "conditions": {
+   "gap_forced": 4,
+   "unconstrained": 11
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "execute_sql_query",
+   "database_query_executor",
+   "query_database_table",
+   "db_schema_introspect",
+   "execute_sqlite_query",
+   "get_table_schema"
+  ],
+  "example_desc": "Executes a query on a database to retrieve or count records based on given conditions. It is used when the task involves filtering or aggregating data stored in a database.",
+  "mean_dense_top": 0.8415403842926026,
+  "priority": 0.0
+ },
+ {
+  "cid": 8,
+  "label": "adaptive_cipher_training_system",
+  "size": 21,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 20,
+   "code": 1
+  },
+  "conditions": {
+   "gap_forced": 12,
+   "unconstrained": 9
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "adaptive_cipher_training_system",
+   "analyze_cipher_challenge",
+   "cipher_generator",
+   "cipher_generator_validator",
+   "cipher_practice_challenge_generator",
+   "cipher_practice_generator"
+  ],
+  "example_desc": "Generates cipher-solving challenges tailored to the user's current skill level and tracks performance over time. Automatically adjusts difficulty based on success rate and provides detailed feedback on solving approaches. Covers classical ciphers (Caesar, Vigen\u00e8re, Playfair, etc.), modern cryptograp",
+  "mean_dense_top": 0.9068217391059512,
+  "priority": 0.0
+ },
+ {
+  "cid": 49,
+  "label": "query_aws_documentation",
+  "size": 9,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 9
+  },
+  "conditions": {
+   "gap_forced": 4,
+   "unconstrained": 5
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "query_aws_documentation",
+   "aws_docs_snippets",
+   "aws_documentation_search",
+   "aws_elb_documentation_retriever",
+   "aws_infrastructure_simulator",
+   "aws_service_context_retriever"
+  ],
+  "example_desc": "Retrieves authoritative snippets and key terminology from official AWS documentation for specified services and topics. Use it to ground resume bullets in correct phrasing (e.g., CloudFront edge caching, API Gateway custom domain mappings) and avoid hallucinations. Call when you need concise, cited ",
+  "mean_dense_top": 0.8603483438491821,
+  "priority": 0.0
+ },
+ {
+  "cid": 68,
+  "label": "char_filter",
+  "size": 7,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 7
+  },
+  "conditions": {
+   "gap_forced": 7
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "char_filter",
+   "character_filter",
+   "filter_characters_from_string",
+   "string_character_filter",
+   "string_filter_characters",
+   "string_filter_remove_chars"
+  ],
+  "example_desc": "Filters characters in a string based on a given condition. It can be used to separate uppercase characters from the rest.",
+  "mean_dense_top": 0.8149160827909198,
+  "priority": 0.0
+ },
+ {
+  "cid": 112,
+  "label": "date_parser",
+  "size": 9,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 8,
+   "math": 1
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "verification_checking",
+  "example_names": [
+   "date_parser",
+   "date_string_validator",
+   "date_validator.is_valid",
+   "mdy_date_rules_check",
+   "month_day_calculator",
+   "parse_and_validate_date_format"
+  ],
+  "example_desc": "Parses a date string into its month, day, and year components. It should handle different date formats and return the components if the date string is in the correct format.",
+  "mean_dense_top": 0.8011324803034464,
+  "priority": 0.0
+ },
+ {
+  "cid": 129,
+  "label": "extract_numbers_from_text",
+  "size": 10,
+  "n_problems": 2,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "code": 8,
+   "wildchat": 2
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 5
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "extract_numbers_from_text",
+   "extract_numbers_from_string",
+   "formatted_text_span_extractor",
+   "fruit_count_extractor",
+   "labeled_quantity_extractor",
+   "parallel_phrase_extractor"
+  ],
+  "example_desc": "Extracts numbers from a given string. It can handle strings with multiple numbers and different formatting.",
+  "mean_dense_top": 0.8583774983882904,
+  "priority": 0.0
+ },
+ {
+  "cid": 7,
+  "label": "anion_gap_calculator",
+  "size": 13,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 13
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 7
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "anion_gap_calculator",
+   "calculate_anion_gap",
+   "medical_calculator",
+   "acid_base_and_gap_calculator",
+   "acute_dka_assistant",
+   "calculate_clinical_metrics"
+  ],
+  "example_desc": "Computes anion gap (with optional albumin correction), Winter\u2019s expected PaCO2, delta gap assessment, estimated serum osmolality, and osmolal gap from provided labs. Use when you need error-free metabolic calculations to characterize acidosis and quantify gaps to support DKA diagnosis and detect mix",
+  "mean_dense_top": 0.817320860349215,
+  "priority": 0.0
+ },
+ {
+  "cid": 14,
+  "label": "agent_persona.set_persona",
+  "size": 9,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 9
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "verification_checking",
+  "example_names": [
+   "agent_persona.set_persona",
+   "maintain_character_state",
+   "none_needed",
+   "parse_roleplay_commands",
+   "persona_enforcer",
+   "persona_guardrail"
+  ],
+  "example_desc": "Sets or updates the agent's system-level persona for the current conversation. Use this to make the agent adopt a specific character, personality, or set of behavioral rules that persist across multiple turns. This is for long-term character adoption, not for a single reply.",
+  "mean_dense_top": 0.8307731813854642,
+  "priority": 0.0
+ },
+ {
+  "cid": 44,
+  "label": "resume_point_generator",
+  "size": 10,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 10
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 5
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "resume_point_generator",
+   "resume_bullet_optimizer",
+   "ats_keyword_suggester",
+   "keyword_extractor",
+   "resume_builder.generate_bullet_points",
+   "resume_cloud_bullet_writer"
+  ],
+  "example_desc": "Retrieves prioritized ATS keywords, action verbs, and impact phrases from up-to-date job postings, recruiter heuristics, and parsing rules relevant to provided technologies and roles. Use before writing bullets to guide vocabulary, outcomes, and screening-aligned terms.",
+  "mean_dense_top": 0.8736580073833465,
+  "priority": 0.0
+ },
+ {
+  "cid": 56,
+  "label": "bond_price_calculator",
+  "size": 12,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 12
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 6
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "bond_price_calculator",
+   "calculate_bond_price",
+   "bond_market_data_lookup",
+   "bond_pricing_calculator",
+   "cash_flow_present_value_calculator",
+   "finance_bond_price_calculator"
+  ],
+  "example_desc": "Retrieves current market data for government or corporate bonds, including yields, prices, and coupon details for specified maturities and issuers. Useful for comparing calculated values with real market data or adjusting inputs.",
+  "mean_dense_top": 0.8481146345535914,
+  "priority": 0.0
+ },
+ {
+  "cid": 67,
+  "label": "cfx_forums_search",
+  "size": 14,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 14
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 5
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "cfx_forums_search",
+   "cfx_natives_lookup",
+   "fivem_api_reference_lookup",
+   "fivem_client_server_pattern_translator",
+   "fivem_community_forum_search",
+   "fivem_native_function_search"
+  ],
+  "example_desc": "Search the Cfx.re/FiveM community forums and docs discussions for threads, answers, and code snippets about specific natives or server-side equivalents. Use this when looking for practical solutions, patterns, or confirmations that a native is client-only and suggested server alternatives.",
+  "mean_dense_top": 0.8045272954872676,
+  "priority": 0.0
+ },
+ {
+  "cid": 79,
+  "label": "triangle_inequality_checker",
+  "size": 11,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "math": 11
+  },
+  "conditions": {
+   "gap_forced": 7,
+   "unconstrained": 4
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "triangle_inequality_checker",
+   "triangle_inequality_validator",
+   "check_triangle_inequality",
+   "geometry.triangle_max_third_side",
+   "geometry_find_max_triangle_side",
+   "geometry_verify_triangle_inequality"
+  ],
+  "example_desc": "Validates whether three given side lengths can form a valid triangle by checking the triangle inequality theorem: the sum of any two sides must be greater than the third side. Returns whether the sides form a valid triangle and, if not, which inequality fails.",
+  "mean_dense_top": 0.8283098556778647,
+  "priority": 0.0
+ },
+ {
+  "cid": 104,
+  "label": "creative_route_generator",
+  "size": 17,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 17
+  },
+  "conditions": {
+   "gap_forced": 9,
+   "unconstrained": 8
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "creative_route_generator",
+   "railway_route_database",
+   "generate_fantasy_railway_scenarios",
+   "generate_train_route_ideas",
+   "geography_generator",
+   "get_train_simulation_design_patterns"
+  ],
+  "example_desc": "Generates imaginative railway route concepts for train simulations, combining fictional elements with realistic railway characteristics. Use when needing creative inspiration for hypothetical or fantasy routes that don't exist in real-world databases.",
+  "mean_dense_top": 0.8655354205299827,
+  "priority": 0.0
+ },
+ {
+  "cid": 156,
+  "label": "geo_travel_scam_retriever",
+  "size": 15,
+  "n_problems": 1,
+  "n_families": 6,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 15
+  },
+  "conditions": {
+   "unconstrained": 6,
+   "gap_forced": 9
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "geo_travel_scam_retriever",
+   "get_travel_safety_information",
+   "local_expert_knowledge_base",
+   "morocco_scams_info_retrieval",
+   "morocco_tourist_scam_catalog",
+   "morocco_travel_safety_resources"
+  ],
+  "example_desc": "Aggregates up-to-date, region-scoped information on common traveler scams from authoritative advisories, local news, tourism boards, and high-signal traveler forums. It normalizes entries into scam types, tactics, locations, and prevention advice, and returns citations with freshness and confidence ",
+  "mean_dense_top": 0.8381254553794861,
+  "priority": 0.0
+ },
+ {
+  "cid": 208,
+  "label": "process_payment",
+  "size": 24,
+  "n_problems": 9,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 24
+  },
+  "conditions": {
+   "gap_forced": 15,
+   "unconstrained": 9
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "process_payment",
+   "transaction_processor",
+   "update_payment_method",
+   "payment_authorize",
+   "payment_process_transaction",
+   "payment_processor"
+  ],
+  "example_desc": "Performs a real-time authorization (hold) on a credit-card token for a given amount without actually charging it. Use this to verify that the card is open, within its limit, and not flagged for fraud before you attempt any order or exchange that might place a charge on the card.",
+  "mean_dense_top": 0.8470293780167898,
+  "priority": 0.0
+ },
+ {
+  "cid": 59,
+  "label": "discount_calculator",
+  "size": 18,
+  "n_problems": 6,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 4,
+   "wildbench": 3,
+   "math": 11
+  },
+  "conditions": {
+   "gap_forced": 11,
+   "unconstrained": 7
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "discount_calculator",
+   "calculate_exchange_price",
+   "calculate_item_price",
+   "calculate_tip_amount",
+   "calculate_tip_total",
+   "calculate_total_cost_after_discount"
+  ],
+  "example_desc": "Calculates the price difference for exchanging or modifying a product to different specifications. Applies current pricing, depreciation rules for used items, restocking fees, and promotional credits to determine final amount owed or refunded.",
+  "mean_dense_top": 0.8373077246877882,
+  "priority": 0.0
+ },
+ {
+  "cid": 34,
+  "label": "calculate_animal_legs",
+  "size": 11,
+  "n_problems": 3,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "math": 9,
+   "wildchat": 2
+  },
+  "conditions": {
+   "unconstrained": 3,
+   "gap_forced": 8
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "calculate_animal_legs",
+   "animal_anatomy_lookup",
+   "animal_database.get_animal_info",
+   "animal_leg_count_calculator",
+   "calculate_total_legs",
+   "get_pet_leg_count"
+  ],
+  "example_desc": "Returns the number of legs for specific animal species based on biological taxonomy. Use when solving problems involving counting animal limbs or when uncertain about standard leg counts for particular species.",
+  "mean_dense_top": 0.8340383659709584,
+  "priority": 0.0
+ },
+ {
+  "cid": 92,
+  "label": "sum_of_digits",
+  "size": 9,
+  "n_problems": 3,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 8,
+   "math": 1
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "sum_of_digits",
+   "digit_sum_calculator",
+   "compute_digit_sum",
+   "digit_sum",
+   "get_digits_from_integer",
+   "utils.get_digits"
+  ],
+  "example_desc": "Computes the sum of digits for an integer, handling negative numbers by treating the negative sign as belonging only to the first digit. For example, -12 would be computed as -1 + 2 = 1, and -1 as just -1. This is essential for custom sorting algorithms that depend on digit-based calculations.",
+  "mean_dense_top": 0.8526439401838515,
+  "priority": 0.0
+ },
+ {
+  "cid": 78,
+  "label": "filter_uppercase_chars",
+  "size": 7,
+  "n_problems": 2,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 7
+  },
+  "conditions": {
+   "gap_forced": 7
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "filter_uppercase_chars",
+   "check_is_uppercase",
+   "filter_by_case",
+   "string_utils.extract_by_case",
+   "unicode_string_case_classifier",
+   "validate_string_collection_case"
+  ],
+  "example_desc": "Determines whether a given character is an uppercase letter (A-Z or Unicode uppercase). Returns a boolean indicating uppercase status. Use this to filter characters before processing them.",
+  "mean_dense_top": 0.865874571459634,
+  "priority": 0.0
+ },
+ {
+  "cid": 138,
+  "label": "filesystem_scanner",
+  "size": 11,
+  "n_problems": 2,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 11
+  },
+  "conditions": {
+   "unconstrained": 5,
+   "gap_forced": 6
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "filesystem_scanner",
+   "init_filesystem_metadata_db",
+   "list_files",
+   "manage_directory_metadata",
+   "sqlite_database_manager",
+   "sqlite_directory_metadata"
+  ],
+  "example_desc": "Recursively scans a given directory path and returns metadata (file name, path, size, type, modification time) for all files and subdirectories. Call this to capture the initial state of a directory or to update the database after changes. It provides the raw data needed to populate the SQLite datab",
+  "mean_dense_top": 0.8086642243645408,
+  "priority": 0.0
+ },
+ {
+  "cid": 62,
+  "label": "calculate_max_price_spread_date",
+  "size": 5,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "agentic": 5
+  },
+  "conditions": {
+   "gap_forced": 2,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "calculate_max_price_spread_date",
+   "compute_date_of_max_spread",
+   "compute_max_price_spread_date",
+   "financial_datafind_max_daily_spread",
+   "timeseries_extrema_finder"
+  ],
+  "example_desc": "Analyzes a time-series of price data to find the date with the maximum intraday spread (difference between high and low). Performs aggregation and comparison across all data points to identify the optimal date.",
+  "mean_dense_top": 0.8324978351593018,
+  "priority": 0.0
+ },
+ {
+  "cid": 81,
+  "label": "classify_key_case",
+  "size": 5,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "code": 5
+  },
+  "conditions": {
+   "gap_forced": 5
+  },
+  "coverage": 1.0,
+  "category": "verification_checking",
+  "example_names": [
+   "classify_key_case",
+   "dict_key_case_audit",
+   "extract_and_type_check_keys",
+   "inspect_dictionary_keys",
+   "key_case_consistency_checker"
+  ],
+  "example_desc": "Accepts a single dictionary key and returns its data type and, if it is a string, its case classification (lower, upper, mixed, or non-alpha). Designed to be called once per key so the agent can tally results and decide if the whole dictionary satisfies the all-lower or all-upper requirement.",
+  "mean_dense_top": 0.7468614697456359,
+  "priority": 0.0
+ },
+ {
+  "cid": 121,
+  "label": "Education_Institute_Reviews.search_reviews",
+  "size": 8,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 8
+  },
+  "conditions": {
+   "gap_forced": 6,
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "Education_Institute_Reviews.search_reviews",
+   "generate_reviews",
+   "generate_synthetic_reviews",
+   "generate_testimonial_reviews",
+   "synthetic_review_generator",
+   "testimonial_collection_campaign"
+  ],
+  "example_desc": "This tool searches for and retrieves user-submitted reviews for educational institutes, such as coaching centers or summer camps, based on location and institute name. It filters reviews by reviewer relationship (e.g., parent, guardian) and content to provide authentic testimonials. Call it when you",
+  "mean_dense_top": 0.8692168220877647,
+  "priority": 0.0
+ },
+ {
+  "cid": 174,
+  "label": "linear_algebra_minor_cofactor_calculator",
+  "size": 6,
+  "n_problems": 1,
+  "n_families": 5,
+  "families": [
+   "anthropic",
+   "meta",
+   "moonshot",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 6
+  },
+  "conditions": {
+   "gap_forced": 4,
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "linear_algebra_minor_cofactor_calculator",
+   "matrix_algebra_verifier",
+   "matrix_minor_calculator",
+   "matrix_minor_verifier",
+   "matrix_operation_validator",
+   "matrix_operation_verifier"
+  ],
+  "example_desc": "Computes the matrix minor and/or cofactor for a given square numeric matrix at a specified (row, col). Supports arbitrary N x N matrices, returns the reduced submatrix used, and uses stable determinant methods for the submatrix. Call this to obtain the correct value to validate a user\u2019s implementati",
+  "mean_dense_top": 0.7671136856079102,
+  "priority": 0.0
+ },
+ {
+  "cid": 66,
+  "label": "catalog_search",
+  "size": 12,
+  "n_problems": 6,
+  "n_families": 4,
+  "families": [
+   "deepseek",
+   "meta",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 12
+  },
+  "conditions": {
+   "gap_forced": 8,
+   "unconstrained": 4
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "catalog_search",
+   "catalog_search_match_product",
+   "product_catalog_resolver",
+   "product_catalog_search",
+   "product_exchange_tool",
+   "product_info_modifier"
+  ],
+  "example_desc": "Queries the merchant\u2019s live product catalog and returns items that are currently in stock and match the provided filters (category, size, color, features). Use it whenever a customer needs to see replacement choices for an exchange or wants to browse alternatives.",
+  "mean_dense_top": 0.8574574093023936,
+  "priority": 0.0
+ },
+ {
+  "cid": 53,
+  "label": "basketball_tournament_data_lookup",
+  "size": 6,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "deepseek",
+   "google",
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 6
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 4
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "basketball_tournament_data_lookup",
+   "ncaa_broadcast_commentary_retrieval",
+   "ncaa_sports.get_tournament_bracket",
+   "ncaa_tournament_context_expander",
+   "sports_data_retrieval",
+   "sports_event_summary_fetcher"
+  ],
+  "example_desc": "Retrieves structured data about NCAA basketball tournaments, including teams, dates, scores, and champions. Call it when you need verified historical sports tournament information.",
+  "mean_dense_top": 0.892045130332311,
+  "priority": 0.0
+ },
+ {
+  "cid": 87,
+  "label": "collatz_extract_odd_sorted",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "deepseek",
+   "google",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 4
+  },
+  "conditions": {
+   "gap_forced": 1,
+   "unconstrained": 3
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "collatz_extract_odd_sorted",
+   "collatz_sequence_generator",
+   "compute_collatz_sequence",
+   "mathematics_get_collatz_sequence"
+  ],
+  "example_desc": "Given a positive integer n, computes the Collatz sequence and returns only the odd numbers from that sequence, sorted in increasing order. This is a specialized extraction tool that filters the Collatz sequence to odd values and handles the sorting requirement directly.",
+  "mean_dense_top": 0.9158324301242828,
+  "priority": 0.0
+ },
+ {
+  "cid": 103,
+  "label": "creative.generate_puns",
+  "size": 5,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "google",
+   "openai"
+  ],
+  "corpora": {
+   "wildbench": 5
+  },
+  "conditions": {
+   "gap_forced": 4,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "creative.generate_puns",
+   "pun_localization_studio",
+   "punny_name_generator",
+   "puns_and_wordplay_analyzer",
+   "translate_with_cultural_wordplay"
+  ],
+  "example_desc": "Generates a list of puns and clever wordplay related to a set of input keywords. Call this tool when a creative, humorous, or pun-based name or phrase is needed for a topic, such as naming a character or product.",
+  "mean_dense_top": 0.9018661379814148,
+  "priority": 0.0
+ },
+ {
+  "cid": 137,
+  "label": "file_writer",
+  "size": 7,
+  "n_problems": 1,
+  "n_families": 4,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "wildbench": 7
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 5
+  },
+  "coverage": 1.0,
+  "category": "file_media",
+  "example_names": [
+   "file_writer",
+   "generate_and_save_invoice",
+   "generate_formatted_report_file",
+   "generate_sales_report",
+   "sales_data_manager",
+   "update_sales_report"
+  ],
+  "example_desc": "Writes data to files, such as customer invoices and sales reports. It takes the file name and content as input.",
+  "mean_dense_top": 0.8550291572298322,
+  "priority": 0.0
+ },
+ {
+  "cid": 251,
+  "label": "unit_test_validator",
+  "size": 5,
+  "n_problems": 5,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 5
+  },
+  "conditions": {
+   "unconstrained": 4,
+   "gap_forced": 1
+  },
+  "coverage": 1.0,
+  "category": "verification_checking",
+  "example_names": [
+   "unit_test_validator",
+   "verify_test_cases",
+   "test_case_verifier"
+  ],
+  "example_desc": "Validates a proposed solution against provided example inputs and expected outputs, reporting pass/fail status for each case with detailed mismatch information.",
+  "mean_dense_top": 0.7632756471633911,
+  "priority": 0.0
+ },
+ {
+  "cid": 43,
+  "label": "ascii_music_parser",
+  "size": 5,
+  "n_problems": 2,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 4,
+   "wildbench": 1
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "ascii_music_parser",
+   "ascii_to_beats_mapper",
+   "music_notation_parser",
+   "parse_music_notation",
+   "rhythm_engine"
+  ],
+  "example_desc": "Parses ASCII music notation strings using configurable symbol-to-value mappings. Takes a notation string and a legend mapping symbols to numeric values, returns a list of parsed values. Supports multi-character symbols and whitespace-delimited entries.",
+  "mean_dense_top": 0.8088926076889038,
+  "priority": 0.0
+ },
+ {
+  "cid": 63,
+  "label": "carrot_consumption_calculator",
+  "size": 5,
+  "n_problems": 2,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "google",
+   "meta"
+  ],
+  "corpora": {
+   "code": 4,
+   "math": 1
+  },
+  "conditions": {
+   "unconstrained": 3,
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "carrot_consumption_calculator",
+   "calculate_rabbit_meal_outcome",
+   "calorie_intake_calculator",
+   "carrot_meal_calculator"
+  ],
+  "example_desc": "Calculates the outcome of a rabbit's meal. Given the number of carrots a rabbit has already eaten, the number it needs to eat, and the number of carrots available, this tool returns the total number of carrots eaten and the final number of carrots remaining.",
+  "mean_dense_top": 0.8240669131278991,
+  "priority": 0.0
+ },
+ {
+  "cid": 265,
+  "label": "write_file",
+  "size": 3,
+  "n_problems": 2,
+  "n_families": 3,
+  "families": [
+   "google",
+   "openai",
+   "qwen"
+  ],
+  "corpora": {
+   "wildchat": 1,
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 2,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "file_media",
+  "example_names": [
+   "write_file",
+   "write_text_file",
+   "write_to_file"
+  ],
+  "example_desc": "Writes or overwrites a file with the provided content on the local file system. This is essential for creating source code files (like the requested C++ files), configuration files, or saving any text-based output.",
+  "mean_dense_top": 0.8272862037022909,
+  "priority": 0.0
+ },
+ {
+  "cid": 42,
+  "label": "ascii_character_analyzer",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "meta"
+  ],
+  "corpora": {
+   "code": 4
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "ascii_character_analyzer",
+   "ascii_code",
+   "get_ascii_code",
+   "sum_uppercase_ascii"
+  ],
+  "example_desc": "This tool analyzes a character and returns its ASCII value along with character properties like case. It is useful when you need to verify ASCII codes or filter characters by case. Call it when processing text character by character to ensure accurate numerical values.",
+  "mean_dense_top": 0.8252710700035095,
+  "priority": 0.0
+ },
+ {
+  "cid": 97,
+  "label": "course_lms_artifact_fetcher",
+  "size": 7,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 7
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 4
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "course_lms_artifact_fetcher",
+   "get_class_session_transcript_and_materials",
+   "personal_memory_retriever",
+   "reflection_journaling.save_session_notes",
+   "retrieve_course_materials",
+   "retrieve_user_activity_records"
+  ],
+  "example_desc": "Fetch authoritative course materials from an LMS (e.g., Canvas, Blackboard, Moodle, D2L) including the assignment prompt, rubric, panelist bios, pre-module readings, video transcripts, and discussion posts. Call this to ground the reflection in the exact instructions and class artifacts.",
+  "mean_dense_top": 0.851058440549033,
+  "priority": 0.0
+ },
+ {
+  "cid": 143,
+  "label": "financial_indicators.calculate_kdj",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "deepseek",
+   "google",
+   "meta"
+  ],
+  "corpora": {
+   "wildbench": 3
+  },
+  "conditions": {
+   "gap_forced": 3
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "financial_indicators.calculate_kdj",
+   "list_kdj_calculator",
+   "technical_indicators_kdj_calculator"
+  ],
+  "example_desc": "Calculates the KDJ (Stochastic) indicator values (K, D, and J lines) from provided lists of high, low, and close prices. This should be used when you have a time series of price data and need to compute the KDJ indicator. It's a flexible alternative to tools that fetch data and compute indicators in",
+  "mean_dense_top": 0.9146713614463806,
+  "priority": 0.0
+ },
+ {
+  "cid": 190,
+  "label": "multi_leg_journey_planner",
+  "size": 4,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "anthropic",
+   "deepseek",
+   "moonshot"
+  ],
+  "corpora": {
+   "math": 4
+  },
+  "conditions": {
+   "gap_forced": 3,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "multi_leg_journey_planner",
+   "multi_step_time_calculator",
+   "sum_time_segments",
+   "time_distance_calculator"
+  ],
+  "example_desc": "Given a list of journey legs each defined by distance and speed, plus optional rest durations after any leg, returns the total elapsed time and per-leg details. Use when a trip is broken into multiple contiguous segments with possible pauses in between.",
+  "mean_dense_top": 0.8761415928602219,
+  "priority": 0.0
+ },
+ {
+  "cid": 213,
+  "label": "poverty_data.get_statistics",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 3,
+  "families": [
+   "google",
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 3
+  },
+  "conditions": {
+   "gap_forced": 3
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "poverty_data.get_statistics",
+   "poverty_simulation_log_analyzer",
+   "poverty_terms_explainer"
+  ],
+  "example_desc": "Retrieves specific, citable statistics about the realities of poverty from curated databases (e.g., government, academic). This is useful for grounding a reflection in factual data, moving beyond anecdotal experience from a simulation to the real-world phenomena it represents.",
+  "mean_dense_top": 0.8654957016309103,
+  "priority": 0.0
+ },
+ {
+  "cid": 71,
+  "label": "check_all_digits_odd",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "meta"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "check_all_digits_odd",
+   "check_odd_and_position"
+  ],
+  "example_desc": "Checks if all digits in a given positive integer are odd. Call this to filter numbers that have no even digits. Returns True if every digit is odd, False otherwise.",
+  "mean_dense_top": 0.6700113415718079,
+  "priority": 0.0
+ },
+ {
+  "cid": 227,
+  "label": "resolve_person_identity",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 2,
+  "families": [
+   "google",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "resolve_person_identity",
+   "user_lookup_by_name"
+  ],
+  "example_desc": "Looks up a person in an organization\u2019s directory and returns a unique person_id given partial identifiers like name and optional metadata. Use this to disambiguate common names before querying attendance or records. Enforces permission scopes for accessing personally identifiable information.",
+  "mean_dense_top": 0.8641845285892487,
+  "priority": 0.0
+ },
+ {
+  "cid": 16,
+  "label": "airport_distance_calculator",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "airport_distance_calculator",
+   "great_circle_distance_filter"
+  ],
+  "example_desc": "Calculates the distance between two airports given their airport codes or coordinates. This tool is necessary to determine if a flight's distance is greater than 500 miles.",
+  "mean_dense_top": 0.9315127730369568,
+  "priority": 0.0
+ },
+ {
+  "cid": 76,
+  "label": "check_flyable",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "anthropic",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "check_flyable",
+   "no_tool_needed"
+  ],
+  "example_desc": "Accepts a list of integers and a weight limit, returning True only when the list is palindromic and its sum is \u2264 the limit. Call this whenever you need to decide if an object represented by a list will fly under a weight constraint.",
+  "mean_dense_top": 0.6423552334308624,
+  "priority": 0.0
+ },
+ {
+  "cid": 113,
+  "label": "day_mood_tracker",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "meta",
+   "moonshot"
+  ],
+  "corpora": {
+   "math": 2
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 1
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "day_mood_tracker",
+   "mood_calendar_analyzer"
+  ],
+  "example_desc": "Tracks the number of good, bad, and neutral days over a specified period. It can initialize with given counts and update these counts based on new information.",
+  "mean_dense_top": 0.867982029914856,
+  "priority": 0.0
+ },
+ {
+  "cid": 131,
+  "label": "ffmpeg_command_explainer",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "meta"
+  ],
+  "corpora": {
+   "wildchat": 3
+  },
+  "conditions": {
+   "unconstrained": 1,
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "file_media",
+  "example_names": [
+   "ffmpeg_command_explainer",
+   "video_content_analyzer",
+   "video_metadata_extractor"
+  ],
+  "example_desc": "This tool interprets FFmpeg command-line arguments and explains their effects on media capture, encoding, and output. It helps users understand complex FFmpeg invocations for tasks like screen recording.",
+  "mean_dense_top": 0.8609709938367208,
+  "priority": 0.0
+ },
+ {
+  "cid": 159,
+  "label": "get_metric_value_for_date",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "anthropic",
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 2
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "get_metric_value_for_date",
+   "query_coffee_metrics"
+  ],
+  "example_desc": "Retrieves the recorded value(s) of a named quantitative user metric for a specific calendar date from connected personal data stores, with optional aggregation and unit conversion. Use when asked questions like 'What was the volume of coffee on 2020-06-24?'.",
+  "mean_dense_top": 0.8047904670238495,
+  "priority": 0.0
+ },
+ {
+  "cid": 167,
+  "label": "indoor_airflow_from_outdoor_wind",
+  "size": 3,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 3
+  },
+  "conditions": {
+   "unconstrained": 2,
+   "gap_forced": 1
+  },
+  "coverage": 1.0,
+  "category": "domain_specialist",
+  "example_names": [
+   "indoor_airflow_from_outdoor_wind",
+   "indoor_airflow_from_wind",
+   "wind_pressure_inside_calculation"
+  ],
+  "example_desc": "Estimates indoor air velocities, gusts, and pressure differentials at a specified location inside a building given outdoor wind conditions and building envelope characteristics. Call this to determine whether wind outside can produce meaningful airflow or pressure impulses indoors near the stacked o",
+  "mean_dense_top": 0.6097843845685323,
+  "priority": 0.0
+ },
+ {
+  "cid": 170,
+  "label": "interval_prime_checker",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "moonshot"
+  ],
+  "corpora": {
+   "code": 2
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "interval_prime_checker",
+   "prime_checker"
+  ],
+  "example_desc": "Computes the intersection of two closed integer intervals and determines if the length of that intersection is a prime number. Handles negative numbers, zero-length intersections, and edge cases like single-point intersections correctly.",
+  "mean_dense_top": 0.7829771637916565,
+  "priority": 0.0
+ },
+ {
+  "cid": 211,
+  "label": "polygon_interior_point_counter",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "anthropic",
+   "qwen"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 1,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "polygon_interior_point_counter",
+   "rasterize_and_count_interior_points"
+  ],
+  "example_desc": "Counts the number of integer lattice points (grid points) that lie strictly inside or on the boundary of a polygon. Uses Pick's theorem or direct grid scanning to determine interior points, boundary points, and total enclosed points. This is essential for comparing area calculations with discrete gr",
+  "mean_dense_top": 0.6698918044567108,
+  "priority": 0.0
+ },
+ {
+  "cid": 216,
+  "label": "production_timeline_and_credits",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "moonshot",
+   "openai"
+  ],
+  "corpora": {
+   "wildchat": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "search_retrieval",
+  "example_names": [
+   "production_timeline_and_credits",
+   "web_series_production_history"
+  ],
+  "example_desc": "Build a verifiable timeline for a media franchise showing releases, staff/writer credits per episode/volume, studio changes, and notable production events, with citations. It aggregates from official credits, studio posts, interviews, press releases, and reputable databases to show before/after snap",
+  "mean_dense_top": 0.8487375378608704,
+  "priority": 0.0
+ },
+ {
+  "cid": 238,
+  "label": "solve_weight_capacity_constraint",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "anthropic",
+   "meta"
+  ],
+  "corpora": {
+   "math": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "solve_weight_capacity_constraint",
+   "weight_limit_calculator"
+  ],
+  "example_desc": "Solves optimization problems involving weight capacity constraints. Given a maximum weight limit, base weight, and item weights, calculates the maximum number of items that can be added without exceeding the limit. Handles both single-item and multi-item scenarios with different weight classes.",
+  "mean_dense_top": 0.7812667787075043,
+  "priority": 0.0
+ },
+ {
+  "cid": 263,
+  "label": "watch_modifier_update_attributes",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 2,
+  "families": [
+   "deepseek",
+   "moonshot"
+  ],
+  "corpora": {
+   "agentic": 2
+  },
+  "conditions": {
+   "gap_forced": 2
+  },
+  "coverage": 1.0,
+  "category": "data_access",
+  "example_names": [
+   "watch_modifier_update_attributes",
+   "wristwatch_modify_attributes"
+  ],
+  "example_desc": "This tool allows updating or modifying specific attributes of a wristwatch, such as strap material or dial color, identified by a unique watch ID. Use it when you need to change properties of a watch in the database.",
+  "mean_dense_top": 0.8849639594554901,
+  "priority": 0.0
+ },
+ {
+  "cid": 135,
+  "label": "file_manager",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 1,
+  "families": [
+   "meta"
+  ],
+  "corpora": {
+   "wildbench": 1,
+   "wildchat": 1
+  },
+  "conditions": {
+   "gap_forced": 1,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "file_media",
+  "example_names": [
+   "file_manager",
+   "file_system_manager"
+  ],
+  "example_desc": "Manages file operations such as creating, writing, and saving text files. It will be used to generate invoices for customers and a final sales report.",
+  "mean_dense_top": 0.7190956771373749,
+  "priority": 0.0
+ },
+ {
+  "cid": 178,
+  "label": "listing_page_scrape_and_extract",
+  "size": 2,
+  "n_problems": 2,
+  "n_families": 1,
+  "families": [
+   "openai"
+  ],
+  "corpora": {
+   "agentic": 2
+  },
+  "conditions": {
+   "unconstrained": 2
+  },
+  "coverage": 1.0,
+  "category": "web_browsing",
+  "example_names": [
+   "listing_page_scrape_and_extract",
+   "public_listing_page_price_scraper"
+  ],
+  "example_desc": "Loads the public listing webpage in a headless browser, renders client-side JavaScript, and extracts the review count via ordered selectors or a JS evaluation snippet. Use as a fallback or for cross-checking API results when a public page is accessible.",
+  "mean_dense_top": 0.7954081892967224,
+  "priority": 0.0
+ },
+ {
+  "cid": 247,
+  "label": "supply_chain_resilience_simulator",
+  "size": 2,
+  "n_problems": 1,
+  "n_families": 1,
+  "families": [
+   "moonshot"
+  ],
+  "corpora": {
+   "wildbench": 2
+  },
+  "conditions": {
+   "gap_forced": 1,
+   "unconstrained": 1
+  },
+  "coverage": 1.0,
+  "category": "computation",
+  "example_names": [
+   "supply_chain_resilience_simulator"
+  ],
+  "example_desc": "Runs counterfactual simulations of medical supply availability under crisis conditions, comparing outcomes between globalized vs. localized production networks. Models demand surges, border closures, factory shutdowns, and transportation disruptions to estimate mortality and economic impacts of diff",
+  "mean_dense_top": 0.6562856137752533,
+  "priority": 0.0
+ }
+]

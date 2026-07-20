@@ -1,0 +1,25 @@
+[project]
+name = "research-workspace"
+version = "0.1.0"
+description = "Research workspace for experiments"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=1.14.0",
+    "datasets>=5.0.0",
+    "huggingface-hub>=1.24.0",
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "openai>=2.46.0",
+    "pandas>=2.3.3",
+    "pypdf>=6.14.2",
+    "pytz>=2026.2",
+    "rank-bm25>=0.2.2",
+    "requests>=2.34.2",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.15.3",
+    "sentence-transformers>=5.6.0",
+    "tenacity>=9.1.4",
+]
+
+[tool.uv]
+package = false

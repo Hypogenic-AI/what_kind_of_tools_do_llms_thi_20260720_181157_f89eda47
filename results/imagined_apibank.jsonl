@@ -1,0 +1,21 @@
+{"source": "apibank", "category": "imagined", "name": "QueryMeeting", "description": "The API for retrieving the meeting details from the user's calendar.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "EmailReminder", "description": "This API sends an email reminder to the user with the meeting details.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "GetWeatherForCoordinates", "description": "Retrieves current weather information based on the provided coordinates.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "ClothingRecommendation", "description": "API for providing clothing recommendations based on weather conditions.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "OrganizationMembers", "description": "API to retrieve the list of members in the organization.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "TravelStatus", "description": "API for retrieving the current travel status of each member.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "AddMeeting", "description": "This API allows users to make a reservation for a meeting and store the meeting information in the database.Function\uff1aAllow users to make a reservation for a meeting.Exception Handling\uff1a1. If the reservation is successful, return a success message.2. If the reservation fails, return a corresponding error message.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "Geocoding", "description": "The API for converting an address or place name to geographical coordinates.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "NearbyRestaurants", "description": "Retrieves nearby restaurants based on the provided coordinates and search parameters.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "UserMoviePreferences", "description": "API for retrieving user preferences for movie recommendations.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "UserWatchedMovies", "description": "API for retrieving a user's watched movie list.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "MovieRecommendations", "description": "The API for retrieving recommended movies based on user preferences and filtering watched movies.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "UserPosts", "description": "API to retrieve the post IDs for a specific user.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "LikeCount", "description": "API to retrieve the number of likes for a given post ID.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "Calculator", "description": "This API provides basic arithmetic operations: addition, subtraction, multiplication, and division.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "FlightSearch", "description": "API to retrieve flight options based on the destination and travel dates.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "HotelAvailability", "description": "API for checking hotel availability based on the destination and travel dates.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "GetOccupationSalary", "description": "API for querying the salary of a given occupation.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "TaxCalculator", "description": "API for calculating tax deductions based on the given salary.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "AccountInfo", "description": "API for retrieving and updating user account information.", "args": []}
+{"source": "apibank", "category": "imagined", "name": "PersonalInfoUpdate", "description": "The API for updating a user's personal information and address.", "args": []}

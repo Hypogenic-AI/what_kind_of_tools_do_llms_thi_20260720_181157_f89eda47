@@ -1,0 +1,56 @@
+\section{Method}
+\label{sec:method}
+
+Our pipeline has four stages: elicit tool specs from many models on many problems (\secref{sec:elicit}), match each proposal against a large catalog of real tools with a matcher that preserves non-matches (\secref{sec:match}), adversarially audit the non-matches (\secref{sec:auditmethod}), and consolidate proposals into concepts for the convergence and demand analyses (\secref{sec:converge}).
+
+\subsection{Problem corpus: the demand side}
+\label{sec:corpus}
+
+We use 247 problems across five strata, chosen to be deliberately heterogeneous because self-built tool libraries are known to track benchmark domain structure \citep{memento2026}; without varied corpora any distribution we report would be an artifact of one benchmark. \wildchat (50 real user first-turns from WildChat-1M, \citealp{zhao2024wildchat}) is the key arm: these requests were written with no tool catalog in mind. \wildbench (49 hard real user tasks, \citealp{lin2025wildbench}) is realistic and harder. \agentic (50 ToolQA and $\tau$-bench task texts, \citealp{zhuang2023toolqa,yao2024taubench}) is natively tool-shaped. \mathcorpus (50 GSM8K/MATH-500 problems, \citealp{cobbe2021gsm8k,hendrycks2021math}) and \codecorpus (48 HumanEval problems, \citealp{chen2021humaneval}) are negative controls: the literature calls these domains tool-saturated, so elevated novelty there would indicate our metric measures retrieval failure rather than genuine gaps. Every retained problem has complete data from all 7 models in both conditions. Two further strata (MMLU-Pro, SWE-bench Verified) were pre-registered but cut when the elicitation API budget was exhausted mid-run; the loss fell at a stratum boundary, and we restrict the analysis to the five complete strata to keep every per-corpus comparison balanced.
+
+\subsection{Tool catalog: the supply side}
+\label{sec:catalog}
+
+We match against 49,047 real, existing tools: 47,364 RapidAPI endpoints across 49 categories from ToolEnv2404/StableToolBench \citep{guo2024stabletoolbench}, 1,589 from Gorilla \apibench \citep{patil2023gorilla}, and 94 from \mcpbench \citep{mcptoolbench2025}. We deliberately \emph{exclude} API-Bank \citep{li2023apibank}, whose 2,138-API training catalog was itself invented by an LLM: counting a proposal as ``already exists'' because it matches an \emph{imagined} API would beg the research question. We hold those APIs out for reference instead.
+
+\subsection{Elicitation}
+\label{sec:elicit}
+
+We elicit specs, not code. This follows \textsc{ToolDreamer}'s \texttt{Thought / Name / Description} format extended with \textsc{ToolEmu}'s \texttt{arguments / returns / exceptions}, and matches the empirical reality that 63.8\% of published agent skills are prose and only 13.6\% executable \citep{skillmarket2026}. Output is forced JSON with fields \texttt{thought}, \texttt{name}, \texttt{description}, \texttt{arguments}, \texttt{returns}, \texttt{failure\_modes}, \texttt{category}, \texttt{why\_not\_llm\_alone}.
+
+We use 7 models spanning 6 independent families: GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro, Qwen3-235B-A22B, Kimi-K2-0905, DeepSeek-V3.1 and Llama-4-Maverick, all at temperature 0.7 (a non-zero temperature is required for the convergence analysis to have a sampling distribution to measure) with \texttt{max\_tokens}$=5{,}000$. Two conditions separate ``what tool would help'' from ``what tool is \emph{missing}'':
+
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \free: propose 1--3 tools you would want for this problem.
+    \item \gapforced: you are shown the 8 nearest real tools retrieved from the catalog; propose a tool that is \emph{not} among them and that you actually need.
+\end{itemize}
+
+\gapforced converts \textsc{MetaTool}'s fabrication failure mode into a deliberate instrument. Both prompts explicitly permit \texttt{\{"tools": []\}} and state that abstention is a good answer, which is a meaningful departure from \textsc{MetaTool}, where the model must volunteer that option.
+
+\subsection{Rectangular, calibrated matching}
+\label{sec:match}
+
+For each proposal $p$ and catalog tool $t$ we compute three similarity views: a dense view over descriptions, a dense view over names (CRAFT shows the name view carries the most retrieval signal), and a BM25 lexical view. Dense views use \texttt{Qwen3-Embedding-0.6B} on a single GPU. A proposal is \emph{covered} if \emph{any} view exceeds its threshold against \emph{any} catalog tool:
+\begin{equation}
+\mathrm{cov}(p) = \mathbb{1}\!\left[\max_t s_{\mathrm{desc}}(p,t) > \tau_d \;\vee\; \max_t s_{\mathrm{name}}(p,t) > \tau_d \;\vee\; \max_t s_{\mathrm{bm25}}(p,t) > \tau_b\right].
+\end{equation}
+The union rule is deliberately biased \emph{against} novelty, so our headline novelty estimate is conservative. Unlike ToolDreamer's square Hungarian assignment, the match is rectangular: nothing forces a proposal onto a tool, and $1-\mathrm{cov}$ is the residual we study.
+
+\para{The threshold is calibrated, not guessed.} Picking $\tau$ by hand would make the headline number an artifact of an arbitrary constant. We build labelled pairs from catalog structure we already trust --- \emph{positives} are two endpoints of the same RapidAPI product, \emph{negatives} are two tools from different top-level categories --- with 4,000 pairs each, and choose $\tau$ by Youden's $J$. This yields $\tau_d = 0.775$ (TPR 0.984, FPR 0.036, $J=0.948$; positive-pair mean similarity 0.949 vs.\ 0.520 for negatives) and $\tau_b = 48.2$ (TPR 0.956, FPR 0.072). The two populations separate cleanly (\figref{fig:coverage}b), which is our main evidence that the matcher measures what we intend.
+
+\subsection{Adversarial existence audit}
+\label{sec:auditmethod}
+
+The novelty claim is only as good as the retriever, so we run an explicit falsification test. A held-out judge --- Cohere \texttt{command-a-plus-05-2026}, deliberately \emph{not} one of the seven proposers, so it has no stake in what it grades --- sees each unmatched proposal together with its 14 nearest real catalog tools. It is told that its default answer must be ``exists'', that it may say ``novel'' only if it can name a specific capability none of the neighbours provide, and that a rename, merge or thin wrapper counts as ``exists''. Survival is therefore a lower bound on novelty. The judge also rates whether the spec is coherent and implementable.
+
+\subsection{Convergence, consolidation, and the demand map}
+\label{sec:converge}
+
+Per problem, we cluster the seven models' proposals by embedding agglomeration at the calibrated threshold; the convergence score is the size of the largest cross-family cluster divided by the number of families. The correct null is a permutation that shuffles proposals across problems \emph{within corpus and within model}: this preserves each model's marginal repertoire and destroys only problem-specific fit, so an excess cannot be explained by everyone always proposing \texttt{web\_search}. We use 200 permuted datasets, which floors $p$ at $1/201$.
+
+Globally, we cluster all 3,944 proposals into a concept inventory and report the compression ratio, following TroVE and ToolLibGen. For each concept we record \emph{breadth} (how many independent families propose it), \emph{spread} (how many problems it appears on), and \emph{coverage} (the fraction of its members matched in the catalog). The demand map is the cross-tabulation of breadth against coverage; the high-breadth, low-coverage quadrant is the operational answer to ``what is worth making?''. Separately, we compare the elicited category distribution against ToolEnv's 49-category supply distribution, restricted to the same category universe, and report $\log(\text{demand share} / \text{supply share})$.
+
+\subsection{Metrics and statistics}
+\label{sec:stats}
+
+We report spec validity rate and distinct-name ratio (H1), coverage and novel-residual rate with Wilson 95\% CIs (H2), audit survival (H3), convergence against the permutation null and its Spearman correlation with coverage (H4), and the corpus effect on novelty via $\chi^2$ with Cram\'er's $V$ (H5). We set $\alpha = 0.05$ and apply Holm--Bonferroni correction across the pre-registered hypothesis tests. Model is treated as a clustering unit, and per-model rates are reported alongside pooled rates so that no single model can drive a conclusion. All seeds are fixed at 42; all LLM calls and embeddings are cached and the pipeline is resumable.

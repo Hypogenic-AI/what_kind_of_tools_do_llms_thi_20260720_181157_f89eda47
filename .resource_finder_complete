@@ -1,0 +1,17 @@
+Resource finding phase completed successfully.
+Timestamp: 2026-07-20T18:39:23+00:00
+Papers downloaded: 75 (249 MB, all verified non-corrupt)
+Datasets downloaded: 16 (~310 MB)
+Repositories cloned: 13 (~1.2 GB)
+Deep-read notes: 4 files / 1992 lines in notes/
+
+Deliverables: literature_review.md, resources.md, papers/README.md,
+datasets/README.md, datasets/.gitignore, code/README.md, notes/
+
+Known caveats (see resources.md "Challenges encountered"):
+- paper-finder service was DOWN (HTTP 500); arXiv API fallback used.
+- github.com/boschresearch/ToolDreamer is 404; closest prior work must be
+  reimplemented from notes/notes_imagined_tools.md.
+- HF-gated, not downloaded: Salesforce/xlam-function-calling-60k, gaia-benchmark/GAIA.
+- datasets/mcp_registry/ crawl was still running at hand-off (bonus resource,
+  not load-bearing); re-run code/fetch_mcp_registry.py if the file is absent.

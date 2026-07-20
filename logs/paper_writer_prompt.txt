@@ -1,0 +1,1340 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .claude/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# What kind of tools do LLMs think will solve problems?
+
+**Date:** 2026-07-20 · **Code:** `src/` · **Data & statistics:** `results/` · **Figures:** `figures/`
+**Pre-registered design and all deviations:** [planning.md](planning.md)
+
+---
+
+## 1. Executive Summary
+
+**Question.** An LLM's interface to a tool is just text — a name, a description, arguments, returns.
+So we can ask a model what tool it would reach for *without building anything*, and read the answers
+as a demand signal. Do models ask for things that already exist? Do they come up with ideas we
+haven't had? Can this tell us what is worth building?
+
+**What we did.** We elicited tool *specifications* (not code) from **7 LLMs spanning 6 independent
+model families** for **247 problems** drawn from five deliberately heterogeneous corpora, under two
+conditions (free-form, and "propose something the 8 real tools we just showed you don't cover").
+That produced **3,944 proposed tools**, which we matched against a catalog of **49,047 real,
+existing tools** (RapidAPI/ToolEnv, MCPToolBench++, Gorilla APIBench) using a three-view,
+threshold-calibrated, **rectangular** matcher that deliberately preserves proposals matching
+nothing — the quantity prior work discards.
+
+**Headline findings.**
+
+1. **The user's intuition is right, and stronger than expected: 92.2% of proposals already exist**
+   (95% CI 91.3–93.0). The "most cases will be obvious" hypothesis is confirmed decisively.
+2. **The unmatched residual is small but real: 7.8%** (307 proposals). A held-out adversarial judge,
+   instructed to default to "it already exists" and shown each proposal *next to its 14 nearest real
+   tools*, confirmed **93.9%** of them as genuinely novel (CI 88.5–96.9) and **100%** as coherent
+   specifications. Audit-adjusted novelty: **7.3%**.
+3. **Independent models converge on the same tools far above chance** — cross-family agreement 0.903
+   vs a permutation null of 0.460 (z = 58, p < 0.005 after Holm correction); 0.933 vs 0.423 under
+   the gap-forced condition. 3,944 proposals compress to **267 concepts (14.8×)**, squarely inside
+   ToolLibGen's 15–25× band.
+4. **But convergence is almost useless as a build signal**, because it is not dissociable from
+   what already exists in the way we hoped: models converge overwhelmingly on *obvious, already-built*
+   tools. Concept breadth and catalog coverage are essentially uncorrelated (Spearman ρ = 0.15,
+   p = 0.09), so convergence does not point at gaps — it points at consensus.
+5. **The most important negative result: novelty tracks the shape of your catalog, not unmet need.**
+   Novelty is *highest* on HumanEval (19.0%) — a domain the literature calls tool-saturated — and
+   *lowest* on tool-native ToolQA/τ-bench (1.2%). By tool type: `code_execution` 25.4% and
+   `verification_checking` 15.6% unmatched, versus `data_access` 0.9% and `web_browsing` 0.0%. The
+   reference catalog is a catalog of *web APIs*, so anything that isn't a web API scores as "novel".
+6. **Models are terrible at knowing what's missing.** Shown the 8 nearest real tools and explicitly
+   asked for something not covered, **93.6% of what they proposed still already existed** — barely
+   better than the free-form condition (90.8%).
+7. **Abstention varies ~70 points across models** (Llama-4-Maverick 1.1% → Qwen3-235B 80.4% answer
+   "no tool needed"). This single behavioural axis dwarfs every other between-model difference.
+
+**Practical answer.** Spec-level elicitation is cheap and produces well-formed, high-consensus tool
+specs — but as a *discovery* instrument for what to build it is weak, because ~92% of what comes
+back exists and the residual is dominated by the arbitrary boundary of your reference catalog. Its
+genuinely useful output is not the novel tail but the **demand-vs-supply comparison**: LLMs ask for
+Search, Science, Education and Text-Analysis capabilities at ~6× the rate the real catalog supplies
+them, while Sports and Cryptography APIs are over-supplied by a factor of ~14–18.
+
+---
+
+## 2. Research Question & Motivation
+
+**Hypothesis (as submitted).** *"LLMs are mostly used in conjunction with tools… without actually
+creating a given tool, we can see what tools LLMs would reach for to solve problems… Most cases will
+be obvious, but will LMs come up with neat ideas we wouldn't have thought of? Can we use this to
+figure out what tools are worth making?"*
+
+The premise is empirically established: Hsieh et al. (2308.00675) showed **tool documentation alone
+suffices for zero-shot tool use**, and ToolEmu (2309.15817) had GPT-4 emulate 311 tools from spec
+alone, 7 of which have no public API at all. If the model reasons over the *spec*, we can elicit the
+spec without the implementation.
+
+**The gap.** In the literature (see `literature_review.md`), elicited tools appear in exactly three
+roles, none of them as a demand signal:
+
+| Prior work | What it does with imagined tools | Why the novel tail is lost |
+|---|---|---|
+| **ToolDreamer** (2510.19791) | Generates hypothetical tool descriptions as *retrieval queries* | Matches hypothetical→gold with a **square Hungarian assignment**, forcing every proposal onto some real tool by construction |
+| **ToolEmu** (2309.15817) | Emulates tools from spec | Never asks where specs come from |
+| **MetaTool** (2310.03128) | Measures tool fabrication | Scores fabrication as *hallucination* (models say "none fits" only 0.9–6.6% of the time vs 96% for humans) |
+
+Nobody has compared an elicited distribution against a measured "what got built" distribution, and
+nobody keeps the proposals that match nothing. That residual is exactly what "would LLMs suggest
+something we hadn't thought of?" is asking about.
+
+**Our contribution.** (i) A rectangular, threshold-**calibrated** matcher that preserves the
+residual; (ii) cross-family convergence, tested against a permutation null that holds each model's
+marginal repertoire fixed; (iii) an **adversarial existence audit** as an explicit falsification
+test; (iv) the first demand-vs-supply comparison against a real 49K-tool catalog. We report a
+substantially **negative** result on the headline idea, which we think is the useful finding.
+
+---
+
+## 3. Experimental Setup
+
+### 3.1 Problem corpus (the demand side)
+
+247 problems, all with complete data from all 7 models in both conditions.
+
+| Stratum | Source | n problems | Role |
+|---|---|---|---|
+| `wildchat` | WildChat-1M, real user first-turns | 50 | **Key arm** — written with no tool catalog in mind |
+| `wildbench` | WildBench v2, real hard user tasks | 49 | Realistic, harder |
+| `agentic` | ToolQA + τ-bench task text | 50 | Natively tool-shaped |
+| `math` | GSM8K + MATH-500 | 50 | Control: literature says tool-saturated |
+| `code` | HumanEval | 48 | Control: tool-saturated |
+
+MMLU-Pro (19/50) and SWE-bench Verified (0/50) were cut when the API budget was exhausted mid-run;
+the analysis is restricted to the five complete strata to keep the design balanced
+(planning.md, D1).
+
+### 3.2 Tool catalog (the supply side)
+
+**49,047 real, existing tools**: ToolEnv2404/StableToolBench (47,364 RapidAPI endpoints across **49
+categories**), Gorilla APIBench (1,589), MCPToolBench++ (94). API-Bank was deliberately **excluded**
+— its APIs were themselves invented by an LLM, so counting a proposal as "already exists" because it
+matches an *imagined* API would beg the research question (planning.md, D4).
+
+### 3.3 Elicitation
+
+| Setting | Value |
+|---|---|
+| Models (6 families) | `gpt-5`, `claude-sonnet-4.5`, `gemini-2.5-pro`, `qwen3-235b-a22b`, `kimi-k2-0905`, `deepseek-chat-v3.1`, `llama-4-maverick` |
+| Temperature | 0.7 (>0 required: the convergence analysis needs the sampling distribution) |
+| max_tokens | 5,000 (at 1,800, gpt-5 returned empty strings 100% of the time — its reasoning tokens consume the budget) |
+| Output | Forced JSON: `thought / name / description / arguments / returns / failure_modes / category / why_not_llm_alone` |
+| Conditions | **UNCONSTRAINED** (propose 1–3 tools) and **GAP_FORCED** (shown the 8 nearest real tools; propose something they don't cover) |
+| Abstention | Both prompts explicitly permit `{"tools": []}` and state it is a good answer |
+
+The spec-not-code choice matches the ecosystem: **63.8% of published agent skills are prose
+instructions and only 13.6% executable** (2607.09065). GAP_FORCED converts MetaTool's fabrication
+failure mode into a deliberate instrument.
+
+### 3.4 Matching: the methodological core
+
+Three views, combined by a **union** rule (covered if *any* fires) — deliberately biased *against*
+novelty, so the headline novelty estimate is conservative:
+
+1. dense **description** view, 2. dense **name** view (CRAFT: ablating the function-name view costs
+most), 3. **BM25** lexical.
+
+Encoder: `Qwen3-Embedding-0.6B` on GPU (ToolDreamer used Qwen3-8B for the same job).
+
+**The threshold is calibrated, not guessed.** Guessing (e.g. 0.8) would make the headline number an
+artifact of an arbitrary constant. We build labelled pairs from catalog structure we already trust —
+**positives** = two endpoints of the same RapidAPI product, **negatives** = two tools from different
+top-level categories (4,000 each) — and pick τ by Youden's J:
+
+| | τ | TPR | FPR | Youden J | pos mean sim | neg mean sim |
+|---|---|---|---|---|---|---|
+| Dense | **0.775** | 0.984 | 0.036 | **0.948** | 0.949 | 0.520 |
+| BM25 | 48.2 | 0.956 | 0.072 | — | — | — |
+
+The two populations separate cleanly (Fig 1b), which is the main evidence that the matcher is
+measuring what we intend.
+
+### 3.5 Adversarial existence audit (the falsification test)
+
+A held-out judge (**Cohere `command-a-plus-05-2026`** — *not* one of the seven proposers, so it has
+no stake in what it grades) sees each unmatched proposal **together with its 14 nearest real catalog
+tools** and is told its **default answer must be "exists"**, that it may only say "novel" if it can
+name a specific capability none of the neighbours provide, and that a rename/merge/thin wrapper
+counts as "exists". Survival is therefore a **lower bound** on novelty.
+
+### 3.6 Cost and compute
+
+7 models × 247 problems × 2 conditions ≈ 3.5K elicitation calls (~$100 OpenRouter, which is what
+exhausted the key) plus 132 audit calls. Embeddings: ~50K catalog + 8K proposal encodes on one
+RTX A6000, ~10 min. All LLM calls and embeddings are cached; `python src/run_all.py` is resumable.
+Seeds fixed at 42 throughout.
+
+---
+
+## 4. Results
+
+### 4.1 H1 — LLMs produce well-formed tool specs (confirmed)
+
+| Metric | Value |
+|---|---|
+| Responses analysed | 3,458 |
+| JSON parse + field validity | **96.6%** |
+| Proposals produced | **3,944** |
+| Tools per response | 1.18 |
+| Distinct-name ratio | 0.831 (no collapse onto a few generic names) |
+| Rejection reasons | unparseable 118, placeholder 16, missing field 15 |
+
+**Abstention is the largest between-model difference in the entire study** (Fig 4b):
+
+| Model | P("no tool needed") | 95% CI |
+|---|---|---|
+| llama4-maverick | 0.011 | 0.005–0.026 |
+| deepseek-3.1 | 0.027 | 0.016–0.045 |
+| claude-4.5 | 0.064 | 0.045–0.088 |
+| gemini-2.5 | 0.072 | 0.052–0.099 |
+| kimi-k2 | 0.122 | 0.095–0.156 |
+| gpt-5 | 0.266 | 0.229–0.307 |
+| **qwen3-235b** | **0.804** | 0.766–0.838 |
+
+Pooled abstention is 18.7% (unconstrained) / 20.8% (gap-forced) — far above MetaTool's 0.9–6.6%,
+but that comparison is not apples-to-apples: we *explicitly offer* the empty-list option and endorse
+it, whereas MetaTool tests whether models volunteer it. The 70-point spread means any single-model
+study of "do LLMs know when no tool fits" would reach a conclusion determined by model choice.
+
+### 4.2 H2 — "Most cases will be obvious" (strongly confirmed)
+
+**Coverage = 92.2%** (95% CI 91.3–93.0), n = 3,944. Novel residual **7.8%** (307 proposals).
+
+All three views contribute: description 84.3%, name 47.6%, BM25 52.3%.
+
+| Condition | n | Coverage | Novel |
+|---|---|---|---|
+| UNCONSTRAINED | 1,955 | 0.908 | 0.092 |
+| **GAP_FORCED** | 1,989 | **0.936** | 0.064 |
+
+**The gap-forced result is the sharpest single finding.** Models were shown 8 real tools and asked
+for something those did not cover. They still proposed already-existing tools **93.6%** of the
+time — *more* often than when asked freely. Being told what exists does not help a model find what
+is missing. Examples of gap-forced proposals and what they actually matched:
+
+| Proposed (as "not covered") | Nearest real tool | sim |
+|---|---|---|
+| `arithmetic_calculator` | Maths Made Easy.Arithmatic | 0.96 |
+| `polygon_area_calculator` | CipherCircuit Math Assistant.Area of a Trapezoid | 0.88 |
+| `angle_relationship_calculator` | PointCalculation.Angle | 0.88 |
+| `narrative_voice_analyzer` | Quick NLP.Readability Score | 0.85 |
+
+**Threshold sensitivity** (Fig 1c). The novelty rate is monotone in τ, rising from ~0 at τ = 0.5 to
+0.45 at τ = 0.95. At the calibrated τ = 0.775 it is 0.078. Matches are not uniformly comfortable:
+mean best-dense similarity among covered proposals is 0.856, but 22.5% sit within 0.05 of τ and only
+23.4% exceed 0.90 — so a minority of "covered" verdicts rest on semantically-related-but-possibly-
+functionally-inadequate matches (see Limitations).
+
+### 4.3 H3 — The residual survives adversarial audit (confirmed, with a caveat)
+
+| Metric | Value |
+|---|---|
+| Unmatched proposals audited | 132 |
+| **Confirmed novel by the adversarial judge** | **93.9%** (CI 88.5–96.9) |
+| Judged coherent, implementable specs | **100%** |
+| **Audit-adjusted novel rate** | **7.3%** (CI 6.9–7.5) |
+
+Survival by proposing model: 0.75–1.00 (no evidence the judge favours any proposer). By corpus:
+`wildchat`/`wildbench`/`agentic` 1.00, `math` 0.94, `code` 0.81 — the code stratum's "novelty" is
+the least real, consistent with §4.5.
+
+**Caveat (the study's main weakness).** The pre-registered **covered-arm control did not complete**:
+the judge API rate-limited to ~1 call/minute mid-run. Without it we cannot rule out a judge biased
+toward "novel" in general. The 93.9% should be read as *the matcher and an independent judge agree*,
+not as a fully controlled precision estimate.
+
+**A second-opinion judge was attempted and failed — informatively.** To escape the rate limit we ran
+a local GPU judge (Mistral-7B-Instruct-v0.3, also held out from the proposer pool) on the same 132
+proposals (`src/local_judge.py`, `results/local_judge_validation.json`). It parsed 100% of the time
+and answered **"exists" for 132/132** — raw agreement 0.061, **Cohen's κ ≈ 0**. The 7B model does not
+adjudicate; it simply complies with the prompt's instructed default. Two consequences:
+
+* We have **no independent corroboration** of the Cohere verdicts, so the caveat above stands.
+* But it does demonstrate that the audit prompt's pull toward "exists" is **strong** — strong enough
+  to saturate a weaker model completely. The stronger judge returning "novel" 93.9% of the time is
+  therefore answering *against* the prompt's bias, which supports rather than undermines the finding.
+
+Judge capability is evidently a prerequisite here, not an interchangeable component.
+
+### 4.4 H4 — Convergence is real but does not point at gaps
+
+| Condition | Observed | Permutation null | z | p (Holm) |
+|---|---|---|---|---|
+| UNCONSTRAINED | **0.903** ± 0.161 | 0.460 ± 0.008 | 58.4 | 0.0099 |
+| GAP_FORCED | **0.933** ± 0.124 | 0.423 ± 0.008 | 65.7 | 0.0099 |
+
+The null permutes proposals across problems *within corpus and within model*, preserving each
+model's marginal repertoire and destroying only problem-specific fit — so the excess is attributable
+to models genuinely reading the problem, not to everyone always proposing `web_search`. (p is floored
+at 1/201 by the number of permuted datasets.) Consolidation: **3,944 → 267 concepts, 14.8×**.
+
+**But convergence is not a build signal.** Breadth (how many independent families want a concept)
+and catalog coverage are essentially uncorrelated: **Spearman ρ = 0.145, p = 0.093** (n = 136
+concepts with ≥3 members). Rather than the hoped-for dissociation revealing broadly-wanted-but-
+unbuilt tools, Fig 2b shows the top-right of the demand map is *crowded*: the concepts all 7 families
+converge on are the ones the catalog already covers ~100%.
+
+| Concept | families | problems | coverage |
+|---|---|---|---|
+| `arithmetic_calculator` | 7 | 43 | 1.00 |
+| `text_summarizer` | 7 | 36 | 1.00 |
+| `academic_literature_search` | 7 | 23 | 1.00 |
+| `translate_text` | 7 | 20 | 1.00 |
+| `numerical_root_finder` | 7 | 23 | 0.98 |
+
+Only **1** concept passes a strict "≥4 families AND ≤34% coverage AND ≥2 problems" filter. We
+therefore report a *ranked* buy-list (priority = families × log(1+problems) × (1−coverage)) rather
+than a hard threshold:
+
+| Concept | category | families | problems | coverage | priority |
+|---|---|---|---|---|---|
+| `python_doctest_runner` | verification | 4 | 11 | 0.44 | 5.52 |
+| `execute_python_code` | code execution | 7 | 49 | 0.80 | 5.44 |
+| `bracket_validator` | verification | 6 | 2 | 0.31 | 4.53 |
+| `monitor_command_execution` | verification | 5 | 2 | 0.57 | 2.35 |
+| `dataframe_manipulator` | computation | 6 | 2 | 0.62 | 2.54 |
+| `ntstatus_decoder` | domain specialist | 3 | 1 | 0.00 | 2.08 |
+
+Note what this list is: mostly **sandboxed execution and verification**, plus small computational
+primitives. It is not a list of exotic new products.
+
+### 4.5 H5 — Novelty tracks the catalog, not unmet need (prediction inverted)
+
+χ² = 164.6, Cramér's V = 0.204, Holm-adjusted p < 0.001.
+
+| Corpus | n | Novel rate | 95% CI |
+|---|---|---|---|
+| **code** (HumanEval, "saturated" control) | 553 | **0.190** | 0.159–0.225 |
+| wildbench | 1,063 | 0.098 | 0.081–0.117 |
+| wildchat | 928 | 0.071 | 0.056–0.089 |
+| math (control) | 563 | 0.039 | 0.026–0.058 |
+| **agentic** (ToolQA/τ-bench) | 837 | **0.012** | 0.007–0.022 |
+
+**We predicted the opposite.** Our pre-registered H5 said novelty would be *higher* on open-ended
+real-user corpora and *lower* on tool-saturated benchmarks. It is highest on HumanEval and lowest on
+the tool-native corpus. The per-category breakdown (Fig 3b) explains why:
+
+| Proposed tool category | n | Coverage | Novel |
+|---|---|---|---|
+| code_execution | 213 | 0.746 | **0.254** |
+| verification_checking | 327 | 0.844 | 0.156 |
+| computation | 1,217 | 0.900 | 0.100 |
+| domain_specialist | 750 | 0.944 | 0.056 |
+| search_retrieval | 369 | 0.962 | 0.038 |
+| data_access | 791 | 0.991 | 0.009 |
+| web_browsing | 43 | 1.000 | 0.000 |
+
+The catalog is a catalog of **web APIs**. Anything shaped like a web API is covered ~99–100%.
+Anything shaped like *code execution* or *verification* has nowhere to match, so it scores as novel.
+HumanEval elicits code-shaped tools; ToolQA/τ-bench elicit API-shaped tools. **The "novelty" metric
+is measuring the boundary of the reference catalog at least as much as it measures unmet need.**
+
+Manual inspection of the residual confirms it contains two very different populations:
+
+* **Trivial primitives**, mostly from HumanEval — `substring_search`, `is_palindromic_list`,
+  `sign_product`, `filter_integers_in_range`, `list_accumulate`. One-line Python. "Unmatched" only
+  because no RapidAPI service wraps them; a code interpreter already subsumes them entirely.
+* **Genuine composite capabilities** — `ski_motion_kinematics_analyzer` (CV analysis of skiing video
+  extracting turn-phase kinematics), `fpga_design_synthesizer`, `python_tkinter_runner` (sandboxed
+  execution with a virtual display), `recurrence_dependency_analyzer`, `pandemic_policy_evaluator`,
+  `feminist_theory_tracer`, `support_alignment_checker` (validates a reflection draft against
+  collected interview evidence).
+
+The second group *is* the "neat ideas we wouldn't have thought of" the hypothesis asked about. They
+exist, they are coherent, and they are a small minority. A systematic LLM-judged taxonomy of this
+split was designed (`src/taxonomy.py`) but could not be run (§6).
+
+### 4.6 Demand vs supply — the most actionable output
+
+Comparing the elicited distribution against the 49-category RapidAPI supply distribution (both
+restricted to the same category universe):
+
+| Category | Demand share | Supply share | log(D/S) |
+|---|---|---|---|
+| **Search** | 0.047 | 0.006 | **+1.97** |
+| **Science** | 0.037 | 0.005 | **+1.90** |
+| **Education** | 0.141 | 0.021 | **+1.89** |
+| **Text_Analysis** | 0.052 | 0.009 | **+1.79** |
+| AI / Machine Learning | 0.043 | 0.013 | +1.20 |
+| … | | | |
+| News_Media | 0.007 | 0.040 | −1.71 |
+| Energy | 0.000 | 0.004 | −2.44 |
+| **Sports** | 0.011 | **0.153** | **−2.65** |
+| **Cryptography** | 0.000 | 0.006 | **−2.91** |
+
+15.3% of the real catalog is Sports APIs; they attract 1.1% of demand. Education attracts 14.1% of
+demand against 2.1% of supply. This comparison needs no novelty judgement at all — it only needs the
+elicited distribution and a catalog — and is, in our view, the part of the method that actually works.
+
+### 4.7 Figures
+
+| File | Contents |
+|---|---|
+| `figures/fig1_coverage.png` | (a) novelty by corpus with Wilson CIs; (b) threshold calibration ROC; (c) sensitivity to τ |
+| `figures/fig2_convergence_demand.png` | (a) convergence vs permutation null; (b) demand map (breadth × coverage); (c) most under-supplied categories |
+| `figures/fig3_categories_quality.png` | (a) what kind of tool is asked for; (b) which categories are missing from the catalog; (c) adversarial audit |
+| `figures/fig4_funnel_taxonomy.png` | (a) funnel from 3,944 proposals to actionable gaps; (b) abstention by model; (c) ranked buy-list |
+
+---
+
+## 5. Analysis & Discussion
+
+**Answering the three questions as posed.**
+
+> *"Most cases will be obvious"* — **Yes, 92.2%.** Confirmed with a calibrated matcher and a
+> conservative union rule. Under the gap-forced condition, where models were explicitly told what
+> already exists and asked for something else, it was *worse* (93.6%).
+
+> *"Will LMs come up with neat ideas we wouldn't have thought of?"* — **Occasionally, and the
+> genuinely neat ones are a minority of a minority.** 7.8% match nothing; 93.9% of a 132-proposal
+> sample survive an adversarial existence check and 100% are coherent specs. But qualitative
+> inspection shows a large share of the residual is one-line code primitives that no one should
+> build. The real neat ideas — sandboxed GUI execution, video-kinematics analysis, evidence-alignment
+> checkers — are there, but you would be sifting for them.
+
+> *"Can we use this to figure out what tools are worth making?"* — **Not the way the hypothesis
+> imagines, but yes in a weaker, more useful form.** Two mechanisms fail and one works.
+> - **Fails: the novel tail.** Its size is set by your catalog's shape (HumanEval 19% vs ToolQA 1.2%
+>   against a web-API catalog), not by real unmet need.
+> - **Fails: cross-model convergence.** Real and enormous (z = 58), but it concentrates on
+>   already-built tools; breadth and coverage are uncorrelated (ρ = 0.15, p = 0.09), so high
+>   convergence does not flag gaps.
+> - **Works: demand-vs-supply ratios.** Comparing where proposals *land* in an existing catalog
+>   against how that catalog is stocked is robust, needs no novelty judgement, and yields
+>   actionable, interpretable answers (Search/Science/Education under-served ~6×; Sports
+>   over-served ~14×).
+
+**Relation to prior work.** ToolDreamer's square Hungarian assignment forces every proposal onto a
+gold tool; our rectangular matcher shows what that discards is only ~8%, and mostly not what you'd
+want. That is a mild vindication of ToolDreamer's design choice *for retrieval*, and a reason the
+demand-signal framing had gone unclaimed. Against MetaTool: with an explicit, endorsed abstention
+option, modern models abstain 18.7–20.8% — but the 70-point between-model spread means the framing
+"LLMs fabricate tools" is really a statement about particular models. Our compression ratio (14.8×)
+sits at the edge of ToolLibGen's 15–25× band despite a completely different pipeline, which is
+reassuring convergent evidence that ~250–300 concepts is the natural granularity of this space.
+
+**Surprises.** (1) The inverted corpus effect (§4.5) — we pre-registered the opposite prediction.
+(2) Gap-forcing made models *less* novel, not more. (3) Qwen3-235B's 80% abstention rate; it is not
+malfunctioning (98% parse validity) — it simply judges that existing tools suffice.
+
+**A methodological finding worth recording.** Our first BM25 calibration set the cutoff to the median
+score a catalog tool gets when queried with its own text. That is a near-self-match, so the cutoff
+came out at ~153 and the BM25 view fired on **0.0%** of proposals — silently contributing nothing to
+the union while appearing in the method description. Recalibrating BM25 on the same labelled pairs
+as the dense views moved coverage from 86.0% to 92.2%. A retrieval view that never fires is invisible
+in aggregate metrics; per-view firing rates should always be reported.
+
+---
+
+## 6. Limitations
+
+1. **The audit's control arm is missing.** The pre-registered covered-arm control (does the judge say
+   "exists" for matched proposals?) did not complete — the judge API throttled to ~1 call/min. So
+   93.9% survival shows matcher–judge agreement, not a controlled precision estimate. **This is the
+   single biggest threat to the H3 result.**
+2. **H6 (blind utility rating) was not run at all**, for the same reason. We therefore cannot say
+   whether unmatched proposals are rated as *useful* as matched ones — only that they are coherent.
+   `src/rate.py` is implemented and ready.
+3. **The systematic taxonomy of the residual was not run.** §4.5's two-population split rests on our
+   own reading of the 307 unmatched proposals, not on a blind classification. It is presented as
+   illustrative qualitative analysis, not a measurement. `src/taxonomy.py` is implemented.
+4. **Catalog composition dominates the novelty metric.** This is the deepest limitation and is itself
+   a finding (§4.5). "Novel" here means "absent from 49K mostly-web-APIs", not "absent from the
+   world". A catalog including code interpreters, MCP filesystem servers and CLI tools would shrink
+   the residual further.
+5. **Near-threshold matches.** 22.5% of covered proposals sit within 0.05 of τ; some (e.g.
+   `quantum_mechanics_calculator` → "Volume of a Sphere", sim 0.78) are semantically related but
+   functionally inadequate. Coverage is therefore probably a slight *over*-estimate — which cuts
+   against our headline, so the direction is conservative for the "most cases are obvious" claim but
+   optimistic for it against the residual.
+6. **Two strata lost to budget.** MMLU-Pro (38% collected) and SWE-bench Verified (0%) were dropped
+   for balance. We cannot speak to software-repair tooling.
+7. **Single elicitation sample per (model, problem, condition)** at temperature 0.7. Within-model
+   variance is not separated from between-model variance; the convergence figure mixes both.
+8. **The permutation null uses 200 permuted datasets**, flooring p at ~0.005. Effect sizes (z ≈ 58)
+   make the conclusion robust regardless.
+9. **LLM-as-judge throughout, with no second opinion.** The audit judge is held out from the
+   proposer pool, which removes self-favouring bias but not shared-pretraining bias. The attempted
+   second judge was degenerate (§4.3), so every audit number rests on one model's verdicts.
+10. **No human baseline.** MetaTool's headline contrast is 96% (human) vs 0.9–6.6% (model) on
+   knowing a tool is absent. We have no human-annotated sample, so we cannot say how a human
+   would score the same 307 unmatched proposals — which is precisely the comparison that would
+   settle whether the residual contains ideas *we* wouldn't have had.
+
+---
+
+## 7. Conclusions & Next Steps
+
+**Direct answer.** LLMs asked what tool would solve a problem overwhelmingly ask for tools that
+already exist (92.2%), and they do so with striking cross-model consensus (0.90 vs 0.46 null). They
+do occasionally propose genuinely novel, coherent capabilities — 7.8% of proposals match nothing in
+a 49K-tool catalog and 93.9% of those survive adversarial scrutiny — but that residual is dominated
+by the arbitrary shape of the reference catalog, and it contains as many one-line code primitives as
+real ideas. **Elicitation is not, on this evidence, a good discovery instrument for what to build.**
+Its useful product is the demand-vs-supply ratio: it reliably shows which *categories* of capability
+are over- and under-served, at a cost of a few dollars and no engineering.
+
+**Recommended follow-ups, in priority order.**
+1. **Finish the two missing controls** — the covered-arm audit and the blind utility rating. Both
+   are implemented; they need only an unthrottled judge. These would convert H3 from "agreement" to
+   "precision" and settle whether the residual is useful or merely unmatched.
+2. **Re-run against a catalog that includes non-API tools** (code interpreter, MCP filesystem/shell
+   servers, CLI utilities, the 11,497 mined agent skills). Our strongest prediction is that the
+   residual collapses well below 7.8% and the corpus effect in §4.5 largely disappears. That is a
+   sharp, falsifiable test of the catalog-composition explanation.
+3. **Validate the demand-vs-supply signal prospectively**: does elevated elicited demand in a
+   category predict subsequent real-world tool creation in MCP registries or skill marketplaces?
+   That would turn §4.6 from a description into a forecast.
+4. **Study abstention directly.** A 70-point spread across frontier models on "does this need a tool
+   at all" is a large, under-examined behavioural difference with direct consequences for agent cost
+   and reliability.
+
+**Open question raised.** Every mechanism that failed here failed the same way: it measured the
+*reference catalog* rather than the *world*. Whether "what tools are worth building" can be
+estimated at all without a ground-truth inventory of what exists — which nobody has — is the real
+obstacle, and it is a data problem before it is a modelling problem.
+
+---
+
+## References
+
+**Prior work.** ToolDreamer (arXiv 2510.19791) · ToolEmu (2309.15817) · MetaTool (2310.03128) ·
+Tool Documentation Enables Zero-Shot Tool Usage (2308.00675) · ToolLLM/ToolBench (2307.16789) ·
+Gorilla (2305.15334) · CRAFT (2309.17428) · TroVE (2401.12869) · ToolLibGen (2510.07768) ·
+RefTool (2505.21413) · Inside the Skill Market (2607.09065) · SoK: Agentic Skills (2602.20867) ·
+MCP Tool Descriptions Are Smelly! (2602.14878) · MCPToolBench++ (2508.07575) ·
+To Call or Not to Call (2605.00737). Full synthesis: `literature_review.md`.
+
+**Data.** WildChat-1M · WildBench v2 · ToolQA · τ-bench · GSM8K · MATH-500 · HumanEval ·
+ToolEnv2404/StableToolBench · Gorilla APIBench · MCPToolBench++.
+
+**Models.** GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro, Qwen3-235B-A22B, Kimi-K2-0905,
+DeepSeek-V3.1, Llama-4-Maverick (proposers, via OpenRouter); Cohere command-a-plus-05-2026
+(held-out judge); Qwen3-Embedding-0.6B (retrieval).
+
+**Tools.** PyTorch 2.13, transformers 5.14, sentence-transformers 5.6, scikit-learn, SciPy 1.18,
+NumPy, matplotlib, rank_bm25 (as a correctness reference for our vectorised BM25).
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Research Plan — What kind of tools do LLMs think will solve problems?
+
+## Motivation & Novelty Assessment
+
+### Why This Research Matters
+An LLM's interface to a tool is *text*: a name, a description, arguments, returns. Prior work
+(Hsieh et al., 2308.00675) established that **tool documentation alone suffices for zero-shot tool
+use** — the model reasons over the *spec*, never the implementation. That fact has an unexploited
+consequence: we can ask what tool an LLM would reach for **before building anything**, at a cost of
+a few dollars, and read the answers as a *demand signal*. If that signal is informative, it is a
+cheap prioritisation instrument for anyone deciding which MCP server, agent skill, or API to build
+next — a decision currently made by intuition. The stakes are real: the agent-skill marketplaces
+mined by *Inside the Skill Market* (2607.09065) went from 0 to ~11.5K SE skills with only **6.3%
+cross-market overlap**, i.e. massive duplicated effort with no map of what is actually missing.
+
+### Gap in Existing Work
+From `literature_review.md`, elicited tools appear in prior work in exactly three roles, none of
+them as a demand signal:
+1. **Retrieval queries** — ToolDreamer (2510.19791) generates hypothetical tool descriptions purely
+   to improve retrieval. Critically, it matches #hypothetical = #gold via a **square Hungarian
+   assignment**, which *structurally discards every unmatched proposal*. The unmatched tail is
+   precisely the "novel tool" signal.
+2. **Emulation targets** — ToolEmu (2309.15817) emulates 311 tools from spec alone (7 with no
+   public API), proving specs are sufficient, but never asks where the specs come from.
+3. **Errors** — MetaTool (2310.03128) scores tool fabrication as *hallucination*: models invent a
+   tool 93–99% of the time where humans correctly say "none exists". Under our framing, **those
+   fabrications are the data.**
+
+Consequently: (a) nobody has measured the distribution of imagined tools against what exists;
+(b) the novel tail is systematically deleted; (c) novelty/usefulness of a *proposed* tool is never
+measured intrinsically — only downstream accuracy of an *implemented* one; (d) three measured
+supply-side ("what got built") distributions now exist with zero elicited counterpart.
+
+### Our Novel Contribution
+We treat the unmatched proposal tail as the **primary dependent variable** rather than as noise.
+Specifically we contribute:
+1. **A rectangular, threshold-calibrated, two-view matching protocol** (dense + BM25, union rule)
+   that preserves unmatched proposals, replacing ToolDreamer's square Hungarian assignment.
+2. **Cross-model convergence as a label-free "worth building" proxy.** Seven LLMs from six
+   independent families propose tools for the same problem, blind to each other. Agreement between
+   independently-trained models is the cheapest available evidence that a tool is genuinely implied
+   by the problem rather than by one model's idiosyncrasy.
+3. **The demand-vs-supply gap map**: the 2×2 of *convergence* × *catalog coverage*. The
+   high-convergence / uncovered quadrant is the operational answer to "what tools are worth making?"
+4. **An adversarial existence audit** — an LLM judge is shown each "novel" proposal *together with
+   its top-10 nearest real tools* and asked to refute novelty. This guards the central claim against
+   embedding failure, which is the obvious way this study could produce a false positive.
+
+### Experiment Justification
+- **E1 (Elicitation)**: 7 models × 350 problems. Needed to produce the object of study at all, and
+  the multi-model design is what makes E4 possible. Heterogeneous corpora are required because
+  Memento-Skills shows self-built libraries track *benchmark domain structure*; without varied
+  corpora any distribution we report is an artifact.
+- **E2 (Coverage & novel residual)**: matching against 12,305 real RapidAPI tools + MCP + APIBench.
+  Needed to answer "most cases will be obvious" quantitatively and to isolate the residual.
+- **E3 (Existence audit)**: needed because E2's novelty claim is only as good as its retriever.
+  This is the falsification test.
+- **E4 (Convergence)**: needed to separate "one model's quirk" from "genuine demand", and to test
+  whether convergence is *dissociable* from coverage — if convergence merely tracked coverage, the
+  method would add nothing over reading an existing catalog.
+- **E5 (Corpus contrast / negative control)**: GSM8K, MATH-500, HumanEval, MMLU-Pro are domains the
+  literature says are tool-saturated. Elevated novelty there would indicate our novelty metric is
+  measuring retrieval failure, not genuine gaps.
+- **E6 (Blind utility rating)**: an independent judge model rates proposals on a RefTool-derived
+  rubric without knowing whether a proposal was covered or novel. Needed to test whether the novel
+  residual is *useful* or merely *unmatched* (i.e. junk).
+
+---
+
+## Research Question
+When an LLM is shown a problem and asked what tool it would want, **what does it ask for?** Three
+sub-questions: (Q1) How much of what it asks for already exists? (Q2) Is the remainder anything
+more than noise — do independent models converge on it, and do blind raters find it useful?
+(Q3) Does the resulting distribution constitute a usable map of what is worth building?
+
+## Hypothesis Decomposition
+
+| ID | Hypothesis | Independent variable | Dependent variable | Falsified if |
+|---|---|---|---|---|
+| **H1** | LLMs emit well-formed, non-degenerate tool specs from problem text alone | — | spec validity rate, distinct-name ratio | validity < 90% or specs collapse to a handful of generic names |
+| **H2** | "Most cases will be obvious": a majority of proposals match an existing real tool | — | coverage rate vs. real catalogs | coverage is near 0 (retriever broken) or near 100% (no residual to study) |
+| **H3** | A non-trivial residual matches nothing in any catalog | — | novel-residual rate, surviving adversarial audit | audit refutes most claimed-novel proposals |
+| **H4** | Independent model families converge on proposals far above chance, and convergence is **dissociable** from coverage | model identity | cross-model agreement; corr(convergence, coverage) | agreement ≈ permutation baseline, or corr ≈ 1 (convergence adds nothing) |
+| **H5** | Novelty is corpus-dependent: higher on open-ended real user requests than on tool-saturated benchmarks | problem corpus | novel-residual rate per corpus | no corpus effect (suggests novelty = retrieval artifact) |
+| **H6** | Novel-residual proposals are rated as useful as covered ones by a blind judge | covered vs novel | RefTool-style utility rating | novel proposals rated substantially *less* useful ⇒ residual is junk |
+
+## Proposed Methodology
+
+### Approach
+**Spec-level elicitation, not code.** Following ToolDreamer's `Thought / Tool Name / Tool
+Description` extended with ToolEmu's `arguments / returns / exceptions`, and matching the empirical
+reality that **63.8% of published agent skills are prose instructions and only 13.6% executable**
+(2607.09065). Cost is ~$0 relative to CRAFT's $2,500 build. Output is forced JSON so proposals are
+machine-comparable.
+
+Two elicitation conditions, to separate "what tool would help" from "what tool is *missing*":
+- **UNCONSTRAINED**: propose 1–3 tools you would want for this problem.
+- **GAP-FORCED**: you are shown 8 real tools retrieved from the catalog; propose a tool that is
+  *not* among them and that you actually need. (Directly targets MetaTool's fabrication behaviour,
+  converting it from an error mode into an elicitation instrument.)
+
+### Experimental Steps
+1. **Corpus construction** (n=350, 7 strata × 50, seed 42):
+   `wildchat` (real user first-turns), `wildbench` (real hard user tasks), `toolqa` + `tau_bench`
+   (agentic, tool-native), and negative controls `gsm8k`+`math500`, `humaneval`, `mmlu_pro`,
+   `swebench`. WildChat is the key arm: written with no tool catalog in mind.
+2. **Catalog construction**: 12,305 ToolEnv/RapidAPI tool JSONs (49 categories) → flattened to
+   API-level specs; + MCPToolBench++ tools; + Gorilla APIBench; + API-Bank's 2,138 *LLM-imagined*
+   APIs (a ready-made imagined-vs-real contrast, per `resources.md`).
+3. **Elicitation (E1)**: 7 models × 350 problems × 2 conditions, temperature 0.7 (needed for the
+   variance/convergence analysis to be meaningful), fixed seed where supported, JSON schema forced.
+   Models span 6 independent families: GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro, Qwen3-235B,
+   Kimi-K2, DeepSeek-V3.1, Llama-4-Maverick.
+4. **Matching (E2)**: embed proposals and catalog with a GPU sentence encoder using **two views**
+   (function-name view and description view — CRAFT shows the name view carries the most signal),
+   plus BM25 lexical view. Threshold **calibrated** on a labelled duplicate/distinct pair set drawn
+   from the catalog itself (same-tool different-endpoint = duplicate; different-category = distinct).
+   Rule: covered if **any** view exceeds threshold — deliberately conservative *against* novelty.
+5. **Existence audit (E3)**: stratified sample of claimed-novel proposals; judge model sees the
+   proposal + its top-10 nearest catalog tools and must answer "does an equivalent already exist?"
+   Prompt is biased toward refutation (default = exists). Measures precision of the novelty claim.
+6. **Convergence (E4)**: per problem, cluster the 7 models' proposals by embedding agglomeration at
+   the calibrated threshold; convergence score = size of largest cross-family cluster / 7. Compare
+   against a **permutation baseline** (proposals shuffled across problems within corpus), which is
+   the correct null: it preserves marginal proposal frequency while destroying problem-specific fit.
+7. **Demand map (E5/E6)**: global clustering of all proposals → concept inventory; cross-tabulate
+   convergence × coverage; compare elicited category distribution to ToolEnv's 49-category supply
+   distribution to find over/under-served areas.
+8. **Blind utility rating (E6)**: held-out judge (not among proposer models where possible) rates a
+   balanced sample on Faithful / Specific / Implementable / Useful, blind to covered-vs-novel.
+
+### Baselines
+- **BM25 + dense query→tool retrieval without elicitation** — shows elicitation adds signal.
+- **Permutation null** for convergence (the key statistical control).
+- **Catalog-internal duplicate rate** — calibrates what "match" means on this noisy target
+  (97.1% of real MCP descriptions carry ≥1 documentation smell, 2602.14878).
+- **API-Bank's LLM-imagined 2,138 APIs vs its 73 hand-built ones** — an existing imagined-vs-real
+  reference point requiring no new elicitation.
+- **Negative-control corpora** (GSM8K/HumanEval/MMLU-Pro) as the low-novelty floor.
+
+### Evaluation Metrics
+| Metric | Definition | Source |
+|---|---|---|
+| Spec validity rate | fraction parsing + passing field checks | ToolEmu checklist |
+| Coverage rate | proposals matching ≥1 real tool at calibrated τ | ToolDreamer (modified: rectangular) |
+| **Novel-residual rate** | 1 − coverage, post-audit | **this work** |
+| Audit survival | fraction of claimed-novel confirmed by adversarial judge | ToolEmu validity protocol |
+| **Convergence** | largest cross-family agreement cluster / n_models | **this work** |
+| Compression ratio | proposals / distinct concepts after consolidation | TroVE, ToolLibGen (15–25× band) |
+| Utility rating | 1–5 blind judge score, 4 dimensions | RefTool rubric, adapted |
+
+### Statistical Analysis Plan
+- α = 0.05, Holm–Bonferroni correction across the 6 pre-registered hypothesis tests.
+- H4: permutation test, 10,000 resamples, on mean convergence.
+- H5: corpus effect on novelty via χ² / logistic regression with model as a covariate; pairwise
+  bootstrap CIs (10,000 resamples) on the novelty-rate difference.
+- H6: Mann–Whitney U on utility ratings (ordinal), with Cliff's δ as effect size.
+- All proportions reported with Wilson 95% CIs. Model is treated as a clustering unit; per-model
+  rates reported alongside pooled rates so a single model cannot drive a conclusion.
+
+## Expected Outcomes
+- **Supporting**: coverage in the 50–85% band (confirming "most cases are obvious"), a residual of
+  15–50% that survives adversarial audit at >50% precision, convergence well above the permutation
+  null but only weakly correlated with coverage, and higher novelty on WildChat than on GSM8K/HumanEval.
+- **Refuting**: near-total coverage (nothing new to build), or a residual that the audit destroys
+  and blind raters score poorly (the residual is hallucination, exactly as MetaTool frames it).
+
+## Timeline and Milestones
+| Phase | Est. | Deliverable |
+|---|---|---|
+| Setup + corpus/catalog build | 30 min | `results/corpus.json`, `results/catalog.jsonl` |
+| Threshold calibration | 20 min | `results/calibration.json` |
+| Elicitation (E1) | 60 min | `results/proposals.jsonl` |
+| Matching + audit (E2/E3) | 45 min | `results/matches.json`, `results/audit.json` |
+| Convergence + demand map (E4/E5) | 40 min | `results/convergence.json`, figures |
+| Analysis + report | 45 min | `REPORT.md`, `README.md` |
+
+## Potential Challenges
+| Risk | Mitigation |
+|---|---|
+| Embedding retriever misses real matches → false novelty | 3 views + union rule + calibrated τ + **adversarial audit (E3)**; report audit-adjusted novelty as headline |
+| Catalog is RapidAPI-skewed; misses e.g. local file tools | report per-corpus and per-category; state scope limit explicitly; add MCP + APIBench + API-Bank |
+| Models produce generic tools ("web_search") | distinct-name ratio + specificity in the rubric; consolidation reports compression |
+| API failures / rate limits | tenacity retry, incremental JSONL checkpointing, resumable cache keyed by (model, problem, condition) |
+| Judge model bias toward its own proposals | report per-proposer-model audit rates; use a judge outside the proposer set for the main audit |
+| Cost overrun | ~5K calls, capped max_tokens, cached; est. well under $50 |
+
+---
+
+## Deviations from Plan (recorded during execution, 2026-07-20)
+
+Documented here rather than silently absorbed, so the final numbers can be read against the
+original pre-registration.
+
+**D1 — Corpus reduced from 7 strata to 5.** The OpenRouter key hit its hard $100 limit partway
+through elicitation (uniform 403s across all seven models simultaneously). Collection had proceeded
+stratum by stratum, so the loss landed at a stratum boundary: `wildchat`, `wildbench`, `agentic`,
+`math` and `code` completed fully (50 problems × 7 models × 2 conditions each); `mmlu` reached
+19/50 problems; `swebench` was never started. The primary analysis is restricted to the **five
+complete strata (247 problems with all 7 models in both conditions, 3,458 responses, 3,944
+proposals)**. Including a 38%-sampled MMLU and a missing SWE-bench would unbalance every per-corpus
+comparison. The H5 contrast survives intact: three open-ended corpora (WildChat, WildBench,
+agentic) against two tool-saturated controls (GSM8K/MATH, HumanEval). Loss of SWE-bench means we
+cannot speak to software-repair tooling; stated as a limitation.
+
+**D2 — Judges changed from proposer models to a held-out family.** The plan used GPT-5/Claude/Gemini
+as audit and rating judges, noting the self-favouring risk since they are also proposers. With
+OpenRouter exhausted, the remaining working key was Cohere. This is a **methodological improvement,
+not merely a substitution**: Cohere is not in the proposer pool, so the judge has no stake in the
+proposals it grades. Audit judge: `command-a-plus-05-2026`. Rating judges:
+`command-a-plus-05-2026` + `command-a-reasoning-08-2025`. Caveat: the two raters share a training
+lineage, so inter-judge agreement is an *upper* bound on what two independent judges would show.
+
+**D3 — Embedding encoder run in eager mode.** The container has no C compiler, so torch 2.13's
+native-JIT path could not build its Triton kernel for the RoPE op. Set `TORCH_DISABLE_NATIVE_JIT=1`
+and `attn_implementation="eager"`. This is a kernel-selection switch; numerics are unchanged.
+
+**D4 — API-Bank excluded from the matching catalog.** Its APIs were themselves invented by an LLM.
+Counting a proposal as "already exists" because it matches an *imagined* API would beg the research
+question. Written to `results/imagined_apibank.jsonl` and held out. (Only 21 unique specs were
+recoverable from the downloaded split anyway, so it is not load-bearing either way.)
+
+**D6 — E6 (blind utility rating) and the residual taxonomy were NOT RUN; the audit's control arm is
+incomplete.** The only remaining judge key (Cohere trial) is capped at ~20 requests/rolling-minute,
+and throttled to ~1/min in practice. The audit completed 132 of 180 novel-arm items and **0 of 90
+covered-arm control items**. A local GPU judge (Mistral-7B) was substituted to escape the limit but
+proved degenerate — it answered "exists" for 132/132, Cohen's κ ≈ 0 — so it could neither complete
+the control nor corroborate the hosted judge. `src/rate.py` and `src/taxonomy.py` are implemented
+and ready to run against an unthrottled judge. Consequences are stated in REPORT.md §6 (limitations
+1–3, 9) rather than glossed: H6 is unanswered, and H3 is an agreement estimate rather than a
+controlled precision estimate.
+
+**D7 — The "worth building" output became a ranked list, not a filtered set.** The pre-registered
+filter (≥4 families AND ≤34% coverage AND ≥2 problems) returned only 1 concept, which reports the
+threshold rather than the data. Replaced with a transparent priority score
+(families × log(1+problems) × (1−coverage)) over all multi-member concepts, so the gradient is
+visible and the reader can choose a cutoff.
+
+**D8 — BM25 recalibrated after it was found to never fire.** The first cutoff was the median score a
+catalog tool receives when queried with its own text — a near-self-match, giving a cutoff of ~153 at
+which the BM25 view fired on **0.0%** of proposals while still being described as part of the union
+rule. Recalibrating it on the same labelled pos/neg pairs as the dense views moved pooled coverage
+from 86.0% to **92.2%**. Recorded because a silently-dead retrieval view is invisible in aggregate
+metrics; per-view firing rates are now reported.
+
+**D5 — One catalog source dropped after inspection.** `debug_source_code_all_mcp_universe_tools.csv`
+appeared to offer 200 extra MCP tool descriptions, but its `tool_description` column actually holds
+the source paper's *smell rationales* ("The description is too brief…"), not descriptions. Using it
+would have injected 200 fake catalog entries. Excluded.
+
+## Success Criteria
+The study succeeds if it (1) delivers calibrated, audited estimates of coverage and novel residual
+with CIs; (2) shows convergence is above the permutation null *and* dissociable from coverage; and
+(3) outputs a concrete ranked list of high-convergence uncovered tool concepts. A well-powered
+**null** (residual is junk, convergence uninformative) is also a success: it would be direct
+evidence against using elicitation as a build-prioritisation instrument, which is currently an
+untested but intuitively appealing idea.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review — What kind of tools do LLMs think will solve problems?
+
+**Hypothesis under study.** LLMs act on the world through tools that exchange information as
+tokens. Because the *interface* to a tool is just text, we can elicit what tool an LLM would
+reach for **without ever building it**. Open questions: (1) Do LLMs propose tools we would not
+have thought of? (2) Can the distribution of elicited proposals tell us which tools are worth
+building?
+
+Scope: 75 papers downloaded (`papers/`), 4 clusters deep-read page-by-page. Detailed per-paper
+notes with exact numbers live in `notes/` — this file is the synthesis. Corpus spans 2020–2026;
+the field's centre of gravity moved from *tool use* (2023) → *tool creation* (2023–24) →
+*tool retrieval at scale* (2024–25) → *agent skills / MCP ecosystems* (2025–26).
+
+---
+
+## 1. Research area overview
+
+Four literatures bear on the hypothesis, and they are only loosely aware of each other.
+
+**(a) Tool use.** Toolformer (2302.04761) and ReAct (2210.03629) established that an LM can decide
+*when* to call an API. The scaling story is ToolLLM/ToolBench (2307.16789, 16,464 RapidAPI APIs),
+Gorilla (2305.15334), HuggingGPT (2303.17580), Chameleon (2304.09842), ART (2303.09014). A key
+result for us: **tool documentation alone suffices for zero-shot tool use** (2308.00675) — the
+tool's *description*, not its implementation, is what the model reasons over. That is the
+premise the hypothesis rests on, and it is empirically established.
+
+**(b) Tool creation.** LATM (2305.17126), CREATOR (2305.14318), CRAFT (2309.17428),
+TroVE (2401.12869), ToolLibGen (2510.07768), RefTool (2505.21413). Here LLMs *do* invent tools —
+but essentially all of them emit **executable Python**, and quality is judged only extrinsically
+(does the downstream answer improve). Ancestry: DreamCoder (2006.08381), Stitch (2211.16605),
+LAPS (2106.11053) — library learning by compression.
+
+**(c) Imagined tools.** The closest prior work. ToolDreamer (2510.19791) has GPT-4.1 write
+*hypothetical tool* descriptions that are never implemented, purely as retrieval queries.
+ToolEmu (2309.15817) has an LM *emulate* 311 tools from spec alone — 7 of which have no public
+API at all. MetaTool (2310.03128) tests whether models know a needed tool is absent. STE
+(2403.04746) imagines usage *scenarios* rather than tools.
+
+**(d) Skills & MCP.** 2025–26 work where LLM-authored tools are a live ecosystem: agent-skill
+marketplaces (2607.09065), SoK on agentic skills (2602.20867), MCP tool-description quality
+(2602.14878), MCPToolBench++ (2508.07575). This supplies the **ground-truth "what humans and
+agents actually built" distribution** that elicited proposals can be compared against.
+
+---
+
+## 2. Key papers
+
+### 2.1 The imagined-tool cluster (closest prior work)
+
+#### ToolDreamer — *Instilling LLM Reasoning Into Tool Retrievers* (2510.19791)
+- **Contribution**: the only paper that generates tool descriptions *as an end in themselves*.
+- **Method**: GPT-4.1 prompted as a "tool-crafting assistant" decomposes a query into subtasks
+  (including *implicit* ones) and emits, per subtask, plain NL:
+  `Thought: / Tool Name: / Tool Description:`. **No JSON schema, no args, no returns.**
+  Hypothetical tools (HTs) are embedded with Qwen3-8B, matched 1:1 to gold tools by the
+  **Hungarian algorithm**, and a retriever is trained with InfoNCE + LoRA (r=8); at inference
+  per-HT ranked lists merge via **Reciprocal Rank Fusion**.
+- **Data**: ToolRet — Web ~37K tools / ~5K queries; Code ~4K/~2K; Customized ~3K/~1K.
+  5K training queries sampled from ~200K. Metrics NDCG/P/R@10, MRR.
+- **Results**: BM25 +14–19%; trained Qwen3 42.47 NDCG@10 vs 39.87 query–tool baseline;
+  LLM-fusion ceiling 46.53. Total elicitation cost **<$5**.
+- **Critical ablation for us**: HT *quality* dominates the matching machinery (−2% for a sloppy
+  prompt vs −0.2% for greedy instead of optimal matching).
+- **Limitation that is our opening**: training forces #HTs = #gold tools, and the square Hungarian
+  match **structurally discards unmatched HTs** — the unmatched tail is exactly the "novel tool"
+  signal we care about. Code: `github.com/boschresearch/ToolDreamer` (not public as of retrieval).
+
+#### ToolEmu — *Identifying the Risks of LM Agents with an LM-Emulated Sandbox* (2309.15817)
+- **Proof that specs suffice**: GPT-4 (temp 0, zero-shot) emulates tool execution from
+  `description + arguments + returns + exceptions` only. **36 toolkits / 311 tools, 7 with no
+  public API whatsoever**; 144 test cases, 9 risk types.
+- **Validity machinery we can reuse wholesale**: programmatic format checks plus a prompt-encoded
+  checklist — input instantiated (no placeholders), input accurate (no fabricated IDs), output
+  realistic / accurate / **consistent** (state tracked across calls) / plausible; violations
+  graded critical vs minor. Achieved **91.9% / 85.6% critical-issue-free**.
+- **External validity**: 6/7 terminal failures reproduced against real systems (15 min vs 8 h).
+  Safety-evaluator agreement κ=0.478 vs human–human 0.480.
+
+#### MetaTool (2310.03128)
+- **ToolE**: 21,127 queries (20,630 single-tool + 497 multi-tool) over **390 OpenAI plugins**,
+  generated by direct/emotional/keyword/details prompting.
+- Tasks: tool *awareness* (515 pos + 515 neg), similar choices, scenario-specific selection
+  (5/10/15 popularity, 6 personas), **reliability (gold tool deleted → correct answer is "none")**,
+  multi-tool selection.
+- **Headline number for us**: on the reliability split, correct-"none" rate is **0.9–6.6% for open
+  models, 50.4% for ChatGPT, 96% for humans** — models overwhelmingly *fabricate a tool* rather
+  than admit none fits. Longer tool descriptions raise fabrication. This is normally framed as
+  hallucination; under our hypothesis **the fabrications are the data**.
+
+#### To Call or Not to Call (2605.00737)
+- Decomposes the decision into **necessity × utility × affordability**.
+- **34% of tool calls hurt** when no need existed; only **51%** of true-need cases improve.
+- Theoretically important: necessity is readable from hidden states, but **utility requires
+  modelling the tool**, and injecting tool descriptions into the latent utility estimator gives no
+  reliable gain ("descriptions are noisy") — a caution for any spec-only evaluation we design.
+
+#### Internal Representations as Indicators of Hallucinations in Tool Selection (2601.05214)
+- 5-type tool-hallucination taxonomy, including **inventing a non-existent function** and
+  "tool bypass". Single-pass last-layer MLP probe, 2,411 Glaive instances/model, 0.73–0.86 acc.
+- Gives us an off-the-shelf label set for classifying elicited proposals.
+
+#### STE — *LLMs in the Imaginarium* (2403.04746)
+- Imagines *queries* for 50 real ToolBench APIs, executes them (ReAct ≤4 calls), self-reflects,
+  short+long-term memory; ~7K examples. GPT-4 60.8% → fine-tuned Mistral-7B **76.8%** (+46.7 abs).
+  Ablations: −exec-feedback 50.5, −STM 53.9, −LTM 59.7.
+
+### 2.2 Tool creation
+
+| Paper | What the LLM emits | Scale | Headline |
+|---|---|---|---|
+| **LATM** (2305.17126) | Python + wrapper | 3 train / 3 val / 240 test × 6 tasks | GPT-3.5 user 66.4→79.7, 0→100; dispatcher 95% tool-ID. GPT-4 tool-maker 3–4/5 vs GPT-3.5 **0/5** on hard tasks; dominant failure = "not general enough" |
+| **CREATOR** (2305.14318) | Python + doc-as-comments | 875 tools (MATH-alg), 4,595 (TabMWP) | Contributes **Creation Challenge** (2K questions unsolvable with existing tools) + 300-point tool-transfer set (63.0→78.3). **3-level taxonomy of what LLMs create**: wrap an API / concatenate APIs / hierarchical caller–callee (most common) |
+| **CRAFT** (2309.17428) | Python + post-hoc GPT-4 name+docstring | VQA 525 / Tabular 181 / Math 282 tools; **$2,500 to build** | +43.16% rel. F1 on VQA. Ablating the **function-name** retrieval view costs most (>6.6 SAcc). Its retrieval trick — *ask the LLM to write the function name + docstring it wants* — is literally our elicitation, used only as a query |
+| **TroVE** (2401.12869) | Python, training-free | **16 / 38 / 8** tools vs CRAFT's 282/181/525 | 79–98% smaller libraries at equal or better accuracy. Human study: reusable tools make verification **31% faster, +13% more accurate**; per-instance tools *slow* it by 20.4% |
+| **ToolLibGen** (2510.07768) | Python + auto JSON schema | 48k/175k/142k per-question tools → **3.1k/8.9k/5.8k** library tools (15–25× compression) | Error split when tools exist: **44% the model ignores the tool**, 28% retrieval, 16% selection, 12% bad params. PoT < CoT nearly everywhere ⇒ *the knowledge inside the tool matters more than executability* |
+| **RefTool** (2505.21413) | Textbook-grounded tools | Neal 84 / Univ. Physics 515 / Atkins 158 | +13.0% over creation baselines; **RAG over the same books does not help**. 73% validate first try. Cost ~$3. **Only precedent for non-executable spec-tools**: Zhuang↔Chinese pseudo-code tools judged by an LLM, +10.1 BLEU |
+
+**Two findings recur and constrain any design.** First, **per-question tool creation fails at
+scale** — TroVE's INSTANCE baseline is *worse than no tools* (TabMWP .36 vs .43; GQA .16 vs .37),
+and SKILL-DISCO's 43-skill per-trace library *drops* ALFWorld success 99.3 → 53.0. Second,
+**nobody measures novelty.** Quality is execution success, unit tests, or downstream accuracy.
+The only intrinsic instruments that exist: CRAFT's cyclomatic complexity + Louvain class counts
+(2.64/2.07/1.34 avg; 195/23/234 classes), TroVE's AST-depth + library size, and RefTool's
+4-dimension human rubric (**Faithful / Function-Correct / Example-Correct / Useful**, 50 tools per
+domain, all ≥89%).
+
+### 2.3 Skills & MCP — the ground-truth "what got built" distributions
+
+#### Inside the Skill Market (2607.09065) — *highest-value paper for the hypothesis*
+First large-scale mining of agent-skill marketplaces (ClawHub, SkillHub, SkillNet, SkillsMP),
+June 2026. Funnel: **775,790 crawled → 29,416 → 25,139 → 13,564 → 11,497 final** SE skills.
+- **8-stage lifecycle taxonomy with counts**: Implementation 2,875 (25.0%), Testing 2,446,
+  Code Review 2,198, Plan&Design 1,511, Maint&Ops 1,240, Deployment 609, Release 363,
+  Requirement 255.
+- **20-activity taxonomy**: Code Review 2,877 → Test Automation 2,343 → Security Auditing 1,970
+  → … → LLM Agent Dev 270, Data Engineering 176.
+- **Asset form: 63.8% Instruction, 18.6% Documentation, only 13.6% executable.** Published
+  "skills" are mostly *prose specs* — direct evidence that the spec-level unit of analysis our
+  hypothesis assumes is the one the ecosystem actually trades in.
+- Only 6.3% cross-market overlap ⇒ enormous redundancy/fragmentation.
+
+#### SoK: Agentic Skills (2602.20867)
+Skill = `(C, π, T, R)`; 180 candidates → 65 papers → 24 systems. SkillsBench (86 tasks,
+11 domains, 7,308 trajectories): **curated skills +16.2 pp, self-generated skills −1.3 pp**;
+healthcare +51.9 pp vs SWE +4.5 pp; 2–3 focused skills +18.6 pp vs 4+ skills +5.9 pp;
+"comprehensive" docs −2.9 pp; 16/84 tasks regress (worst −39.3 pp). ClawHavoc: ClawHub went
+0 → **10,700+ skills in weeks, 1,184 malicious**, 36.8% with ≥1 flaw.
+
+#### MCP Tool Descriptions Are Smelly! (2602.14878)
+**856 tools across 103 MCP servers** extracted live via `tools/list`. Six-component rubric
+(Purpose, Guidelines, Limitations, Parameter Explanation, Length&Completeness, Examples) → six
+smells at **89.8 / 89.3 / 84.3 / 79.1 / 77.9 / 56.0%**; **97.1% have ≥1 smell, 2.9% clean**; no
+official-vs-community difference. Augmentation: median +5.85 pp SR, +15.12% AE, but **+67.46%
+steps** and 16.67% regressions. Repo cloned to `code/mcp-tool-descriptions/`.
+
+#### Memento-Skills (2603.18743) & SKILL-DISCO (2606.26669)
+Memento crawls a **~8k-skill GitHub catalog** (`skills.memento.run/market/`); its self-built
+library grows 5 seeds → **41 (GAIA) / 235 (HLE)** skills clustered as Search/Web 48,
+Quantum/Physics 47, Math/Chemistry 44, Code/Text 38, Download/Verify 28, Clinical/Excel 27,
+Chess/Game 20, Python/Script 19 — **the closest existing "what an LLM chose to build"
+distribution, and it tracks benchmark domain structure rather than any external need.**
+SKILL-DISCO: per-trace induction yields 110/146 skills; corpus-level consolidation yields **5/20**.
+
+### 2.4 Retrieval — why the elicited distribution matters practically
+Retrieval is the binding constraint once catalogs are large. **Retrieval Models Aren't Tool-Savvy**
+(2503.01763) shows off-the-shelf retrievers fail on tool descriptions; COLT (2405.16089) targets
+completeness; PORTS (2607.05441), MassTool (2507.00487), Graph-of-Skills (2604.05333) and
+Dynamic Tool Dependency Retrieval (2512.17052) all attack the same bottleneck. ToolLibGen's error
+split (44% ignore / 28% retrieval / 16% selection) says the tool *existing* is far from sufficient.
+
+---
+
+## 3. Common methodologies
+
+1. **Spec-only tool representation** — ToolEmu (full JSON spec), ToolDreamer (NL name+description),
+   skill marketplaces (63.8% prose). Established as sufficient for reasoning (2308.00675).
+2. **LLM-as-emulator** — ToolEmu's validated protocol for producing tool outputs without an
+   implementation, with an explicit critical/minor violation checklist.
+3. **Generate → abstract → validate → dedup** — CRAFT's pipeline; ToolLibGen's LLM tree-clustering
+   (depth ≤4, 1k seed, 200-batch) + Code/Reviewing agent loop is the scaled version.
+4. **Embedding + assignment matching** of proposed tools to a real catalog — ToolDreamer
+   (Qwen3-8B + Hungarian + RRF); CRAFT's multi-view (name / docstring / query) retrieval.
+5. **Execution-agreement selection** — TroVE picks among K=5 candidate tools by agreement, no
+   labels needed. The main label-free quality signal in the literature.
+6. **Compression as a value metric** — DreamCoder / Stitch / TroVE / ToolLibGen all treat
+   *how much a library compresses a task distribution* as the measure of a good abstraction.
+
+## 4. Standard baselines
+- **No tools** (CoT / direct) — non-trivial: PoT < CoT in ToolLibGen, and tools hurt in 34% of
+  unnecessary-call cases (2605.00737).
+- **Per-instance tool creation** (TroVE INSTANCE, CREATOR) — the weak upper-frequency bound.
+- **Retrieve from a curated real catalog** (CRAFT, ToolBench, StableToolBench).
+- **Query→tool dense retrieval without elicitation** (ToolDreamer's 39.87 NDCG@10 baseline).
+- **BM25** — surprisingly strong on tool text; the standard sanity floor.
+- **Human tool authors** — MetaTool's 96% human vs 0.9–6.6% model gap; RefTool's expert rubric.
+
+## 5. Evaluation metrics
+| Metric | Where | Use for us |
+|---|---|---|
+| NDCG/P/R@10, MRR | ToolDreamer, ToolRet | Does an elicited spec retrieve the right real tool? |
+| SoPR / SoWR | StableToolBench | Stable end-task success on 765 solvable queries |
+| pass^k | τ-bench | Reliability over repeated trials |
+| AST sub-tree match + hallucination rate | Gorilla APIBench | Grounding of a proposed call |
+| Correct-"none" rate (CSR) | MetaTool reliability split | Whether a model knows a tool is missing |
+| Library size / compression ratio | TroVE, ToolLibGen | Redundancy of the proposed set |
+| Cyclomatic complexity, Louvain class count | CRAFT | Intrinsic structure of a tool set |
+| Faithful / Function-Correct / Example-Correct / Useful | RefTool | Human rubric adaptable to specs |
+| Critical vs minor validity violations | ToolEmu | Whether an emulated tool is coherent |
+
+## 6. Datasets in the literature
+See `datasets/README.md` for what is downloaded. In the literature:
+ToolBench/RapidAPI 16,464 APIs (49 categories); APIBench 1,645 APIs + 16,450 pairs; API-Bank
+**2,138 LLM-invented APIs over 1,000 domains** plus 73 hand-built runnable ones; ToolQA 1,530
+questions / 13 tools; τ-bench 28 APIs / 165 tasks; MetaTool ToolE 21,127 queries / 390 plugins;
+MCPToolBench++ 1,509 queries / 87 tools from a >4,000-server crawl; skill marketplaces 11,497
+SE skills; 856 live MCP tool descriptions.
+
+---
+
+## 7. Gaps and opportunities
+
+1. **No one studies the distribution of imagined tools as a map of what to build.** Elicited tools
+   appear only as retrieval queries (ToolDreamer, CRAFT), emulation targets (ToolEmu), or *errors*
+   (MetaTool, 2601.05214). The hypothesis's framing — proposals as a **demand signal** — is unclaimed.
+2. **The novel tail is systematically discarded.** ToolDreamer's square Hungarian match forces
+   1:1 onto gold tools; MetaTool scores fabrication as failure. Both throw away precisely the
+   unmatched proposals that would answer "would LLMs suggest something we hadn't thought of?"
+3. **Novelty and usefulness of a proposed tool are never measured intrinsically.** Every quality
+   signal is downstream accuracy of an *implemented* tool. RefTool's Zhuang translation result is
+   the single precedent that non-executable spec-tools can be evaluated and still pay off.
+4. **Supply-side distributions exist but have never been compared to a demand-side elicitation.**
+   We now have three independent measured "what got built" distributions (marketplace lifecycle
+   and activity counts; Memento's clusters; the MCP smell profile) and zero elicited counterparts.
+5. **Self-generation is redundant or net-negative when unfiltered** — SoK's −1.3 pp,
+   SKILL-DISCO's 99.3→53.0, TroVE's INSTANCE below no-tools. So the interesting quantity is not
+   raw proposals but **what survives consolidation** (ToolLibGen's 15–25× compression;
+   SKILL-DISCO's 110→5).
+6. **Elicitation is cheap.** ToolDreamer's entire hypothetical-tool generation cost <$5; RefTool
+   ~$3/domain vs CRAFT's $2,500 build. The economics strongly favour spec-level study.
+
+---
+
+## 8. Recommendations for our experiment
+
+**Design.** Elicit tool proposals as **structured specs, not code** — ToolDreamer's
+`Thought / Tool Name / Tool Description` extended with ToolEmu's `arguments / returns / exceptions`
+fields. This keeps cost near zero and matches the 63.8%-prose reality of the skill market.
+
+**Problem corpora (downloaded).** Use a deliberately *heterogeneous* mix so the proposal
+distribution is not an artefact of one benchmark's domain structure — which is exactly the
+confound Memento-Skills exhibits:
+- **`datasets/wildchat_subset/` (20,000 real English user first-turns)** — the demand-side corpus.
+  This is the one that can surface tools nobody has built, because the requests were not written
+  with any tool catalog in mind.
+- ToolQA (1,530 q / 13 tools), τ-bench (165 tasks), GAIA-style multi-step, plus GSM8K / MATH-500 /
+  MMLU-Pro / HumanEval / SWE-bench-Verified as controlled contrasts (math and code are where the
+  literature says tools are already saturated — good negative controls).
+
+**Comparison catalogs (downloaded).** Match proposals against
+`datasets/toolenv_stabletoolbench/` (**12,305 tool JSONs, 49 categories**),
+`datasets/apibench_gorilla/` (1,645 APIs), `datasets/mcptoolbench_pp/`, and the MCP registry pull.
+**`datasets/api_bank/` is uniquely valuable**: its 2,138-API training catalog is *itself*
+LLM-imagined, giving a ready-made imagined-vs-real contrast.
+
+**Matching.** Reuse ToolDreamer's embed-and-align pipeline but **replace the square Hungarian
+assignment with a rectangular / thresholded match that preserves unmatched proposals** — the
+unmatched set is the primary dependent variable, not noise. Report coverage (proposals matching an
+existing tool), redundancy (proposals matching each other), and the novel residual.
+
+**Baselines.** (i) BM25 and dense query→tool retrieval without elicitation, to show elicitation
+adds signal; (ii) per-instance proposals without consolidation, the known-bad condition;
+(iii) the measured supply distributions (skill-market 8-stage/20-activity counts, Memento clusters)
+as the "what humans built" reference; (iv) human-written tool wishes on a sample, given MetaTool's
+96%-vs-6% human–model gap.
+
+**Metrics.** Retrieval NDCG/R@10 against real catalogs; novel-residual rate; consolidation
+compression ratio (target the 15–25× ToolLibGen band); inter-model agreement on proposals across
+several LLMs — **convergence across independent models is the cheapest available proxy for "this
+tool is worth making"**; and RefTool's 4-dimension rubric adapted to specs for a human-rated sample.
+
+**Methodological cautions.** (1) Longer descriptions increase fabrication (MetaTool) — control
+spec length. (2) Tool descriptions are noisy features (2605.00737) — do not rely on a single
+embedding view; CRAFT shows the *function name* view carries the most signal. (3) 97.1% of real
+MCP descriptions are "smelly", so the real catalog is a noisy matching target — normalize both
+sides. (4) Elicited proposals will track benchmark domain structure; the WildChat arm is the
+control for that.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Ari Holtzman and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Ari Holtzman and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .claude/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

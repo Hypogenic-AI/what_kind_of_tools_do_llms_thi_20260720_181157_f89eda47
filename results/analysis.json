@@ -1,0 +1,954 @@
+{
+ "H1": {
+  "n_responses": 3458,
+  "parse_rate": 0.9658762290341237,
+  "parse_ci": [
+   0.9592894697048013,
+   0.9714290241742947
+  ],
+  "n_proposals": 3944,
+  "mean_tools_per_response": 1.1808383233532933,
+  "empty_rate": 0.19760479041916168,
+  "distinct_name_ratio": 0.8306288032454361,
+  "reject_reasons": {
+   "unparseable": 118,
+   "placeholder": 16,
+   "missing_field": 15,
+   "not_dict": 1
+  },
+  "by_model": {
+   "claude-4.5": 0.979757085020243,
+   "deepseek-3.1": 0.9777327935222672,
+   "gemini-2.5": 0.9149797570850202,
+   "gpt-5": 0.9757085020242915,
+   "kimi-k2": 0.9757085020242915,
+   "llama4-mav": 0.9574898785425101,
+   "qwen3-235b": 0.979757085020243
+  },
+  "empty_rate_by_condition": {
+   "gap_forced": 0.20818291215403129,
+   "unconstrained": 0.1871275327771156
+  },
+  "abstention_by_model": {
+   "claude-4.5": {
+    "n": 484,
+    "abstain": 0.0640495867768595,
+    "ci": [
+     0.045485945498316915,
+     0.08947917432746258
+    ],
+    "tools_per_response": 1.28099173553719
+   },
+   "deepseek-3.1": {
+    "n": 483,
+    "abstain": 0.026915113871635612,
+    "ci": [
+     0.01579545889436821,
+     0.04550086418073466
+    ],
+    "tools_per_response": 1.401656314699793
+   },
+   "gemini-2.5": {
+    "n": 452,
+    "abstain": 0.07300884955752213,
+    "ci": [
+     0.052455517230850957,
+     0.1007591082004392
+    ],
+    "tools_per_response": 1.170353982300885
+   },
+   "gpt-5": {
+    "n": 482,
+    "abstain": 0.2697095435684647,
+    "ci": [
+     0.23202416035873186,
+     0.3110367879009479
+    ],
+    "tools_per_response": 1.3858921161825726
+   },
+   "kimi-k2": {
+    "n": 482,
+    "abstain": 0.12240663900414937,
+    "ci": [
+     0.09609519216047087,
+     0.15468942570675168
+    ],
+    "tools_per_response": 1.3319502074688796
+   },
+   "llama4-mav": {
+    "n": 473,
+    "abstain": 0.010570824524312896,
+    "ci": [
+     0.004523374340340952,
+     0.02450429438654865
+    ],
+    "tools_per_response": 1.386892177589852
+   },
+   "qwen3-235b": {
+    "n": 484,
+    "abstain": 0.8037190082644629,
+    "ci": [
+     0.7660004196486349,
+     0.8366542125106563
+    ],
+    "tools_per_response": 0.3140495867768595
+   }
+  },
+  "abstention_range": [
+   0.010570824524312896,
+   0.8037190082644629
+  ],
+  "abstention_by_corpus_gapforced": {
+   "agentic": 0.1642651296829971,
+   "code": 0.23809523809523808,
+   "math": 0.30409356725146197,
+   "wildbench": 0.16224188790560473,
+   "wildchat": 0.17647058823529413
+  }
+ },
+ "H2": {
+  "overall": {
+   "n": 3944,
+   "coverage": 0.9221602434077079,
+   "ci": [
+    0.9133817818112258,
+    0.9301171062900597
+   ],
+   "novel": 0.07783975659229214
+  },
+  "by_view": {
+   "covered_desc": 0.8433062880324543,
+   "covered_name": 0.4761663286004057,
+   "covered_bm25": 0.5233265720081136
+  },
+  "by_condition": {
+   "gap_forced": {
+    "n": 1989,
+    "coverage": 0.9356460532931121,
+    "ci": [
+     0.9239999224545785,
+     0.945612594666702
+    ],
+    "novel": 0.06435394670688788
+   },
+   "unconstrained": {
+    "n": 1955,
+    "coverage": 0.9084398976982098,
+    "ci": [
+     0.8948418253503134,
+     0.9204359388139765
+    ],
+    "novel": 0.09156010230179024
+   }
+  },
+  "by_model": {
+   "claude-4.5": {
+    "n": 620,
+    "coverage": 0.9451612903225807,
+    "ci": [
+     0.9243453973937515,
+     0.9604946004518554
+    ],
+    "novel": 0.05483870967741933
+   },
+   "deepseek-3.1": {
+    "n": 677,
+    "coverage": 0.9379615952732644,
+    "ci": [
+     0.9172027944844344,
+     0.9537780621494728
+    ],
+    "novel": 0.06203840472673561
+   },
+   "gemini-2.5": {
+    "n": 529,
+    "coverage": 0.9621928166351607,
+    "ci": [
+     0.9423265142707609,
+     0.9753946246192957
+    ],
+    "novel": 0.03780718336483935
+   },
+   "gpt-5": {
+    "n": 668,
+    "coverage": 0.9191616766467066,
+    "ci": [
+     0.8960136886265117,
+     0.937516119590187
+    ],
+    "novel": 0.08083832335329344
+   },
+   "kimi-k2": {
+    "n": 642,
+    "coverage": 0.8520249221183801,
+    "ci": [
+     0.8224660211144794,
+     0.8773959883937343
+    ],
+    "novel": 0.1479750778816199
+   },
+   "llama4-mav": {
+    "n": 656,
+    "coverage": 0.9344512195121951,
+    "ci": [
+     0.9128690769477171,
+     0.9509746091733157
+    ],
+    "novel": 0.06554878048780488
+   },
+   "qwen3-235b": {
+    "n": 152,
+    "coverage": 0.875,
+    "ci": [
+     0.813014945134161,
+     0.9184970516625864
+    ],
+    "novel": 0.125
+   }
+  },
+  "by_category": {
+   "code_execution": {
+    "n": 213,
+    "coverage": 0.7464788732394366,
+    "ci": [
+     0.6840448566748574,
+     0.8001795725859486
+    ],
+    "novel": 0.2535211267605634
+   },
+   "communication": {
+    "n": 35,
+    "coverage": 0.8857142857142857,
+    "ci": [
+     0.7404820521187976,
+     0.9546489414551025
+    ],
+    "novel": 0.11428571428571432
+   },
+   "computation": {
+    "n": 1217,
+    "coverage": 0.8997534921939194,
+    "ci": [
+     0.8816016904166608,
+     0.9153894999228556
+    ],
+    "novel": 0.10024650780608058
+   },
+   "data_access": {
+    "n": 791,
+    "coverage": 0.9911504424778761,
+    "ci": [
+     0.9818464199759606,
+     0.9957068434667179
+    ],
+    "novel": 0.008849557522123908
+   },
+   "domain_specialist": {
+    "n": 750,
+    "coverage": 0.944,
+    "ci": [
+     0.9251688349201089,
+     0.9583058897435338
+    ],
+    "novel": 0.05600000000000005
+   },
+   "file_media": {
+    "n": 84,
+    "coverage": 0.9642857142857143,
+    "ci": [
+     0.900181415678933,
+     0.9877805522269338
+    ],
+    "novel": 0.0357142857142857
+   },
+   "human_interaction": {
+    "n": 17,
+    "coverage": 0.8235294117647058,
+    "ci": [
+     0.5897007098262422,
+     0.9380898628745101
+    ],
+    "novel": 0.17647058823529416
+   },
+   "other": {
+    "n": 18,
+    "coverage": 0.7222222222222222,
+    "ci": [
+     0.49126922453805477,
+     0.8750043085364452
+    ],
+    "novel": 0.2777777777777778
+   },
+   "planning_memory": {
+    "n": 80,
+    "coverage": 0.975,
+    "ci": [
+     0.9133539994467789,
+     0.9931172511018748
+    ],
+    "novel": 0.025000000000000022
+   },
+   "search_retrieval": {
+    "n": 369,
+    "coverage": 0.962059620596206,
+    "ci": [
+     0.9373298924660203,
+     0.9772676202578818
+    ],
+    "novel": 0.03794037940379402
+   },
+   "verification_checking": {
+    "n": 327,
+    "coverage": 0.8440366972477065,
+    "ci": [
+     0.8007418181120408,
+     0.8793419440266989
+    ],
+    "novel": 0.15596330275229353
+   },
+   "web_browsing": {
+    "n": 43,
+    "coverage": 1.0,
+    "ci": [
+     0.9179874299767729,
+     1.0
+    ],
+    "novel": 0.0
+   }
+  },
+  "calibration": {
+   "tau": 0.7750251256281406,
+   "tpr": 0.9835,
+   "fpr": 0.0355,
+   "youden_j": 0.9480000000000001,
+   "pos_mean": 0.9494295716285706,
+   "neg_mean": 0.5195854306221008,
+   "n_pos": 4000,
+   "n_neg": 4000
+  },
+  "tau_sweep": [
+   {
+    "tau": 0.5,
+    "coverage": 1.0
+   },
+   {
+    "tau": 0.525,
+    "coverage": 1.0
+   },
+   {
+    "tau": 0.55,
+    "coverage": 1.0
+   },
+   {
+    "tau": 0.575,
+    "coverage": 0.9994929006085193
+   },
+   {
+    "tau": 0.6,
+    "coverage": 0.9984787018255578
+   },
+   {
+    "tau": 0.625,
+    "coverage": 0.9969574036511156
+   },
+   {
+    "tau": 0.65,
+    "coverage": 0.9954361054766734
+   },
+   {
+    "tau": 0.675,
+    "coverage": 0.9901115618661258
+   },
+   {
+    "tau": 0.7,
+    "coverage": 0.9817444219066938
+   },
+   {
+    "tau": 0.725,
+    "coverage": 0.966024340770791
+   },
+   {
+    "tau": 0.75,
+    "coverage": 0.9485294117647058
+   },
+   {
+    "tau": 0.7749999999999999,
+    "coverage": 0.9221602434077079
+   },
+   {
+    "tau": 0.8,
+    "coverage": 0.8727180527383367
+   },
+   {
+    "tau": 0.825,
+    "coverage": 0.813894523326572
+   },
+   {
+    "tau": 0.85,
+    "coverage": 0.7297160243407708
+   },
+   {
+    "tau": 0.875,
+    "coverage": 0.6501014198782962
+   },
+   {
+    "tau": 0.8999999999999999,
+    "coverage": 0.592292089249493
+   },
+   {
+    "tau": 0.925,
+    "coverage": 0.5565415821501014
+   },
+   {
+    "tau": 0.95,
+    "coverage": 0.5365111561866126
+   }
+  ]
+ },
+ "H3": {
+  "n_audited_novel": 132,
+  "n_audited_covered": 0,
+  "audit_survival": 0.9393939393939394,
+  "audit_survival_ci": [
+   0.8849622730212207,
+   0.9689734874527433
+  ],
+  "control_false_novel_rate": null,
+  "control_ci": null,
+  "raw_novel_rate": 0.07783975659229214,
+  "audit_adjusted_novel_rate": 0.07312219558669868,
+  "audit_adjusted_ci": [
+   0.0688852479253334,
+   0.07542466040770598
+  ],
+  "coherent_novel": 1.0,
+  "coherent_covered": null,
+  "survival_by_proposer": {
+   "claude-4.5": 0.9090909090909091,
+   "deepseek-3.1": 1.0,
+   "gemini-2.5": 0.75,
+   "gpt-5": 1.0,
+   "kimi-k2": 0.96,
+   "llama4-mav": 0.95,
+   "qwen3-235b": 1.0
+  },
+  "survival_by_corpus": {
+   "agentic": 1.0,
+   "code": 0.8055555555555556,
+   "math": 0.9375,
+   "wildbench": 1.0,
+   "wildchat": 1.0
+  },
+  "control_arm_status": "NOT COLLECTED - judge API rate-limited to a standstill mid-run; the audit therefore bounds novelty precision but cannot rule out a judge biased toward 'novel'. Stated as the primary limitation."
+ },
+ "H4": {
+  "tau": 0.7750251256281406,
+  "n_proposals": 3944,
+  "convergence_unconstrained": {
+   "mean": 0.9031021537245604,
+   "sd": 0.1607914469292572,
+   "n_problems": 241,
+   "null_mean": 0.4595551768425213,
+   "null_sd": 0.007597553435740984,
+   "p_value": 0.004975124378109453,
+   "effect_size_z": 58.38023019558401
+  },
+  "convergence_gap_forced": {
+   "mean": 0.9331562377016923,
+   "sd": 0.12408004279511925,
+   "n_problems": 242,
+   "null_mean": 0.4234487898465171,
+   "null_sd": 0.0077575464490595766,
+   "p_value": 0.004975124378109453,
+   "effect_size_z": 65.70471546609302
+  },
+  "n_concepts": 267,
+  "compression_ratio": 14.771535580524345,
+  "n_concepts_multi": 160,
+  "strict_gap_count": 1,
+  "breadth_vs_coverage_spearman": 0.14473051689808417,
+  "breadth_vs_coverage_p": 0.09274007835481388,
+  "n_concepts_ge3": 136,
+  "n_build_these": 160
+ },
+ "H5": {
+  "per_corpus": {
+   "agentic": {
+    "n": 837,
+    "novel_rate": 0.011947431302270013,
+    "ci": [
+     0.006502282997697946,
+     0.021852165687999813
+    ]
+   },
+   "code": {
+    "n": 553,
+    "novel_rate": 0.189873417721519,
+    "ci": [
+     0.15936669303012918,
+     0.22465921308033387
+    ]
+   },
+   "math": {
+    "n": 563,
+    "novel_rate": 0.03907637655417407,
+    "ci": [
+     0.02594475263692199,
+     0.058455545435767114
+    ]
+   },
+   "wildbench": {
+    "n": 1063,
+    "novel_rate": 0.09783631232361242,
+    "ci": [
+     0.08139790392645474,
+     0.11717103076825536
+    ]
+   },
+   "wildchat": {
+    "n": 928,
+    "novel_rate": 0.07112068965517242,
+    "ci": [
+     0.05629134785041008,
+     0.08948621777876982
+    ]
+   }
+  },
+  "chi2": 164.56275916808545,
+  "dof": 4,
+  "cramers_v": 0.2042665844362779,
+  "logit_corpus_coefs": {
+   "code": 3.145246604793049,
+   "math": 1.3067241906932963,
+   "wildbench": 2.215230125951321,
+   "wildchat": 1.885910294093893
+  },
+  "logit_reference_corpus": "agentic",
+  "logit_model_coefs": {
+   "deepseek-3.1": 0.07626419444615708,
+   "gemini-2.5": -0.41486444921742327,
+   "gpt-5": 0.5382983841276998,
+   "kimi-k2": 1.0923012708384816,
+   "llama4-mav": 0.10531758677016559,
+   "qwen3-235b": 0.9590822617085162
+  }
+ },
+ "pvalues_raw": {
+  "H4_unconstrained": 0.004975124378109453,
+  "H4_gap_forced": 0.004975124378109453,
+  "H5_corpus_effect": 1.5353195995378676e-34
+ },
+ "pvalues_holm": {
+  "H5_corpus_effect": 4.605958798613603e-34,
+  "H4_unconstrained": 0.009950248756218905,
+  "H4_gap_forced": 0.009950248756218905
+ },
+ "demand_vs_supply": [
+  {
+   "category": "Search",
+   "supply_share": 0.006439489907946964,
+   "demand_share": 0.04690669371196755,
+   "log_ratio": 1.9724308442724245,
+   "supply_n": 305,
+   "demand_n": 185
+  },
+  {
+   "category": "Science",
+   "supply_share": 0.00536272274301157,
+   "demand_share": 0.036511156186612576,
+   "log_ratio": 1.9024056714598436,
+   "supply_n": 254,
+   "demand_n": 144
+  },
+  {
+   "category": "Education",
+   "supply_share": 0.021239760155392282,
+   "demand_share": 0.14122718052738337,
+   "log_ratio": 1.8905056250051415,
+   "supply_n": 1006,
+   "demand_n": 557
+  },
+  {
+   "category": "Text_Analysis",
+   "supply_share": 0.008529684992821552,
+   "demand_share": 0.05172413793103448,
+   "log_ratio": 1.7926480209356068,
+   "supply_n": 404,
+   "demand_n": 204
+  },
+  {
+   "category": "Artificial_Intelligence_Machine_Learning",
+   "supply_share": 0.012836753652563128,
+   "demand_share": 0.042849898580121705,
+   "log_ratio": 1.1999619064091442,
+   "supply_n": 608,
+   "demand_n": 169
+  },
+  {
+   "category": "Events",
+   "supply_share": 0.004243729414745376,
+   "demand_share": 0.01293103448275862,
+   "log_ratio": 1.0986004891006576,
+   "supply_n": 201,
+   "demand_n": 51
+  },
+  {
+   "category": "Translation",
+   "supply_share": 0.0036736762097795794,
+   "demand_share": 0.0109026369168357,
+   "log_ratio": 1.0700853154877328,
+   "supply_n": 174,
+   "demand_n": 43
+  },
+  {
+   "category": "Medical",
+   "supply_share": 0.006946203867916561,
+   "demand_share": 0.01977687626774848,
+   "log_ratio": 1.0370680461415898,
+   "supply_n": 329,
+   "demand_n": 78
+  },
+  {
+   "category": "Tools",
+   "supply_share": 0.03346423443965881,
+   "demand_share": 0.093052738336714,
+   "log_ratio": 1.0207794448436853,
+   "supply_n": 1585,
+   "demand_n": 367
+  },
+  {
+   "category": "Food",
+   "supply_share": 0.01235115277425893,
+   "demand_share": 0.03017241379310345,
+   "log_ratio": 0.8884236510114216,
+   "supply_n": 585,
+   "demand_n": 119
+  },
+  {
+   "category": "Storage",
+   "supply_share": 0.0026602482898403852,
+   "demand_share": 0.006085192697768763,
+   "log_ratio": 0.8068375252510207,
+   "supply_n": 126,
+   "demand_n": 24
+  },
+  {
+   "category": "Commerce",
+   "supply_share": 0.015222531880753315,
+   "demand_share": 0.024087221095334687,
+   "log_ratio": 0.4565000227561102,
+   "supply_n": 721,
+   "demand_n": 95
+  },
+  {
+   "category": "Database",
+   "supply_share": 0.018748416518875096,
+   "demand_share": 0.028397565922920892,
+   "log_ratio": 0.41338977135223226,
+   "supply_n": 888,
+   "demand_n": 112
+  },
+  {
+   "category": "Travel",
+   "supply_share": 0.01450468710412972,
+   "demand_share": 0.02028397565922921,
+   "log_ratio": 0.33340657355427766,
+   "supply_n": 687,
+   "demand_n": 80
+  },
+  {
+   "category": "Health_and_Fitness",
+   "supply_share": 0.009965374546068745,
+   "demand_share": 0.013945233265720081,
+   "log_ratio": 0.33318179774757817,
+   "supply_n": 472,
+   "demand_n": 55
+  },
+  {
+   "category": "Gaming",
+   "supply_share": 0.027151423021704247,
+   "demand_share": 0.03701825557809331,
+   "log_ratio": 0.3090031719633425,
+   "supply_n": 1286,
+   "demand_n": 146
+  },
+  {
+   "category": "Logistics",
+   "supply_share": 0.0029347183514905834,
+   "demand_share": 0.0038032454361054766,
+   "log_ratio": 0.25168975014641093,
+   "supply_n": 139,
+   "demand_n": 15
+  },
+  {
+   "category": "Business_Software",
+   "supply_share": 0.029178278861582637,
+   "demand_share": 0.02966531440162272,
+   "log_ratio": 0.016497864029954925,
+   "supply_n": 1382,
+   "demand_n": 117
+  },
+  {
+   "category": "Other",
+   "supply_share": 0.05801874841651888,
+   "demand_share": 0.05704868154158215,
+   "log_ratio": -0.016831984162599525,
+   "supply_n": 2748,
+   "demand_n": 225
+  },
+  {
+   "category": "Business",
+   "supply_share": 0.04332404357740056,
+   "demand_share": 0.03676470588235294,
+   "log_ratio": -0.1637586740101629,
+   "supply_n": 2052,
+   "demand_n": 145
+  },
+  {
+   "category": "Transportation",
+   "supply_share": 0.010070939954395744,
+   "demand_share": 0.008367139959432049,
+   "log_ratio": -0.18334184550300137,
+   "supply_n": 477,
+   "demand_n": 33
+  },
+  {
+   "category": "Data",
+   "supply_share": 0.08483236213157673,
+   "demand_share": 0.06896551724137931,
+   "log_ratio": -0.20679962077226152,
+   "supply_n": 4018,
+   "demand_n": 272
+  },
+  {
+   "category": "Financial",
+   "supply_share": 0.016594882189004307,
+   "demand_share": 0.01191683569979716,
+   "log_ratio": -0.32879357518606783,
+   "supply_n": 786,
+   "demand_n": 47
+  },
+  {
+   "category": "Mapping",
+   "supply_share": 0.006165019846296765,
+   "demand_share": 0.004310344827586207,
+   "log_ratio": -0.35102887754944223,
+   "supply_n": 292,
+   "demand_n": 17
+  },
+  {
+   "category": "Entertainment",
+   "supply_share": 0.03329532978633561,
+   "demand_share": 0.02332657200811359,
+   "log_ratio": -0.35454512943954186,
+   "supply_n": 1577,
+   "demand_n": 92
+  },
+  {
+   "category": "Jobs",
+   "supply_share": 0.0013512372265855924,
+   "demand_share": 0.0007606490872210953,
+   "log_ratio": -0.5224848741619658,
+   "supply_n": 64,
+   "demand_n": 3
+  },
+  {
+   "category": "Music",
+   "supply_share": 0.014800270247445317,
+   "demand_share": 0.008620689655172414,
+   "log_ratio": -0.5356810265099247,
+   "supply_n": 701,
+   "demand_n": 34
+  },
+  {
+   "category": "Location",
+   "supply_share": 0.02151423021704248,
+   "demand_share": 0.0109026369168357,
+   "log_ratio": -0.6752169403345171,
+   "supply_n": 1019,
+   "demand_n": 43
+  },
+  {
+   "category": "Video_Images",
+   "supply_share": 0.011696647242631534,
+   "demand_share": 0.0058316430020283975,
+   "log_ratio": -0.687514118374852,
+   "supply_n": 554,
+   "demand_n": 23
+  },
+  {
+   "category": "Media",
+   "supply_share": 0.015370323452411114,
+   "demand_share": 0.007606490872210953,
+   "log_ratio": -0.6968606285550646,
+   "supply_n": 728,
+   "demand_n": 30
+  },
+  {
+   "category": "Payments",
+   "supply_share": 0.0031669622498099823,
+   "demand_share": 0.0015212981744421906,
+   "log_ratio": -0.7006334069613545,
+   "supply_n": 150,
+   "demand_n": 6
+  },
+  {
+   "category": "Advertising",
+   "supply_share": 0.017354953128958704,
+   "demand_share": 0.007606490872210953,
+   "log_ratio": -0.8175605111266199,
+   "supply_n": 822,
+   "demand_n": 30
+  },
+  {
+   "category": "Finance",
+   "supply_share": 0.08504349294823073,
+   "demand_share": 0.03473630831643002,
+   "log_ratio": -0.8936778001917767,
+   "supply_n": 4028,
+   "demand_n": 137
+  },
+  {
+   "category": "Devices",
+   "supply_share": 0.007009543112912761,
+   "demand_share": 0.002789046653144016,
+   "log_ratio": -0.9005114120653158,
+   "supply_n": 332,
+   "demand_n": 11
+  },
+  {
+   "category": "Email",
+   "supply_share": 0.011105480956000337,
+   "demand_share": 0.004310344827586207,
+   "log_ratio": -0.9324501510712129,
+   "supply_n": 526,
+   "demand_n": 17
+  },
+  {
+   "category": "eCommerce",
+   "supply_share": 0.027130309940038847,
+   "demand_share": 0.01039553752535497,
+   "log_ratio": -0.9533805196800853,
+   "supply_n": 1285,
+   "demand_n": 41
+  },
+  {
+   "category": "Communication",
+   "supply_share": 0.01437800861413732,
+   "demand_share": 0.005324543610547667,
+   "log_ratio": -0.9816970820522848,
+   "supply_n": 681,
+   "demand_n": 21
+  },
+  {
+   "category": "Movies",
+   "supply_share": 0.009141964361118148,
+   "demand_share": 0.0032961460446247464,
+   "log_ratio": -1.001113183833659,
+   "supply_n": 433,
+   "demand_n": 13
+  },
+  {
+   "category": "Monitoring",
+   "supply_share": 0.004771556456380373,
+   "demand_share": 0.0015212981744421906,
+   "log_ratio": -1.1001863163431875,
+   "supply_n": 226,
+   "demand_n": 6
+  },
+  {
+   "category": "Cybersecurity",
+   "supply_share": 0.007431804746220758,
+   "demand_share": 0.002028397565922921,
+   "log_ratio": -1.2637653071062733,
+   "supply_n": 352,
+   "demand_n": 8
+  },
+  {
+   "category": "Visual_Recognition",
+   "supply_share": 0.0029980575964867833,
+   "demand_share": 0.0007606490872210953,
+   "log_ratio": -1.2808437551626537,
+   "supply_n": 142,
+   "demand_n": 3
+  },
+  {
+   "category": "Social",
+   "supply_share": 0.042331728739126766,
+   "demand_share": 0.011156186612576065,
+   "log_ratio": -1.3269785030885461,
+   "supply_n": 2005,
+   "demand_n": 44
+  },
+  {
+   "category": "Weather",
+   "supply_share": 0.009374208259437548,
+   "demand_share": 0.002028397565922921,
+   "log_ratio": -1.4932038063466695,
+   "supply_n": 444,
+   "demand_n": 8
+  },
+  {
+   "category": "SMS",
+   "supply_share": 0.002850266024828984,
+   "demand_share": 0.0005070993914807302,
+   "log_ratio": -1.5809581033781124,
+   "supply_n": 135,
+   "demand_n": 2
+  },
+  {
+   "category": "News_Media",
+   "supply_share": 0.03971370661261718,
+   "demand_share": 0.007099391480730223,
+   "log_ratio": -1.7102147343693654,
+   "supply_n": 1881,
+   "demand_n": 28
+  },
+  {
+   "category": "Reward",
+   "supply_share": 0.0006333924499619965,
+   "demand_share": 0.0,
+   "log_ratio": -1.9925107750256463,
+   "supply_n": 30,
+   "demand_n": 0
+  },
+  {
+   "category": "Energy",
+   "supply_share": 0.0039481462714297776,
+   "demand_share": 0.0002535496957403651,
+   "log_ratio": -2.43799028709554,
+   "supply_n": 187,
+   "demand_n": 1
+  },
+  {
+   "category": "Sports",
+   "supply_share": 0.15271091968583733,
+   "demand_share": 0.010649087221095335,
+   "log_ratio": -2.6543804967884523,
+   "supply_n": 7233,
+   "demand_n": 42
+  },
+  {
+   "category": "Cryptography",
+   "supply_share": 0.006418376826281564,
+   "demand_share": 0.0002535496957403651,
+   "log_ratio": -2.914356613437028,
+   "supply_n": 304,
+   "demand_n": 1
+  }
+ ],
+ "proposal_category_dist": {
+  "computation": 1217,
+  "data_access": 791,
+  "domain_specialist": 750,
+  "search_retrieval": 369,
+  "verification_checking": 327,
+  "code_execution": 213,
+  "file_media": 84,
+  "planning_memory": 80,
+  "web_browsing": 43,
+  "communication": 35,
+  "other": 18,
+  "human_interaction": 17
+ }
+}

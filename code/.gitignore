@@ -1,0 +1,14 @@
+# Cloned third-party repositories are not vendored into this repo
+craft/
+creator/
+gorilla/
+jarvis-hugginggpt/
+latm-toolmaker/
+mcp-tool-descriptions/
+metatool/
+stabletoolbench/
+ste/
+tau-bench/
+toollibgen/
+toolqa/
+trove/

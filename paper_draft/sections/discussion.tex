@@ -1,0 +1,43 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Answering the question we set out to answer}
+
+\para{Are most cases obvious?} Yes, and more decisively than we expected: 92.2\% of proposals match an existing tool under a calibrated threshold and a union rule deliberately biased against novelty. The \gapforced result sharpens this. Shown eight real tools and asked for something they do not cover, models proposed already-existing tools 93.6\% of the time --- \emph{more} than when asked freely. Being told what exists does not help a model find what is missing. This is the same behaviour \textsc{MetaTool} labels fabrication, seen from the supply side rather than the error side: models are fluent at producing plausible tool specs and poor at reasoning about the boundary of an inventory they were just shown.
+
+\para{Do LLMs come up with neat ideas we would not have had?} Occasionally, and the genuinely neat ones are a minority of a minority. 7.8\% of proposals match nothing; 93.9\% of an audited sample survive an adversarial existence check and 100\% are coherent specs. But qualitative inspection (\secref{sec:h5}) shows a large share of the residual is one-line code primitives that nobody should build. The real ideas --- sandboxed GUI execution, video-kinematics analysis, evidence-alignment checkers --- are in there, but you would be sifting for them.
+
+\para{Can we use this to decide what to build?} Not the way the hypothesis imagines, but yes in a weaker and more useful form. Two mechanisms fail and one works. The \emph{novel tail} fails because its size is set by the catalog's shape --- 19.0\% on HumanEval against 1.2\% on tool-native benchmarks, scored against a web-API catalog --- rather than by real unmet need. \emph{Cross-model convergence} fails because although it is real and enormous ($z = 58$), it concentrates on already-built tools; breadth and coverage are uncorrelated ($\rho=0.15$, $p=0.09$), so high convergence flags consensus, not gaps. \emph{Demand-versus-supply ratios} work: comparing where proposals land in an existing catalog against how that catalog is stocked requires no novelty judgement, is insensitive to the matching threshold, and yields interpretable answers (Search, Science and Education under-served $\approx 6\times$; Sports over-served $\approx 14\times$).
+
+\subsection{Relation to prior work}
+
+Our rectangular matcher shows that what ToolDreamer's square Hungarian assignment discards is only about 8\% of proposals, and mostly not the part you would want. That is a mild vindication of its design choice \emph{for retrieval}, and a reason the demand-signal framing had gone unclaimed --- the tail looks smaller and scruffier from the inside than it does from the outside. Against \textsc{MetaTool}, we find that with an explicit and endorsed abstention option, modern models abstain 18.7--20.8\%, far above its reported 0.9--6.6\%; but the 70-point between-model spread means the framing ``LLMs fabricate tools'' is really a statement about particular models. Our compression ratio ($14.8\times$) sits at the edge of ToolLibGen's $15$--$25\times$ band despite a completely different pipeline, which is reassuring convergent evidence that 250--300 concepts is the natural granularity of the tool space.
+
+\subsection{Surprises}
+
+Three results ran against our pre-registration. First, the corpus effect inverted: we predicted more novelty on open-ended real-user corpora and got the most on HumanEval. Second, gap-forcing made models \emph{less} novel rather than more. Third, Qwen3-235B abstains 80\% of the time while remaining fully functional (98\% parse validity) --- it simply judges that existing tools suffice, a behavioural stance no other model in our pool takes.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+We state these plainly because several bear directly on the headline numbers.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{The audit's control arm is missing.} The pre-registered covered-arm control did not complete because the judge API throttled to $\approx$1 call/minute. The 93.9\% survival rate shows matcher--judge agreement, not controlled precision. This is the single biggest threat to \secref{sec:h3}.
+    \item \textbf{Blind utility rating was not run.} We cannot say whether unmatched proposals are rated as \emph{useful} as matched ones, only that a judge finds them coherent. The rating code is implemented and needs only an unthrottled judge.
+    \item \textbf{The residual taxonomy is qualitative.} The two-population split in \secref{sec:h5} rests on our own reading of 307 proposals, not a blind classification.
+    \item \textbf{Catalog composition dominates the novelty metric.} This is the deepest limitation and is itself our main finding. ``Novel'' here means ``absent from 49K mostly-web-APIs'', not ``absent from the world''. A catalog including code interpreters, MCP filesystem servers and CLI tools would shrink the residual further.
+    \item \textbf{Near-threshold matches.} 22.5\% of covered proposals sit within 0.05 of $\tau$, and some are semantically related but functionally inadequate (\eg \texttt{quantum\_mechanics\_calculator} matched to ``Volume of a Sphere'' at 0.78). Coverage is therefore probably a slight over-estimate, which is conservative for the ``most cases are obvious'' claim and optimistic against the residual.
+    \item \textbf{Two strata lost to budget.} MMLU-Pro (38\% collected) and SWE-bench Verified (0\%) were dropped for balance, so we cannot speak to software-repair tooling.
+    \item \textbf{One elicitation sample per (model, problem, condition)} at temperature 0.7. Within-model variance is not separated from between-model variance, so the convergence figure mixes both.
+    \item \textbf{LLM-as-judge with no second opinion.} The audit judge is held out from the proposer pool, which removes self-favouring bias but not shared-pretraining bias, and the attempted second judge was degenerate.
+    \item \textbf{No human baseline.} \textsc{MetaTool}'s headline contrast is 96\% (human) against 0.9--6.6\% (model) on knowing a tool is absent. We have no human-annotated sample, so we cannot say how a human would score the same 307 unmatched proposals --- which is precisely the comparison that would settle whether the residual contains ideas \emph{we} would not have had.
+\end{itemize}
+
+\subsection{Broader implications}
+
+Every mechanism that failed here failed the same way: it measured the \emph{reference catalog} rather than the \emph{world}. That has a consequence beyond this study. Any evaluation that scores a generated artifact as ``novel'' by failing to retrieve a match inherits the shape of whatever inventory it retrieves against, and will silently report the inventory's blind spots as discoveries. Our HumanEval-versus-ToolQA inversion is a clean instance: a 16-point novelty difference that is entirely explained by whether the corpus elicits web-API-shaped or code-shaped proposals.
+
+For practitioners deciding what to build, the usable takeaway is narrower than the appealing version of the idea but still real. Spend the few dollars on elicitation, then compare category shares rather than hunting the novel tail. The tail is small, noisy, and defined by your catalog; the category comparison is stable and points at genuine mismatch --- an ecosystem in which 15.3\% of available APIs serve sports data while education attracts $7\times$ more demand than supply.
+
+Finally, a methodological caution generated by our own pipeline: a retrieval view whose threshold is mis-calibrated can fire on 0.0\% of inputs while still being described as part of the method. Ours cost 6.2 points of coverage before we caught it. Per-view firing rates should be reported alongside any union or ensemble matching rule.
