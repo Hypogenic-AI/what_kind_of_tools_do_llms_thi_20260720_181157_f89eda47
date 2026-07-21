@@ -1,0 +1,53 @@
+\section{Additional experimental detail}
+\label{app:detail}
+
+\subsection{Extended catalog composition}
+\label{app:catalog}
+
+\Tabref{tab:extcatalog} lists the sources added in catalog condition B, all deduplicated against the base catalog and against each other. The split between B and C matters: condition C's ToolACE and Hermes schemas are LLM-synthesised with no implementation, the same circularity that led us to exclude API-Bank from the base catalog, so they enter only as a sensitivity arm.
+
+\begin{table}[h]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llc l@{}}
+        \toprule
+        \textbf{Source} & \textbf{Condition} & $n$ & \textbf{What it is} \\
+        \midrule
+        \texttt{pydata}     & B & 4{,}248 & public API of numpy, pandas, scipy, sklearn, sympy, networkx, PIL, matplotlib \\
+        \texttt{bfcl}       & B & 1{,}997 & Berkeley Function Calling Leaderboard function schemas \\
+        \texttt{stdlib}     & B & 1{,}653 & public callables of $\approx$100 Python standard-library modules \\
+        \texttt{created}    & B & 1{,}027 & CRAFT and CREATOR generated tool libraries (executable, paper-validated) \\
+        \texttt{cli}        & B & 735     & installed PATH binaries, described from \texttt{-{}-help} \\
+        \texttt{localmodel} & B & 647     & HuggingGPT model pool, TaskBench, EasyTool \\
+        \texttt{agentic}    & B & 228     & $\tau$-bench, ToolQA, MetaTool plugin schemas \\
+        \midrule
+        \texttt{fcdata}     & C \emph{only} & 18{,}459 & ToolACE $+$ Hermes schemas --- LLM-synthesised \\
+        \bottomrule
+    \end{tabular}}
+    \caption{Sources added beyond the 49,047-tool base catalog. Condition B adds 10,535 tools that can be called today; condition C adds synthetic schemas and is reported for sensitivity only.}
+    \label{tab:extcatalog}
+\end{table}
+
+\subsection{Elicited tool categories and the funnel}
+\label{app:funnel}
+
+\Figref{fig:categories} breaks down what kinds of tools models ask for and which categories the base catalog fails to cover, alongside the adversarial audit. \Figref{fig:funnel} traces the funnel from 3,944 raw proposals down to the handful of actionable concepts, together with abstention by model and the ranked buy-list discussed in \secref{sec:results:h4}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig3_categories_quality.png}
+    \caption{\captiona{} Distribution of proposed tool categories. \captionb{} Which categories the base web-API catalog fails to cover --- code execution and verification dominate. \captionc{} Adversarial audit survival by proposing model and by corpus.}
+    \label{fig:categories}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig4_funnel_taxonomy.png}
+    \caption{\captiona{} The funnel from 3,944 proposals to actionable gaps. \captionb{} Abstention by model, spanning roughly 70 points. \captionc{} The ranked buy-list under priority $=$ families $\times \log(1+\text{problems}) \times (1 - \text{coverage})$; it is dominated by sandboxed execution and verification rather than by new products.}
+    \label{fig:funnel}
+\end{figure}
+
+\subsection{Deviations from the pre-registered design}
+\label{app:deviations}
+
+We record deviations rather than silently absorbing them. \emph{Corpus.} The elicitation budget was exhausted mid-run at a stratum boundary; MMLU-Pro reached 19/50 problems and SWE-bench was never started, so the analysis is restricted to the five complete strata (247 problems, 3,458 responses, 3,944 proposals). The H5 contrast survives intact: three open-ended corpora against two tool-saturated controls. \emph{Judges.} The plan used proposer models as judges, noting the self-favouring risk; budget exhaustion forced held-out families instead, which is a methodological improvement. \emph{API-Bank} was excluded from the matching catalog because its APIs were themselves LLM-invented. \emph{The ``worth building'' output} became a ranked list rather than a filtered set, because the pre-registered filter returned exactly one concept and thereby reported the threshold rather than the data. \emph{BM25} was recalibrated after it was found never to fire (\secref{sec:results:bm25}). \emph{Encoder} ran in eager attention mode because the container has no C compiler to build the JIT kernel; this is a kernel-selection switch and numerics are unchanged. \emph{CLI tools} were harvested via \texttt{-{}-help} rather than \texttt{man} because the container's man pages were stripped, yielding 735 of $\approx$848 PATH executables and making condition B conservative. Two candidate extended-catalog sources were rejected after inspection: a recursive harvest of \texttt{\{name, description\}} pairs that turned out to contain RapidAPI \emph{parameter} fields rather than tools, and an MCP CSV whose description column held documentation-smell rationales rather than descriptions. Indexing either would have manufactured exactly the coverage increase condition B is meant to test for.

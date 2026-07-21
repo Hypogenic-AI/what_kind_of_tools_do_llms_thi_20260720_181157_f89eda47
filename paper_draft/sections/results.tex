@@ -1,231 +1,207 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{LLMs emit well-formed tool specs, but disagree wildly on whether a tool is needed}
-\label{sec:h1}
+We organize results around seven hypotheses: specs are well-formed (H1), most proposals already exist (H2), a residual survives adversarial audit (H3), models converge but convergence is dissociable from coverage (H4), novelty is corpus-dependent (H5), the residual is as useful as the rest (H6), and --- added after session 1 --- the residual measures catalog composition rather than unmet need (H7).
 
-Across 3,458 responses, 96.6\% parse as JSON and pass all field checks, yielding 3,944 proposals at 1.18 tools per response. The distinct-name ratio is 0.831, so proposals do not collapse onto a handful of generic names. Rejections are dominated by unparseable output (118), with placeholder text (16) and missing fields (15) far behind. H1 is confirmed: problem text alone is enough to get usable specs.
+\subsection{H1: LLMs emit well-formed, non-degenerate specs}
+\label{sec:results:h1}
 
-The far more interesting result is \emph{abstention}. Both prompts explicitly offer and endorse the empty-list answer, and models take that offer at wildly different rates (\tabref{tab:abstain}). Llama-4-Maverick says ``no tool needed'' 1.1\% of the time; Qwen3-235B says it 80.4\% of the time. A 70-point spread is by a wide margin the largest between-model difference anywhere in this study, and it is not malfunction --- Qwen3-235B has 98\% parse validity and simply judges that existing capability suffices. Pooled abstention is 18.7\% (\free) and 20.8\% (\gapforced), far above \textsc{MetaTool}'s 0.9--6.6\%, though the comparison is not apples-to-apples: we offer the option, \textsc{MetaTool} tests whether models volunteer it. The practical consequence is that any single-model study of ``do LLMs know when no tool fits'' would reach a conclusion determined by model choice.
+Of 3,458 responses, 96.6\% parse and pass field validity, yielding 3,944 proposals at 1.18 tools per response. The distinct-name ratio is 0.831, so proposals do not collapse onto a handful of generic names. Rejections are 118 unparseable, 16 placeholder, and 15 missing-field.
+
+\para{Abstention is the largest between-model difference in the study.} \Tabref{tab:abstain} shows a roughly 70-point spread in $P(\text{no tool needed})$: \llamam abstains 1.1\% of the time, \qwen 80.4\%. \qwen is not malfunctioning --- its parse validity is 98\% --- it simply judges that existing capability suffices. Pooled abstention is 18.7\% (\free) and 20.8\% (\gapf), far above MetaTool's 0.9--6.6\%~\citep{huang2023metatool}, though the comparison is not apples-to-apples: we explicitly offer and endorse the empty-list option, whereas MetaTool tests whether models volunteer it. The practical consequence is that any single-model study of ``do LLMs know when no tool fits'' would reach a conclusion determined by model choice.
 
 \begin{table}[t]
     \centering
-    \begin{tabular}{@{}lcc@{}}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccccccc@{}}
         \toprule
-        \textbf{Model} & \textbf{P(``no tool needed'')} & \textbf{95\% CI} \\
+        & \llamam & \deepseek & \claudes & \gemini & \kimi & \gptfive & \qwen \\
         \midrule
-        Llama-4-Maverick & 0.011 & 0.005--0.026 \\
-        DeepSeek-V3.1 & 0.027 & 0.016--0.045 \\
-        Claude Sonnet 4.5 & 0.064 & 0.045--0.088 \\
-        Gemini 2.5 Pro & 0.072 & 0.052--0.099 \\
-        Kimi-K2-0905 & 0.122 & 0.095--0.156 \\
-        GPT-5 & 0.266 & 0.229--0.307 \\
-        Qwen3-235B-A22B & \textbf{0.804} & 0.766--0.838 \\
+        $P(\text{no tool})$ & 0.011 & 0.027 & 0.064 & 0.072 & 0.122 & 0.266 & {\bf 0.804} \\
+        95\% CI & .005--.026 & .016--.045 & .045--.088 & .052--.099 & .095--.156 & .229--.307 & .766--.838 \\
         \bottomrule
-    \end{tabular}
-    \caption{Abstention rates by model, with Wilson 95\% CIs. Both prompts explicitly permit and endorse an empty tool list. The 70-point spread between Llama-4-Maverick and Qwen3-235B is the largest between-model difference in the study, and dwarfs every difference in what models propose when they do propose something.}
+    \end{tabular}}
+    \caption{Abstention rates with Wilson 95\% CIs. Both prompts explicitly permit and endorse an empty tool list. The $\approx$70-point spread across frontier models dwarfs every other between-model difference we measure.}
     \label{tab:abstain}
 \end{table}
 
-\subsection{92.2\% of what LLMs ask for already exists}
-\label{sec:h2}
+\subsection{H2: 92.2\% of proposals already exist}
+\label{sec:results:h2}
 
-Pooled coverage against the 49,047-tool catalog is \textbf{92.2\%} (95\% CI 91.3--93.0, $n=3{,}944$), leaving a novel residual of 7.8\% (307 proposals). All three matching views contribute: the description view fires on 84.3\% of proposals, the name view on 47.6\%, and BM25 on 52.3\%. The intuition that ``most cases will be obvious'' is confirmed decisively, and more strongly than we expected --- our pre-registration anticipated coverage in the 50--85\% band.
+Pooled coverage against the 49,047-tool base catalog is {\bf 92.2\%} (95\% CI 91.3--93.0, $n=3{,}944$), leaving a novel residual of 7.8\% (307 proposals). All three views contribute: description fires on 84.3\% of proposals, name on 47.6\%, BM25 on 52.3\%. The intuition that ``most cases will be obvious'' is confirmed decisively.
 
-\para{Telling a model what exists does not help it find what is missing.} \tabref{tab:condition} shows the sharpest single finding in the paper. Under \gapforced, models were shown 8 real tools and explicitly asked for something those tools did not cover. They proposed already-existing tools \textbf{93.6\%} of the time --- \emph{more} often than in the free-form condition (90.8\%). \tabref{tab:gapexamples} gives representative cases: a model asked for something not covered by eight retrieved tools proposed \texttt{arithmetic\_calculator}, which matches an existing RapidAPI arithmetic endpoint at similarity 0.96.
+\para{The \gapf result is the sharpest single finding.} Coverage is 0.908 under \free ($n=1{,}955$) and {\bf 0.936} under \gapf ($n=1{,}989$). Models shown 8 real tools and asked for something those tools do not cover proposed already-existing tools \emph{more} often than when asked freely. Being told what exists does not help a model find what is missing. Typical \gapf proposals and what they matched: \texttt{arithmetic\_calculator} $\to$ ``Maths Made Easy.Arithmatic'' (sim 0.96); \texttt{polygon\_area\_calculator} $\to$ ``CipherCircuit Math Assistant.Area of a Trapezoid'' (0.88); \texttt{narrative\_voice\_analyzer} $\to$ ``Quick NLP.Readability Score'' (0.85).
 
-\begin{table}[t]
-    \centering
-    \begin{minipage}[t]{0.40\textwidth}
-        \centering
-        \begin{tabular}{@{}lccc@{}}
-            \toprule
-            \textbf{Condition} & $n$ & \textbf{Cov.} & \textbf{Novel} \\
-            \midrule
-            \free & 1{,}955 & 0.908 & 0.092 \\
-            \gapforced & 1{,}989 & \textbf{0.936} & 0.064 \\
-            \midrule
-            Pooled & 3{,}944 & 0.922 & 0.078 \\
-            \bottomrule
-        \end{tabular}
-        \caption{Coverage by elicitation condition. Being shown 8 real tools and asked for something they do not cover makes models \emph{less} novel, not more.}
-        \label{tab:condition}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.56\textwidth}
-        \centering
-        \resizebox{\textwidth}{!}{%
-        \begin{tabular}{@{}llc@{}}
-            \toprule
-            \textbf{Proposed as ``not covered''} & \textbf{Nearest real tool} & \textbf{sim} \\
-            \midrule
-            \texttt{arithmetic\_calculator} & Maths Made Easy.Arithmatic & 0.96 \\
-            \texttt{polygon\_area\_calculator} & Math Assistant.Area of Trapezoid & 0.88 \\
-            \texttt{angle\_relationship\_calculator} & PointCalculation.Angle & 0.88 \\
-            \texttt{narrative\_voice\_analyzer} & Quick NLP.Readability Score & 0.85 \\
-            \bottomrule
-        \end{tabular}}
-        \caption{\gapforced proposals and the existing tools they matched. Models re-propose what they were just shown.}
-        \label{tab:gapexamples}
-    \end{minipage}
-\end{table}
-
-\para{Threshold sensitivity.} \Figref{fig:coverage}c shows novelty is monotone in $\tau$, rising from near 0 at $\tau=0.5$ to 0.45 at $\tau=0.95$; at the calibrated $\tau=0.775$ it is 0.078. Matches are not uniformly comfortable. Among covered proposals the mean best-dense similarity is 0.856, but 22.5\% sit within 0.05 of $\tau$ and only 23.4\% exceed 0.90, so a minority of ``covered'' verdicts rest on semantically related but possibly functionally inadequate matches (\secref{sec:limits}).
+\para{Threshold sensitivity.} Novelty is monotone in $\tau$ (\figref{fig:coverage}\captionc), rising from $\approx$0 at $\tau=0.5$ to 0.45 at $\tau=0.95$; at the calibrated $\tau=0.775$ it is 0.078. Matches are not uniformly comfortable: the mean best dense similarity among covered proposals is 0.856, but 22.5\% sit within 0.05 of $\tau$ and only 23.4\% exceed 0.90, so a minority of ``covered'' verdicts rest on semantically related but possibly functionally inadequate matches (\secref{sec:discussion}).
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.99\textwidth]{figures/fig1_coverage.png}
-    \caption{Coverage and matcher calibration. \captiona{} Novel-residual rate by corpus with Wilson 95\% CIs: novelty is \emph{highest} on HumanEval (19.0\%), a domain the literature calls tool-saturated, and lowest on the tool-native \agentic corpus (1.2\%) --- the inverse of our pre-registered prediction. \captionb{} Threshold calibration: same-product endpoint pairs (positives) and cross-category pairs (negatives) separate cleanly, giving $\tau_d = 0.775$ at Youden $J = 0.948$. \captionc{} Novelty is monotone in $\tau$, rising from $\approx 0$ at $\tau=0.5$ to 0.45 at $\tau=0.95$; the calibrated operating point yields 0.078.}
+    \includegraphics[width=0.95\linewidth]{figures/fig1_coverage.png}
+    \caption{Coverage and calibration. \captiona{} Novel-residual rate by corpus with Wilson 95\% CIs --- novelty is \emph{highest} on the supposedly tool-saturated HumanEval control and lowest on the tool-native \agentic corpus, the reverse of our pre-registered prediction. \captionb{} Threshold calibration: same-product endpoint pairs (positives) and cross-category pairs (negatives) separate cleanly, giving $\tau = 0.775$ at Youden $J = 0.948$. \captionc{} Novelty is monotone in $\tau$; the calibrated operating point is marked.}
     \label{fig:coverage}
 \end{figure}
 
-\subsection{The residual survives adversarial audit, but the audit is incomplete}
-\label{sec:h3}
+\subsection{H3: the residual survives adversarial audit, but the judge is the weak link}
+\label{sec:results:h3}
 
-We audited 132 unmatched proposals with the held-out Cohere judge, which sees each proposal beside its 14 nearest real tools and is instructed to default to ``exists''. It confirmed \textbf{93.9\%} as genuinely novel (95\% CI 88.5--96.9) and \textbf{100\%} as coherent, implementable specifications. This gives an audit-adjusted novel rate of \textbf{7.3\%} (CI 6.9--7.5). Survival does not depend on the proposing model (range 0.75--1.00), which is what we would expect from a judge with no stake in the proposals. By corpus, survival is 1.00 for \wildchat, \wildbench and \agentic, 0.94 for \mathcorpus, and 0.81 for \codecorpus --- the code stratum's novelty is the least real, consistent with \secref{sec:h5}.
+Under the adversarial prompt --- 14 nearest real neighbours shown, default answer forced to ``exists'' --- the held-out \cohere judge confirmed {\bf 93.9\%} of 132 audited unmatched proposals as novel (CI 88.5--96.9) and judged 100\% of them coherent and implementable. Survival did not favour any proposer (0.75--1.00 across the seven models). By corpus, \wildchat, \wildbench and \agentic survive at 1.00, \mathc at 0.94, and \codec at 0.81 --- the code stratum's novelty is the least real, consistent with \secref{sec:results:h5}.
 
-\para{The control arm did not complete, and this is the study's main weakness.} The pre-registered covered-arm control --- does the judge also say ``exists'' for \emph{matched} proposals? --- did not run, because the judge API throttled to roughly one call per minute. Without it we cannot rule out a judge biased toward ``novel'' in general, so 93.9\% should be read as \emph{the matcher and an independent judge agree}, not as a controlled precision estimate.
+That number does not survive its own control, and we report it here mainly to be superseded. A second held-out judge (\mistralS) put survival on the \emph{same 132 items} at 56.1\%, and the covered-arm control (\secref{sec:results:h8}) shows a 22.2\% false-novel rate, so 93.9\% is an agreement figure and not a precision estimate. A third judge, \mistralm, parsed 100\% of items and answered ``exists'' for 132/132 ($\kappa \approx 0$): it does not adjudicate, it complies with the prompt's instructed default. That failure is informative in one direction --- it shows the audit prompt's pull toward ``exists'' is strong enough to saturate a weaker model, so a stronger judge returning ``novel'' is answering \emph{against} the prompt's bias --- and alarming in another: judge capability is a prerequisite here, not an interchangeable component.
 
-\para{A second judge failed, informatively.} To escape the rate limit we ran a local GPU judge (Mistral-7B-Instruct-v0.3, also held out from the proposer pool) on the same 132 proposals. It parsed 100\% of the time and answered ``exists'' for 132/132: raw agreement 0.061, Cohen's $\kappa \approx 0$. The 7B model does not adjudicate; it complies with the prompt's instructed default. Two things follow. We have no independent corroboration of the Cohere verdicts, so the caveat above stands. But the failure also demonstrates that the audit prompt's pull toward ``exists'' is strong enough to saturate a weaker model completely --- so a stronger judge returning ``novel'' 93.9\% of the time is answering \emph{against} the prompt's bias, which supports rather than undermines the finding. Judge capability is a prerequisite here, not an interchangeable component.
+\subsection{H4: convergence is real and enormous, but is not a build signal}
+\label{sec:results:h4}
 
-\subsection{Convergence is enormous and useless}
-\label{sec:h4}
+Independent model families converge on the same tools far above chance (\tabref{tab:convergence}). The permutation null preserves each model's marginal repertoire and destroys only problem-specific fit, so the excess is attributable to models genuinely reading the problem. Globally, 3,944 proposals compress to 267 concepts ($14.8\times$), at the edge of ToolLibGen's $15$--$25\times$ band~\citep{toollibgen2025} despite a completely different pipeline --- convergent evidence that $\approx$250--300 concepts is the natural granularity of this space.
 
-Independent model families converge on the same tools far above chance (\tabref{tab:convergence}). Observed cross-family agreement is 0.903 under \free against a permutation null of 0.460 ($z = 58.4$), and 0.933 against 0.423 under \gapforced ($z = 65.7$); both survive Holm correction at the floor $p$ imposed by 200 permutations. Because the null preserves each model's marginal repertoire and destroys only problem-specific fit, the excess is attributable to models genuinely reading the problem rather than to everyone defaulting to the same handful of tools. Consolidation compresses 3,944 proposals into 267 concepts, a ratio of $14.8\times$, which lands at the edge of ToolLibGen's $15$--$25\times$ band despite a completely different pipeline --- convergent evidence that 250--300 concepts is the natural granularity of this space.
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \textbf{Condition} & \textbf{Observed} & \textbf{Permutation null} & $z$ & $p$ (Holm) & \textbf{Compression} \\
+        \midrule
+        \free & 0.903 $\pm$ 0.161 & 0.460 $\pm$ 0.008 & 58.4 & 0.0099 & \multirow{2}{*}{$14.8\times$ (3{,}944 $\to$ 267)} \\
+        \gapf & {\bf 0.933} $\pm$ 0.124 & 0.423 $\pm$ 0.008 & {\bf 65.7} & 0.0099 & \\
+        \bottomrule
+    \end{tabular}
+    \caption{Cross-family convergence against a within-corpus, within-model permutation null. $p$ is floored at $1/201$ by the number of permuted datasets; the effect sizes make the conclusion robust regardless.}
+    \label{tab:convergence}
+\end{table}
+
+\para{But convergence does not point at gaps.} We had hoped convergence would be \emph{dissociable} from coverage, so that broadly-wanted-but-unbuilt concepts would stand out. It is not, in the direction we needed: breadth (how many independent families want a concept) and catalog coverage are essentially uncorrelated (Spearman $\rho = 0.145$, $p = 0.093$, $n = 136$ concepts with $\ge 3$ members). \Figref{fig:convergence}\captionb{} shows why this is bad news: the top-right of the demand map is crowded. The concepts all 7 families converge on --- \texttt{arithmetic\_calculator} (43 problems), \texttt{text\_summarizer} (36), \texttt{academic\_literature\_search} (23), \texttt{translate\_text} (20) --- are covered at 1.00. High convergence flags consensus, not absence.
+
+Our pre-registered filter (${\ge}4$ families, ${\le}34\%$ coverage, ${\ge}2$ problems) returns exactly one concept, which reports the threshold rather than the data, so we instead rank all multi-member concepts by $\text{families} \times \log(1+\text{problems}) \times (1-\text{coverage})$. The top of that list is \texttt{python\_doctest\_runner} (4 families, 11 problems, 0.44 coverage), \texttt{execute\_python\_code} (7, 49, 0.80), \texttt{bracket\_validator} (6, 2, 0.31), \texttt{dataframe\_manipulator} (6, 2, 0.62), and \texttt{ntstatus\_decoder} (3, 1, 0.00). Note what this is: sandboxed execution, verification, and small computational primitives --- not a list of exotic new products.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig2_convergence_demand.png}
+    \caption{Convergence and the demand map. \captiona{} Observed cross-family convergence against the permutation null. \captionb{} The demand map: concept breadth (families) against catalog coverage. The hoped-for high-breadth/low-coverage quadrant is nearly empty --- the concepts models agree on are the ones already built. \captionc{} The most under-supplied catalog categories.}
+    \label{fig:convergence}
+\end{figure}
+
+\subsection{H5: novelty tracks the catalog's shape, not unmet need}
+\label{sec:results:h5}
+
+The corpus effect is large and highly significant ($\chi^2 = 164.6$, Cram\'er's $V = 0.204$, Holm-adjusted $p < 0.001$) --- and points the wrong way. \Tabref{tab:corpuscat} shows novelty is \emph{highest} on HumanEval (19.0\%), a domain the literature calls tool-saturated and which we pre-registered as a low-novelty control, and \emph{lowest} on the natively tool-shaped \agentic corpus (1.2\%).
+
+The per-category breakdown explains the inversion. The base catalog is a catalog of web APIs. Anything shaped like a web API is covered at 99--100\% (\texttt{data\_access} 0.9\% novel, \texttt{web\_browsing} 0.0\%); anything shaped like code execution or verification has nowhere to match and therefore scores as novel (\texttt{code\_execution} 25.4\%, \texttt{verification\_checking} 15.6\%). HumanEval elicits code-shaped tools and $\tau$-bench elicits API-shaped tools, so the corpus effect is the category effect in disguise. \emph{The novelty metric is measuring the boundary of the reference catalog at least as much as it measures unmet need.}
+
+Manual inspection confirms the residual holds two different populations. Trivial primitives, mostly from HumanEval --- \texttt{substring\_search}, \texttt{is\_palindromic\_list}, \texttt{sign\_product} --- are one-line Python, unmatched only because no RapidAPI service wraps them. Genuine composite capabilities --- \texttt{ski\_motion\_kinematics\_analyzer} (turn-phase kinematics from skiing video), \texttt{python\_tkinter\_runner} (sandboxed execution with a virtual display), \texttt{support\_alignment\_checker} (validating a reflection draft against collected interview evidence) --- are the ``neat ideas we wouldn't have thought of'' the question asked about. They are real, and they are a small minority.
+
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccc@{\hspace{2em}}lccc@{}}
+        \toprule
+        \textbf{Corpus} & $n$ & \textbf{Novel} & \textbf{95\% CI} & \textbf{Proposed category} & $n$ & \textbf{Coverage} & \textbf{Novel} \\
+        \midrule
+        \codec (HumanEval) & 553 & {\bf 0.190} & 0.159--0.225 & \texttt{code\_execution}         & 213   & 0.746 & {\bf 0.254} \\
+        \wildbench         & 1{,}063 & 0.098 & 0.081--0.117 & \texttt{verification\_checking} & 327   & 0.844 & 0.156 \\
+        \wildchat          & 928 & 0.071 & 0.056--0.089 & \texttt{computation}                & 1{,}217 & 0.900 & 0.100 \\
+        \mathc             & 563 & 0.039 & 0.026--0.058 & \texttt{domain\_specialist}         & 750   & 0.944 & 0.056 \\
+        \agentic           & 837 & {\bf 0.012} & 0.007--0.022 & \texttt{search\_retrieval}     & 369   & 0.962 & 0.038 \\
+                           &     &       &             & \texttt{data\_access}                & 791   & 0.991 & 0.009 \\
+                           &     &       &             & \texttt{web\_browsing}               & 43    & 1.000 & 0.000 \\
+        \bottomrule
+    \end{tabular}}
+    \caption{Novelty by problem corpus (left) and by proposed tool category (right), against the base web-API catalog. We pre-registered the opposite corpus ordering. The category column shows why: web-API-shaped proposals are covered at 99--100\%, code- and verification-shaped proposals have nowhere to match.}
+    \label{tab:corpuscat}
+\end{table}
+
+\subsection{H7: manipulating the catalog reproduces the predicted collapse}
+\label{sec:results:h7}
+
+\Secref{sec:results:h5} \emph{infers} that the residual measures the catalog. We test it by manipulating exactly that variable, holding proposals, encoder, both dense views, the union rule, and $\tau$ fixed. Condition A reproduces session 1 exactly (0.9222 coverage, 307 novel), which doubles as an end-to-end reproducibility check.
+
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccl@{}}
+        \toprule
+        \textbf{Condition} & \textbf{Catalog} & \textbf{Tools} & \textbf{Residual} & \textbf{95\% CI} \\
+        \midrule
+        A \catA & web APIs (ToolEnv $+$ APIBench $+$ MCP) & 49{,}047 & 7.78\% & 6.99--8.66 \\
+        B \catB & $+$ 10{,}535 real non-web-API tools     & 59{,}582 & {\bf 3.52\%} & 2.99--4.15 \\
+        C \catC & $+$ 18{,}459 synthetic FC schemas \emph{(sensitivity only)} & 78{,}041 & 1.62\% & 1.27--2.07 \\
+        \bottomrule
+    \end{tabular}}
+    \caption{The novel residual under three catalogs, with everything else held fixed. Adding real non-web-API tools halves the residual (McNemar $p = 2.9\times10^{-40}$). Condition C is reported for sensitivity only: its schemas are LLM-synthesised, the same circularity that excluded API-Bank.}
+    \label{tab:catalog}
+\end{table}
+
+{\bf 179 of the 307 ``novel'' proposals already existed} (McNemar $p = 2.9\times10^{-40}$). What absorbed them: \bfcl function schemas 50, scientific Python 47, Python stdlib 29, agent tool sets 27, CRAFT/CREATOR 18, CLI binaries 7, local models 1. The examples convey the character better than the rates: \texttt{compute\_xor\_subarray\_set\_bit\_counts} is \texttt{numpy.bitwise\_count}; \texttt{clustering\_evaluator} is \texttt{sklearn.metrics.silhouette\_samples}; \texttt{python\_code\_tracer} is \texttt{dis.distb}; \texttt{initiate\_return} is $\tau$-bench's \texttt{modify\_pending\_order\_payment}.
+
+All three pre-registered predictions hold. {\bf P1}: the pooled residual falls well below 7.8\%, with non-overlapping CIs. {\bf P2}: the code-shaped categories stop dominating --- \texttt{code\_execution} 25.4\% $\to$ 11.7\%, \texttt{computation} 10.0\% $\to$ 2.2\%, \texttt{verification\_checking} 15.6\% $\to$ 9.2\%. {\bf P3}: the corpus effect flattens --- HumanEval 19.0\% $\to$ 5.2\%, and the spread across corpora falls from 0.178 to 0.047 (\figref{fig:catalog}\captionb).
+
+\para{Auditing the flips.} Adding 10,535 entries also adds 10,535 chances of a spurious match, and CLI binary names are short English words. We therefore re-audited every one of the 179 flips with the same adversarial prompt, showing the judge the catalog-B neighbours that caused the flip. {\bf 79.3\% of flips are confirmed} (CI 72.8--84.6). Confirmation is highest where the match is substantive (stdlib 93\%, agent tools 93\%, \bfcl 78\%, scientific Python 72\%) and lowest exactly where predicted --- CLI 43\% (\texttt{vocal\_technique\_normalizer} matching the \texttt{normalizer} binary). Crediting only confirmed flips gives an audit-corrected residual of {\bf 4.18\%} under catalog B versus 7.78\% under A. The manipulation survives its own falsification test, and we would have overstated it by 0.7 points had we not run it.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig5_catalog_composition.png}
+    \caption{Catalog composition, not unmet need, sets the residual. \captiona{} Residual under the three catalog conditions with everything else fixed. \captionb{} The corpus effect collapses: HumanEval falls from 19.0\% to 5.2\% and the spread across corpora from 0.178 to 0.047. \captionc{} Residual by proposed tool type, A vs.\ B --- the code-shaped categories stop dominating. \captiond{} What absorbed the 179 flipped proposals.}
+    \label{fig:catalog}
+\end{figure}
+
+\subsection{The audit control arm, and how much judges disagree}
+\label{sec:results:h8}
+
+Session 1's largest weakness was that the pre-registered covered-arm control never ran (the hosted judge rate-limited to $\approx$1 call/minute mid-run). A local \mistralS judge, batched on 2$\times$A6000 and still held out from the proposer pool, completed both arms on the identical stratified samples.
 
 \begin{table}[t]
     \centering
     \begin{tabular}{@{}lcccc@{}}
         \toprule
-        \textbf{Condition} & \textbf{Observed} & \textbf{Permutation null} & $z$ & $p$ (Holm) \\
+        \textbf{Arm} & $n$ & \textbf{Judged ``novel''} & \textbf{95\% CI} & \textbf{Coherent} \\
         \midrule
-        \free & \textbf{0.903} {\scriptsize $\pm$ 0.161} & 0.460 {\scriptsize $\pm$ 0.008} & 58.4 & 0.0099 \\
-        \gapforced & \textbf{0.933} {\scriptsize $\pm$ 0.124} & 0.423 {\scriptsize $\pm$ 0.008} & 65.7 & 0.0099 \\
+        novel (matcher says unmatched) & 180 & 56.1\% & 48.8--63.2 & 100\% \\
+        covered \emph{(control)}       & 90  & {\bf 22.2\%} & 14.9--31.8 & 100\% \\
         \bottomrule
     \end{tabular}
-    \caption{Cross-family convergence against a permutation null that shuffles proposals across problems within corpus and within model. The null holds each model's marginal repertoire fixed, so the excess reflects problem-specific agreement, not shared defaults. $p$ is floored at $1/201$ by the number of permuted datasets.}
-    \label{tab:convergence}
+    \caption{The audit with its control arm. The arms separate at OR $=4.47$, Fisher $p = 1.4\times10^{-7}$, so the matcher tracks something real --- but the 22.2\% false-novel rate on already-matched proposals means raw survival over-counts novelty by a large factor.}
+    \label{tab:control}
 \end{table}
 
-\para{But convergence does not point at gaps.} H4 required convergence to be \emph{dissociable} from coverage; it is not dissociable in the direction we needed. Over the 136 concepts with at least three members, breadth and catalog coverage are essentially uncorrelated (Spearman $\rho = 0.145$, $p = 0.093$). The demand map (\figref{fig:demand}) shows why this is bad news rather than good: the top-right quadrant is crowded, because the concepts all seven families converge on are exactly the ones the catalog already covers at $\approx$100\% --- \texttt{arithmetic\_calculator} (7 families, 43 problems, coverage 1.00), \texttt{text\_summarizer} (7, 36, 1.00), \texttt{academic\_literature\_search} (7, 23, 1.00), \texttt{translate\_text} (7, 20, 1.00). Convergence measures consensus, and consensus is about the obvious.
+Correcting the raw residual by $(s-f)/(1-f)$ gives an audit-adjusted novelty of {\bf 3.39\%} under catalog A and {\bf 1.54\%} under catalog B. These, not the 93.9\% of \secref{sec:results:h3}, are the study's novelty estimates.
 
-Our pre-registered filter (${\geq}4$ families \emph{and} ${\leq}34\%$ coverage \emph{and} ${\geq}2$ problems) returns exactly 1 concept, which reports the threshold rather than the data. We therefore report a ranked buy-list using a transparent priority score, $\text{families} \times \log(1+\text{problems}) \times (1-\text{coverage})$, so the gradient is visible (\tabref{tab:buylist}). Note what the list contains: sandboxed execution and verification, plus small computational primitives. It is not a list of exotic new products.
+\para{Judges disagree far more than either judge's CI suggests.} On the 132-item overlap, \cohere called 93.9\% novel and \mistralS 56.1\%: raw agreement 0.636, {\bf Cohen's $\kappa = 0.161$}. Both are held out, both saw identical prompts and identical neighbours. Any single-judge novelty number in this literature --- including our session-1 figure of $93.9 \pm 4$ --- should be read as an interval spanning tens of points. The result also resolves the degenerate \mistralm judge: holding family fixed and changing only scale removes the degeneracy completely (100\% parse, both labels used, arms discriminated at $p = 10^{-7}$). Judge \emph{capacity}, not judge family, was the failure.
+
+\subsection{H6: the residual is neither junk nor better --- it is indistinguishable}
+\label{sec:results:h6}
+
+The blind rating ($n = 118$ of 120 parsed; judge sees only the problem and the spec, arms interleaved and unlabelled) finds no difference on any dimension: grounded 4.40 vs.\ 4.41 ($p = 0.84$), specific 4.47 vs.\ 4.48 ($p = 0.86$), implementable 4.40 vs.\ 4.34 ($p = 0.50$), useful 3.88 vs.\ 4.12 ($p = 0.25$), \texttt{would\_build} 63\% vs.\ 64\% ($p = 0.96$); all rank-biserial effects are within $\pm0.12$. H6's falsification condition was ``novel proposals rated substantially less useful $\Rightarrow$ the residual is junk''. That does not happen --- but neither is the residual better. Combined with \secref{sec:results:h7}, the picture is coherent: the residual is not low-quality output, it is \emph{ordinary} output that happened to fall outside a particular catalog.
+
+\para{Blind taxonomy of the residual} ($n = 120$): \texttt{domain\_specialist} (real domain expertise, no callable service) 38.3\%, \texttt{trivial\_primitive} (a few lines of ordinary code) 25.8\%, \texttt{verification\_critique} 22.5\%, \texttt{code\_environment} (needs a real sandbox or toolchain) 10.8\%, \texttt{data\_source} 2.5\%. {\bf 42\% of the residual is judged subsumable by a plain code interpreter}; 58\% is judged worth building.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig6_judged_arms.png}
+    \caption{The judged arms. \captiona{} The adversarial audit with its covered-arm control, for both held-out judges --- the arms separate ($p = 1.4\times10^{-7}$) but the judges disagree with each other ($\kappa = 0.16$). \captionb{} Blind utility ratings, novel vs.\ covered: statistically indistinguishable on all four dimensions. \captionc{} Blind taxonomy of the residual; 42\% is subsumable by a code interpreter.}
+    \label{fig:judged}
+\end{figure}
+
+\subsection{Demand versus supply: the part that works}
+\label{sec:results:demand}
+
+Comparing the elicited category distribution against the 49-category RapidAPI supply distribution (both restricted to the same category universe) needs no novelty judgement at all, and is therefore immune to every failure mode above. \Tabref{tab:demand} shows the extremes. Search, Science, Education and Text-Analysis are demanded at roughly $6\times$ the rate they are supplied; Sports and Cryptography are over-supplied by $14$--$18\times$. Concretely: 15.3\% of the real catalog is Sports APIs and they attract 1.1\% of demand, while Education attracts 14.1\% of demand against 2.1\% of supply.
 
 \begin{table}[t]
     \centering
-    \begin{tabular}{@{}llccccc@{}}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccc@{\hspace{2em}}lccc@{}}
         \toprule
-        \textbf{Concept} & \textbf{Category} & \textbf{Families} & \textbf{Problems} & \textbf{Coverage} & \textbf{Priority} \\
+        \textbf{Under-supplied} & \textbf{Demand} & \textbf{Supply} & $\log(D/S)$ & \textbf{Over-supplied} & \textbf{Demand} & \textbf{Supply} & $\log(D/S)$ \\
         \midrule
-        \texttt{python\_doctest\_runner} & verification & 4 & 11 & 0.44 & \textbf{5.52} \\
-        \texttt{execute\_python\_code} & code execution & 7 & 49 & 0.80 & 5.44 \\
-        \texttt{bracket\_validator} & verification & 6 & 2 & 0.31 & 4.53 \\
-        \texttt{dataframe\_manipulator} & computation & 6 & 2 & 0.62 & 2.54 \\
-        \texttt{monitor\_command\_execution} & verification & 5 & 2 & 0.57 & 2.35 \\
-        \texttt{ntstatus\_decoder} & domain specialist & 3 & 1 & 0.00 & 2.08 \\
+        Search         & 0.047 & 0.006 & {\bf $+$1.97} & News\_Media  & 0.007 & 0.040 & $-$1.71 \\
+        Science        & 0.037 & 0.005 & $+$1.90 & Energy       & 0.000 & 0.004 & $-$2.44 \\
+        Education      & 0.141 & 0.021 & $+$1.89 & Sports       & 0.011 & 0.153 & $-$2.65 \\
+        Text\_Analysis & 0.052 & 0.009 & $+$1.79 & Cryptography & 0.000 & 0.006 & {\bf $-$2.91} \\
+        AI / ML        & 0.043 & 0.013 & $+$1.20 & & & & \\
         \bottomrule
-    \end{tabular}
-    \caption{Ranked buy-list by priority $=\text{families} \times \log(1+\text{problems}) \times (1-\text{coverage})$. The output is dominated by sandboxed execution and verification --- capability classes that a web-API catalog structurally cannot contain --- rather than by novel products.}
-    \label{tab:buylist}
+    \end{tabular}}
+    \caption{The demand-versus-supply map: elicited proposal share against real catalog share, per RapidAPI category. This comparison requires no novelty judgement and survives every control in \secref{sec:results}, which is why we regard it as the method's usable output.}
+    \label{tab:demand}
 \end{table}
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.99\textwidth]{figures/fig2_convergence_demand.png}
-    \caption{Convergence and demand. \captiona{} Observed cross-family convergence against the permutation null in both conditions ($z=58.4$ and $65.7$). \captionb{} The demand map: concept breadth (families proposing it) against catalog coverage. The hoped-for high-breadth, low-coverage quadrant is nearly empty --- the concepts everyone converges on are already built ($\rho = 0.145$, $p = 0.093$). \captionc{} The most under-supplied categories by $\log(\text{demand}/\text{supply})$.}
-    \label{fig:demand}
-\end{figure}
+\subsection{A dead retrieval view, and why per-view rates must be reported}
+\label{sec:results:bm25}
 
-\subsection{Novelty tracks the shape of the catalog, not unmet need}
-\label{sec:h5}
-
-The corpus effect on novelty is large and significant ($\chi^2 = 164.6$, Cram\'er's $V = 0.204$, Holm-adjusted $p < 0.001$) --- and points the opposite way from our pre-registered prediction. We predicted higher novelty on open-ended real-user corpora and lower novelty on tool-saturated benchmarks. Instead novelty is \emph{highest} on HumanEval (19.0\%) and \emph{lowest} on the tool-native \agentic corpus (1.2\%), with the real-user corpora in between (\tabref{tab:corpus}).
-
-\begin{table}[t]
-    \centering
-    \begin{minipage}[t]{0.46\textwidth}
-        \centering
-        \begin{tabular}{@{}lccc@{}}
-            \toprule
-            \textbf{Corpus} & $n$ & \textbf{Novel} & \textbf{95\% CI} \\
-            \midrule
-            \codecorpus & 553 & \textbf{0.190} & 0.159--0.225 \\
-            \wildbench & 1{,}063 & 0.098 & 0.081--0.117 \\
-            \wildchat & 928 & 0.071 & 0.056--0.089 \\
-            \mathcorpus & 563 & 0.039 & 0.026--0.058 \\
-            \agentic & 837 & 0.012 & 0.007--0.022 \\
-            \bottomrule
-        \end{tabular}
-        \caption{Novel-residual rate by corpus. \codecorpus (HumanEval) and \mathcorpus were pre-registered as tool-saturated negative controls; \codecorpus has the \emph{highest} novelty of any stratum.}
-        \label{tab:corpus}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.50\textwidth}
-        \centering
-        \begin{tabular}{@{}lccc@{}}
-            \toprule
-            \textbf{Proposed category} & $n$ & \textbf{Cov.} & \textbf{Novel} \\
-            \midrule
-            \texttt{code\_execution} & 213 & 0.746 & \textbf{0.254} \\
-            \texttt{verification\_checking} & 327 & 0.844 & 0.156 \\
-            \texttt{computation} & 1{,}217 & 0.900 & 0.100 \\
-            \texttt{domain\_specialist} & 750 & 0.944 & 0.056 \\
-            \texttt{search\_retrieval} & 369 & 0.962 & 0.038 \\
-            \texttt{data\_access} & 791 & 0.991 & 0.009 \\
-            \texttt{web\_browsing} & 43 & 1.000 & 0.000 \\
-            \bottomrule
-        \end{tabular}
-        \caption{Novelty by proposed tool type. Anything shaped like a web API is covered at 99--100\%; anything shaped like code execution has nowhere to match.}
-        \label{tab:category}
-    \end{minipage}
-\end{table}
-
-\tabref{tab:category} explains the inversion. The catalog is a catalog of \emph{web APIs}. Proposals shaped like web APIs are covered at 99--100\% (\texttt{data\_access} 0.9\% novel, \texttt{web\_browsing} 0.0\%), while proposals shaped like code execution (25.4\% novel) or verification (15.6\%) have nothing to match against and score as novel by default. HumanEval elicits code-shaped tools; ToolQA and $\tau$-bench elicit API-shaped tools. The novelty metric is therefore measuring the boundary of the reference catalog at least as much as it measures unmet need. This is the study's most important negative result, and it generalises: any elicitation-based novelty estimate inherits the shape of whatever inventory it is scored against.
-
-\para{What is actually in the residual.} Manual inspection of the 307 unmatched proposals finds two very different populations. The first is \emph{trivial primitives}, mostly from HumanEval: \texttt{substring\_search}, \texttt{is\_palindromic\_list}, \texttt{sign\_product}, \texttt{filter\_integers\_in\_range}. These are one-line Python, unmatched only because no RapidAPI service wraps them, and a code interpreter subsumes them entirely. The second is \emph{genuine composite capabilities}: \texttt{ski\_motion\_kinematics\_analyzer} (computer-vision analysis of skiing video extracting turn-phase kinematics), \texttt{fpga\_design\_synthesizer}, \texttt{python\_tkinter\_runner} (sandboxed execution with a virtual display), \texttt{recurrence\_dependency\_analyzer}, \texttt{pandemic\_policy\_evaluator}, and \texttt{support\_alignment\_checker} (validates a reflection draft against collected interview evidence). The second group is the ``neat ideas we wouldn't have thought of'' the hypothesis asked about. They exist, they are coherent, and they are a small minority of a small minority. We present this split as illustrative qualitative analysis rather than as a measurement: the blind classification we designed to quantify it could not be run against a throttled judge.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.99\textwidth]{figures/fig3_categories_quality.png}
-    \caption{What models ask for and how well it is served. \captiona{} Distribution of proposed tool types across all 3,944 proposals. \captionb{} Novel rate by proposed type: \texttt{code\_execution} (25.4\%) and \texttt{verification\_checking} (15.6\%) dominate the residual while \texttt{data\_access} (0.9\%) and \texttt{web\_browsing} (0.0\%) are fully covered, showing that ``novelty'' largely marks the web-API boundary of the reference catalog. \captionc{} Adversarial audit outcomes on the unmatched residual.}
-    \label{fig:categories}
-\end{figure}
-
-\subsection{Demand versus supply: the part of the method that works}
-\label{sec:demand}
-
-The one output that requires no novelty judgement --- and consequently does not inherit the catalog-boundary problem --- is the comparison between where proposals land in the catalog and how the catalog is stocked. \tabref{tab:demandsupply} restricts both distributions to the same 49-category universe and reports $\log(\text{demand}/\text{supply})$.
-
-The mismatches are large and interpretable. LLMs ask for Search, Science, Education and Text-Analysis capabilities at roughly $6\times$ the rate the real catalog supplies them. In the other direction, 15.3\% of the real catalog is Sports APIs, which attract 1.1\% of demand --- an over-supply factor of about $14\times$ --- and Cryptography is over-supplied by a similar margin. Education alone attracts 14.1\% of demand against 2.1\% of supply. This comparison needs only the elicited distribution and a catalog, is robust to the threshold choice entirely, and is in our view the part of the method that actually works.
-
-\begin{table}[t]
-    \centering
-    \begin{tabular}{@{}lccc@{}}
-        \toprule
-        \textbf{Category} & \textbf{Demand share} & \textbf{Supply share} & $\log(D/S)$ \\
-        \midrule
-        Search & 0.047 & 0.006 & \textbf{$+1.97$} \\
-        Science & 0.037 & 0.005 & $+1.90$ \\
-        Education & 0.141 & 0.021 & $+1.89$ \\
-        Text Analysis & 0.052 & 0.009 & $+1.79$ \\
-        AI / Machine Learning & 0.043 & 0.013 & $+1.20$ \\
-        \midrule
-        News \& Media & 0.007 & 0.040 & $-1.71$ \\
-        Energy & 0.000 & 0.004 & $-2.44$ \\
-        Sports & 0.011 & 0.153 & $-2.65$ \\
-        Cryptography & 0.000 & 0.006 & \textbf{$-2.91$} \\
-        \bottomrule
-    \end{tabular}
-    \caption{Elicited demand against measured RapidAPI supply, both restricted to the same 49-category universe. Top block: most under-supplied. Bottom block: most over-supplied. Sports is 15.3\% of the catalog and 1.1\% of demand.}
-    \label{tab:demandsupply}
-\end{table}
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.99\textwidth]{figures/fig4_funnel_taxonomy.png}
-    \caption{From proposals to actionable output. \captiona{} The funnel: 3,944 proposals $\rightarrow$ 307 unmatched $\rightarrow$ 132 audited $\rightarrow$ a handful of genuinely composite capabilities. \captionb{} Abstention by model, spanning 1.1\% to 80.4\%. \captionc{} The ranked buy-list, dominated by sandboxed execution and verification rather than novel products.}
-    \label{fig:funnel}
-\end{figure}
-
-\subsection{A matcher ablation worth recording}
-\label{sec:ablation}
-
-Our first BM25 calibration set the cutoff to the median score a catalog tool receives when queried with its own text. That is a near-self-match, so the cutoff came out at $\approx 153$ and the BM25 view fired on \textbf{0.0\%} of proposals --- silently contributing nothing to the union rule while appearing in the method description. Recalibrating BM25 on the same labelled positive/negative pairs as the dense views moved pooled coverage from 86.0\% to 92.2\%, a 6.2-point swing driven entirely by a view that had been dead. A retrieval view that never fires is invisible in aggregate metrics, so per-view firing rates should always be reported: ours are 84.3\% (description), 52.3\% (BM25) and 47.6\% (name).
+Our first BM25 calibration set the cutoff to the median score a catalog tool receives when queried with its own text. That is a near-self-match, so the cutoff came out at $\approx$153 and the BM25 view fired on {\bf 0.0\%} of proposals --- contributing nothing to the union rule while still appearing in the method description. Recalibrating BM25 on the same labelled pairs as the dense views moved pooled coverage from 86.0\% to 92.2\%. A retrieval view that never fires is invisible in aggregate metrics, so we report per-view firing rates (\secref{sec:results:h2}) and recommend others do the same.
