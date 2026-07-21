@@ -1,0 +1,41 @@
+{
+ "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+ "n": 120,
+ "parse_rate": 1.0,
+ "class_distribution": {
+  "domain_specialist": 46,
+  "trivial_primitive": 31,
+  "verification_critique": 27,
+  "code_environment": 13,
+  "data_source": 3
+ },
+ "subsumed_rate": 0.4166666666666667,
+ "worth_building_rate": 0.5833333333333334,
+ "by_corpus": {
+  "agentic": {
+   "n": 3,
+   "subsumed": 0.0,
+   "worth_building": 1.0
+  },
+  "code": {
+   "n": 47,
+   "subsumed": 0.8297872340425532,
+   "worth_building": 0.1702127659574468
+  },
+  "math": {
+   "n": 7,
+   "subsumed": 0.5714285714285714,
+   "worth_building": 0.42857142857142855
+  },
+  "wildbench": {
+   "n": 38,
+   "subsumed": 0.10526315789473684,
+   "worth_building": 0.8947368421052632
+  },
+  "wildchat": {
+   "n": 25,
+   "subsumed": 0.12,
+   "worth_building": 0.88
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "n_flips": 179,
+ "n_audited": 179,
+ "parse_rate": 1.0,
+ "confirmed_rate": 0.7932960893854749,
+ "confirmed_ci": [
+  0.7281162044785227,
+  0.8461518014892483
+ ],
+ "by_source": {
+  "agentic": {
+   "n": 27,
+   "confirmed": 0.9259259259259259
+  },
+  "bfcl": {
+   "n": 50,
+   "confirmed": 0.78
+  },
+  "cli": {
+   "n": 7,
+   "confirmed": 0.42857142857142855
+  },
+  "created": {
+   "n": 18,
+   "confirmed": 0.7222222222222222
+  },
+  "localmodel": {
+   "n": 1,
+   "confirmed": 1.0
+  },
+  "pydata": {
+   "n": 47,
+   "confirmed": 0.723404255319149
+  },
+  "stdlib": {
+   "n": 29,
+   "confirmed": 0.9310344827586207
+  }
+ },
+ "residual_A": 0.07783975659229209,
+ "residual_B_raw": 0.03524340770791075,
+ "residual_B_audit_corrected": 0.041835699797160245
+}

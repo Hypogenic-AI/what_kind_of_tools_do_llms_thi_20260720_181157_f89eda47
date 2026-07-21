@@ -1,0 +1,60 @@
+{
+ "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+ "n": 118,
+ "parse_rate": 0.9833333333333333,
+ "arms": {
+  "novel": {
+   "n": 60,
+   "grounded": 4.4,
+   "specific": 4.466666666666667,
+   "implementable": 4.4,
+   "useful": 3.8833333333333333,
+   "would_build": 0.6333333333333333
+  },
+  "covered": {
+   "n": 58,
+   "grounded": 4.413793103448276,
+   "specific": 4.482758620689655,
+   "implementable": 4.344827586206897,
+   "useful": 4.120689655172414,
+   "would_build": 0.6379310344827587
+  }
+ },
+ "tests": {
+  "grounded": {
+   "novel_mean": 4.4,
+   "covered_mean": 4.413793103448276,
+   "U": 1707.0,
+   "p": 0.8429656386486639,
+   "rank_biserial": -0.018965517241379293
+  },
+  "specific": {
+   "novel_mean": 4.466666666666667,
+   "covered_mean": 4.482758620689655,
+   "U": 1768.5,
+   "p": 0.8628872048070395,
+   "rank_biserial": 0.016379310344827536
+  },
+  "implementable": {
+   "novel_mean": 4.4,
+   "covered_mean": 4.344827586206897,
+   "U": 1853.0,
+   "p": 0.5002688597162126,
+   "rank_biserial": 0.06494252873563222
+  },
+  "useful": {
+   "novel_mean": 3.8833333333333333,
+   "covered_mean": 4.120689655172414,
+   "U": 1536.5,
+   "p": 0.24677136707175873,
+   "rank_biserial": -0.11695402298850577
+  },
+  "would_build": {
+   "novel_mean": 0.6333333333333333,
+   "covered_mean": 0.6379310344827587,
+   "U": 1732.0,
+   "p": 0.961372196437893,
+   "rank_biserial": -0.0045977011494252595
+  }
+ }
+}

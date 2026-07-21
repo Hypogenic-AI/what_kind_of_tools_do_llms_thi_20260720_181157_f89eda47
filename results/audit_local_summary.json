@@ -1,0 +1,48 @@
+{
+ "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+ "n_total": 270,
+ "n_parsed": 270,
+ "parse_rate": 1.0,
+ "arms": {
+  "novel": {
+   "n": 180,
+   "judged_novel": 0.5611111111111111,
+   "ci": [
+    0.4880882965332889,
+    0.6315800314590663
+   ],
+   "coherent": 1.0
+  },
+  "covered": {
+   "n": 90,
+   "judged_novel": 0.2222222222222222,
+   "ci": [
+    0.14871335425479776,
+    0.31847310473613605
+   ],
+   "coherent": 1.0
+  }
+ },
+ "vs_cohere": {
+  "n": 132,
+  "raw_agreement": 0.6363636363636364,
+  "cohens_kappa": 0.1610169491525423,
+  "cohere_novel_rate": 0.9393939393939394,
+  "local_novel_rate": 0.5757575757575758
+ },
+ "arm_discrimination": {
+  "table": [
+   [
+    101,
+    79
+   ],
+   [
+    20,
+    70
+   ]
+  ],
+  "odds_ratio": 4.474683544303797,
+  "p": 1.4299651733775414e-07
+ },
+ "degenerate": false
+}

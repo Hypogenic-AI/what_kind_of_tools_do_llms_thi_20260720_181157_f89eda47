@@ -1,6 +1,8 @@
 # What kind of tools do LLMs think will solve problems?
 
-**Date:** 2026-07-20 · **Code:** `src/` · **Data & statistics:** `results/` · **Figures:** `figures/`
+**Sessions:** 2026-07-20 (elicitation + primary analysis) · 2026-07-21 (catalog-composition test,
+audit control arm, blind rating, taxonomy)
+**Code:** `src/` · **Data & statistics:** `results/` · **Figures:** `figures/`
 **Pre-registered design and all deviations:** [planning.md](planning.md)
 
 ---
@@ -24,10 +26,17 @@ nothing — the quantity prior work discards.
 
 1. **The user's intuition is right, and stronger than expected: 92.2% of proposals already exist**
    (95% CI 91.3–93.0). The "most cases will be obvious" hypothesis is confirmed decisively.
-2. **The unmatched residual is small but real: 7.8%** (307 proposals). A held-out adversarial judge,
-   instructed to default to "it already exists" and shown each proposal *next to its 14 nearest real
-   tools*, confirmed **93.9%** of them as genuinely novel (CI 88.5–96.9) and **100%** as coherent
-   specifications. Audit-adjusted novelty: **7.3%**.
+2. **The unmatched residual is small, and smaller than it first looked: 7.8% → 3.5% → ~1.5%.**
+   Against the original web-API catalog, 307 proposals (7.8%) matched nothing. Session 2 tested the
+   explanation directly (§4.7): adding **10,535 real non-web-API tools** — Python stdlib, the
+   scientific-Python API, installed CLI binaries, BFCL/τ-bench/ToolQA/MetaTool schemas, CRAFT and
+   CREATOR tool libraries, HuggingGPT's local model pool — with the proposals, encoder, views and
+   threshold all held fixed, cuts the residual to **3.5%** (McNemar p = 2.9 × 10⁻⁴⁰), or **4.2%**
+   after adversarially auditing every flip. Running the **covered-arm control** the first session
+   never got to (§4.8) shows the judge calls *already-matched* proposals novel 22.2% of the time, and
+   correcting for that false-positive rate puts true novelty at **3.4% (original catalog) / 1.5%
+   (extended)**. The residual is real but roughly **5× smaller** than the headline number, and most
+   of what looked novel was a gap in the *catalog*, not in the world.
 3. **Independent models converge on the same tools far above chance** — cross-family agreement 0.903
    vs a permutation null of 0.460 (z = 58, p < 0.005 after Holm correction); 0.933 vs 0.423 under
    the gap-forced condition. 3,944 proposals compress to **267 concepts (14.8×)**, squarely inside
@@ -36,23 +45,41 @@ nothing — the quantity prior work discards.
    what already exists in the way we hoped: models converge overwhelmingly on *obvious, already-built*
    tools. Concept breadth and catalog coverage are essentially uncorrelated (Spearman ρ = 0.15,
    p = 0.09), so convergence does not point at gaps — it points at consensus.
-5. **The most important negative result: novelty tracks the shape of your catalog, not unmet need.**
-   Novelty is *highest* on HumanEval (19.0%) — a domain the literature calls tool-saturated — and
-   *lowest* on tool-native ToolQA/τ-bench (1.2%). By tool type: `code_execution` 25.4% and
-   `verification_checking` 15.6% unmatched, versus `data_access` 0.9% and `web_browsing` 0.0%. The
-   reference catalog is a catalog of *web APIs*, so anything that isn't a web API scores as "novel".
-6. **Models are terrible at knowing what's missing.** Shown the 8 nearest real tools and explicitly
+5. **The most important negative result: novelty tracks the shape of your catalog, not unmet need —
+   and session 2 confirmed this causally rather than by inference.** Under the original catalog,
+   novelty was *highest* on HumanEval (19.0%) — a domain the literature calls tool-saturated — and
+   *lowest* on tool-native ToolQA/τ-bench (1.2%); by tool type, `code_execution` 25.4% and
+   `verification_checking` 15.6% versus `data_access` 0.9% and `web_browsing` 0.0%. Manipulating only
+   the catalog reproduces exactly the predicted collapse: HumanEval 19.0% → 5.2%, `code_execution`
+   25.4% → 11.7%, `computation` 10.0% → 2.2%, and the spread across corpora falls from 0.178 to
+   0.047. All three pre-registered predictions (P1–P3, planning.md §Session 2) hold.
+6. **The residual is neither junk nor better — it is indistinguishable.** A blind judge, never told
+   which arm an item came from, rated matched and unmatched proposals equally on all four dimensions
+   (grounded 4.40 vs 4.41, specific 4.47 vs 4.48, implementable 4.40 vs 4.34, useful 3.88 vs 4.12;
+   all p ≥ 0.25) and would fund 63% vs 64% of them. **H6 is answered, and answered null.** A blind
+   classification of the residual puts **42% as subsumable by a plain code interpreter** and 26% as
+   outright trivial primitives.
+7. **Models are terrible at knowing what's missing.** Shown the 8 nearest real tools and explicitly
    asked for something not covered, **93.6% of what they proposed still already existed** — barely
    better than the free-form condition (90.8%).
-7. **Abstention varies ~70 points across models** (Llama-4-Maverick 1.1% → Qwen3-235B 80.4% answer
+8. **Abstention varies ~70 points across models** (Llama-4-Maverick 1.1% → Qwen3-235B 80.4% answer
    "no tool needed"). This single behavioural axis dwarfs every other between-model difference.
+9. **Novelty estimates are strongly judge-dependent, which is itself a warning about this literature.**
+   Two held-out judges shown identical evidence disagreed sharply on the same 132 items: Cohere
+   command-a-plus called 93.9% novel, Mistral-Small-24B 56.1% (raw agreement 0.64, **Cohen's κ = 0.16**).
+   Any single-judge novelty number in this area should be read as an interval spanning tens of points.
 
 **Practical answer.** Spec-level elicitation is cheap and produces well-formed, high-consensus tool
-specs — but as a *discovery* instrument for what to build it is weak, because ~92% of what comes
-back exists and the residual is dominated by the arbitrary boundary of your reference catalog. Its
-genuinely useful output is not the novel tail but the **demand-vs-supply comparison**: LLMs ask for
-Search, Science, Education and Text-Analysis capabilities at ~6× the rate the real catalog supplies
-them, while Sports and Cryptography APIs are over-supplied by a factor of ~14–18.
+specs — but as a *discovery* instrument for what to build it is weak, and session 2 makes the case
+stronger than session 1 could. Roughly 92% of what comes back exists outright; of the remainder, more
+than half is absorbed the moment you count non-web-API tooling, ~22% of what a judge calls novel is a
+judge false positive, and 42% of what survives is subsumable by a code interpreter. What is left —
+on the order of **1–4% of proposals** — is real but small, and no better rated than the obvious
+majority. The genuinely useful output is not the novel tail but the **demand-vs-supply comparison**:
+LLMs ask for Search, Science, Education and Text-Analysis capabilities at ~6× the rate the real
+catalog supplies them, while Sports and Cryptography APIs are over-supplied by a factor of ~14–18.
+That comparison needs no novelty judgement at all, and is therefore immune to every failure mode
+above.
 
 ---
 
@@ -160,12 +187,46 @@ tools** and is told its **default answer must be "exists"**, that it may only sa
 name a specific capability none of the neighbours provide, and that a rename/merge/thin wrapper
 counts as "exists". Survival is therefore a **lower bound** on novelty.
 
-### 3.6 Cost and compute
+### 3.6 Session 2 setup — extended catalog and local judge
 
-7 models × 247 problems × 2 conditions ≈ 3.5K elicitation calls (~$100 OpenRouter, which is what
-exhausted the key) plus 132 audit calls. Embeddings: ~50K catalog + 8K proposal encodes on one
-RTX A6000, ~10 min. All LLM calls and embeddings are cached; `python src/run_all.py` is resumable.
-Seeds fixed at 42 throughout.
+By session 2 **both hosted API budgets were exhausted** (OpenRouter: *"Key limit exceeded (total
+limit)"*; OpenAI: `insufficient_quota`). No new elicitation was therefore possible and the proposal
+set is frozen at the 3,944 specs from session 1. Everything in §4.7–§4.9 is either a re-analysis of
+those frozen proposals against a different catalog, or a judged arm re-run locally on GPU.
+
+**Extended catalog** (`src/build_catalog_ext.py`, `results/catalog_ext.jsonl`). 28,994 entries after
+deduplication against the base catalog and against itself:
+
+| Source | n | What it is |
+|---|---|---|
+| `pydata` | 4,248 | public API of numpy, pandas, scipy, scikit-learn, sympy, networkx, PIL, matplotlib |
+| `bfcl` | 1,997 | Berkeley Function Calling Leaderboard function schemas |
+| `stdlib` | 1,653 | public callables of ~100 Python standard-library modules |
+| `created` | 1,027 | CRAFT and CREATOR generated tool libraries (executable, paper-validated) |
+| `cli` | 735 | installed PATH binaries, described from `--help` |
+| `localmodel` | 647 | HuggingGPT's model pool, TaskBench, EasyTool — models invoked locally |
+| `agentic` | 228 | τ-bench, ToolQA, MetaTool plugins |
+| *`fcdata`* | *18,459* | *ToolACE + Hermes schemas — **LLM-synthesised**, sensitivity arm C only* |
+
+The split matters. `fcdata` is excluded from the primary comparison for the same reason session 1
+excluded API-Bank (deviation D4): counting a proposal as "already exists" because it matches an
+*imagined* API begs the research question. The other 10,535 are tools that can be called today.
+
+**Local judge.** Mistral-Small-24B-Instruct-2501, bf16 across 2×A6000, greedy decoding, batched.
+Still held out (Mistral is not a proposer family), and deliberately the same family as session 1's
+degenerate Mistral-7B judge so that family is held fixed and only scale varies. Prompts are imported
+verbatim from `audit.py` / `rate.py` / `taxonomy.py` — only the transport changed. Reliability is
+measured before anything is claimed: agreement with the hosted judge on the 132-item overlap, arm
+discrimination by Fisher exact, and a non-degeneracy floor (§4.8).
+
+### 3.7 Cost and compute
+
+Session 1: 7 models × 247 problems × 2 conditions ≈ 3.5K elicitation calls (~$100 OpenRouter, which
+is what exhausted the key) plus 132 audit calls. Session 2: **$0** — 689 local judge generations
+(270 audit + 120 rating + 120 taxonomy + 179 flip audit) at ~0.5 items/s, ≈ 45 min on 2×A6000, plus
+29K catalog encodes. Embeddings: ~78K catalog + 8K proposal encodes on one RTX A6000, ~15 min. All
+LLM calls and embeddings are cached; `python src/run_all.py` is resumable. Seeds fixed at 42
+throughout.
 
 ---
 
@@ -241,10 +302,13 @@ Survival by proposing model: 0.75–1.00 (no evidence the judge favours any prop
 `wildchat`/`wildbench`/`agentic` 1.00, `math` 0.94, `code` 0.81 — the code stratum's "novelty" is
 the least real, consistent with §4.5.
 
-**Caveat (the study's main weakness).** The pre-registered **covered-arm control did not complete**:
-the judge API rate-limited to ~1 call/minute mid-run. Without it we cannot rule out a judge biased
-toward "novel" in general. The 93.9% should be read as *the matcher and an independent judge agree*,
-not as a fully controlled precision estimate.
+**Caveat (session 1's main weakness — now resolved, and the resolution changes the number).** The
+pre-registered **covered-arm control did not complete** here: the judge API rate-limited to ~1
+call/minute mid-run. Session 2 completed both arms with a local judge (§4.8). The control turns out
+to matter a great deal: the judge calls *already-matched* proposals novel 22.2% of the time, so
+93.9% is not a precision estimate, and a second held-out judge put novel-arm survival at 56.1% on
+these same items rather than 93.9%. **Read the 93.9% in this section as one judge's verdict, and
+§4.8's audit-adjusted 3.4% as the study's actual novelty estimate.**
 
 **A second-opinion judge was attempted and failed — informatively.** To escape the rate limit we ran
 a local GPU judge (Mistral-7B-Instruct-v0.3, also held out from the proposer pool) on the same 132
@@ -369,7 +433,119 @@ restricted to the same category universe):
 demand against 2.1% of supply. This comparison needs no novelty judgement at all — it only needs the
 elicited distribution and a catalog — and is, in our view, the part of the method that actually works.
 
-### 4.7 Figures
+### 4.7 H7 — The residual is mostly catalog composition (E7, session 2)
+
+§4.5 *inferred* that the novel residual measures the catalog's shape. E7 tests it by manipulating
+exactly that variable. The 3,944 proposals, the encoder, both retrieval views, the union rule and
+τ = 0.775 are all held fixed; only the catalog changes. Condition A reproduces session 1 exactly
+(0.9222 coverage, 307 novel), which doubles as an end-to-end reproducibility check.
+
+| Condition | Catalog | Residual | 95% CI |
+|---|---|---|---|
+| **A** base (web APIs) | 49,047 | **7.78%** | 6.99–8.66 |
+| **B** + real non-web-API tools | 59,582 | **3.52%** | 2.99–4.15 |
+| **C** + synthetic FC schemas *(sensitivity only)* | 78,041 | **1.62%** | 1.27–2.07 |
+
+**179 of the 307 "novel" proposals already existed**, McNemar p = 2.9 × 10⁻⁴⁰. What absorbed them:
+BFCL function schemas 50, scientific-Python 47, Python stdlib 29, agent tool sets 27, CRAFT/CREATOR
+libraries 18, CLI binaries 7, local models 1.
+
+All three pre-registered predictions hold:
+
+| Prediction | Result |
+|---|---|
+| **P1** residual falls well below 7.8% | ✓ 7.78% → 3.52%, non-overlapping CIs |
+| **P2** the code-shaped categories stop dominating | ✓ `code_execution` 25.4% → 11.7%; `computation` 10.0% → 2.2%; `verification_checking` 15.6% → 9.2% |
+| **P3** the corpus effect flattens | ✓ HumanEval 19.0% → 5.2%; corpus spread 0.178 → 0.047 |
+
+**E7b — auditing the flips (the falsification test for E7).** Adding 10,535 entries also adds 10,535
+chances of a *spurious* match, and CLI names are short English words. So every one of the 179 flips
+was re-audited with the same adversarial prompt, showing the judge the neighbours from catalog B
+that caused the flip. **79.3% of flips are confirmed** (CI 72.8–84.6). Confirmation is highest where
+the match is substantive (stdlib 93%, agent tools 93%, BFCL 78%, scientific-Python 72%) and lowest
+exactly where predicted — **CLI 43%** (`vocal_technique_normalizer` → the `normalizer` binary;
+`canon_consistency_checker` → the `timeport` plugin). Crediting only confirmed flips gives an
+**audit-corrected residual of 4.18%** under catalog B, versus 7.78% under A. E7 survives its own
+adversarial check.
+
+Examples of genuine absorptions, which convey the character of the effect better than the rates do:
+
+| Proposal (called "novel" in session 1) | Already exists as |
+|---|---|
+| `compute_xor_subarray_set_bit_counts` | `numpy.bitwise_count` |
+| `clustering_evaluator` | `sklearn.metrics.silhouette_samples` |
+| `cluster_entities` | `sklearn.cluster.DBSCAN` |
+| `python_code_tracer` | `dis.distb` |
+| `check_and_reassemble_split_archive` | `shutil.make_archive` |
+| `initiate_return` | τ-bench `modify_pending_order_payment` |
+
+### 4.8 The audit control arm, at last (E3 completed, session 2)
+
+Session 1's single biggest weakness was that the covered-arm control never ran. A local
+Mistral-Small-24B judge (held out from the proposer pool; batched on 2×A6000, so no rate limit)
+completed both arms on the identical stratified samples.
+
+| Arm | n | Judged "novel" | 95% CI | Coherent |
+|---|---|---|---|---|
+| novel (matcher says unmatched) | 180 | **56.1%** | 48.8–63.2 | 100% |
+| **covered (control)** | 90 | **22.2%** | 14.9–31.8 | 100% |
+
+**The matcher tracks something real:** the arms separate at OR = 4.47, Fisher p = 1.4 × 10⁻⁷. But
+the control also shows the judge produces a **22.2% false-novel rate**, so the raw survival figure
+over-counts. Correcting by `raw × (s − f)/(1 − f)`:
+
+| Catalog | Raw residual | Audit-adjusted |
+|---|---|---|
+| A (base) | 7.78% | **3.39%** |
+| B (+real non-API) | 3.52% | **1.54%** |
+
+**Judges disagree far more than either judge's CI suggests.** On the 132-item overlap, Cohere called
+93.9% novel and Mistral-24B 56.1% — raw agreement 0.636, **Cohen's κ = 0.161**, i.e. barely above
+chance. Both are held-out, both saw identical prompts and identical neighbours. Session 1 reported
+93.9% ± 4; the honest interval is much wider than that, and we now report the adjusted 3.4% as the
+central estimate with the caveat that judge choice moves it by a factor of ~2.
+
+This also resolves the session-1 puzzle about the degenerate Mistral-**7B** judge (0/132 novel,
+κ ≈ 0). Holding family fixed and changing only scale removes the degeneracy completely: the 24B model
+parses 100%, uses both labels, and discriminates arms at p = 10⁻⁷. **Judge capacity, not judge
+family, was the failure.**
+
+### 4.9 H6 — Is the residual any good? (answered: null)
+
+The blind rating (judge sees only the problem and the spec; arms interleaved; never told which is
+which) finally ran, n = 118 of 120 parsed.
+
+| Dimension | Novel | Covered | p (Mann–Whitney) | rank-biserial |
+|---|---|---|---|---|
+| grounded | 4.40 | 4.41 | 0.84 | −0.02 |
+| specific | 4.47 | 4.48 | 0.86 | +0.02 |
+| implementable | 4.40 | 4.34 | 0.50 | +0.07 |
+| useful | 3.88 | 4.12 | 0.25 | −0.12 |
+| would_build | 63% | 64% | 0.96 | −0.01 |
+
+**H6's falsification condition was "novel proposals rated substantially less useful ⇒ residual is
+junk". That does not happen** — but neither is the residual better. Unmatched proposals are
+statistically indistinguishable from matched ones on every dimension. Combined with §4.7, the
+picture is coherent: the residual is not low-quality output, it is *ordinary* output that happened
+to fall outside a particular catalog. The largest (still non-significant) gap is on `useful`, in the
+direction of the covered arm.
+
+**Blind taxonomy of the residual** (n = 120, replacing session 1's by-hand reading):
+
+| Class | Share |
+|---|---|
+| `domain_specialist` — real domain expertise, no callable service | 38.3% |
+| `trivial_primitive` — a few lines of ordinary code | 25.8% |
+| `verification_critique` — checks/audits an artifact | 22.5% |
+| `code_environment` — needs a real sandbox/runtime/toolchain | 10.8% |
+| `data_source` — needs a non-public dataset or feed | 2.5% |
+
+**42% of the residual is judged subsumable by a plain code interpreter**; 58% is judged worth
+building. Session 1's informal two-population reading is confirmed by blind classification, with the
+"nobody should build this" fraction being roughly a quarter to two-fifths depending on where the line
+is drawn.
+
+### 4.10 Figures
 
 | File | Contents |
 |---|---|
@@ -377,6 +553,8 @@ elicited distribution and a catalog — and is, in our view, the part of the met
 | `figures/fig2_convergence_demand.png` | (a) convergence vs permutation null; (b) demand map (breadth × coverage); (c) most under-supplied categories |
 | `figures/fig3_categories_quality.png` | (a) what kind of tool is asked for; (b) which categories are missing from the catalog; (c) adversarial audit |
 | `figures/fig4_funnel_taxonomy.png` | (a) funnel from 3,944 proposals to actionable gaps; (b) abstention by model; (c) ranked buy-list |
+| **`figures/fig5_catalog_composition.png`** | **E7:** (a) residual by catalog condition; (b) corpus effect collapsing; (c) residual by tool type, A vs B; (d) what absorbed the 179 flips |
+| **`figures/fig6_judged_arms.png`** | (a) audit with its control arm, both judges; (b) blind utility ratings, novel vs covered; (c) blind taxonomy of the residual |
 
 ---
 
@@ -389,16 +567,23 @@ elicited distribution and a catalog — and is, in our view, the part of the met
 > already exists and asked for something else, it was *worse* (93.6%).
 
 > *"Will LMs come up with neat ideas we wouldn't have thought of?"* — **Occasionally, and the
-> genuinely neat ones are a minority of a minority.** 7.8% match nothing; 93.9% of a 132-proposal
-> sample survive an adversarial existence check and 100% are coherent specs. But qualitative
-> inspection shows a large share of the residual is one-line code primitives that no one should
-> build. The real neat ideas — sandboxed GUI execution, video-kinematics analysis, evidence-alignment
-> checkers — are there, but you would be sifting for them.
+> genuinely neat ones are a minority of a minority of a minority.** Session 1 put the residual at
+> 7.8% with 93.9% surviving audit. Session 2 shrank that estimate three times over, each time with a
+> control session 1 lacked: counting non-web-API tools removes 179 of the 307 (→ 3.5%, or 4.2% after
+> auditing every flip); the covered-arm control shows 22.2% of "novel" verdicts are judge false
+> positives (→ ~1.5–3.4%); and blind classification finds 42% of what remains is subsumable by a
+> code interpreter. The real neat ideas — sandboxed GUI execution, video-kinematics analysis,
+> evidence-alignment checkers — are still there, and they are still coherent, well-formed and rated
+> exactly as highly as the obvious majority. But you are sifting a 1–4% tail, and **nothing in the
+> elicitation output tells you which items in it are the good ones** — the blind rating found no
+> quality signal separating novel from covered at all.
 
 > *"Can we use this to figure out what tools are worth making?"* — **Not the way the hypothesis
 > imagines, but yes in a weaker, more useful form.** Two mechanisms fail and one works.
-> - **Fails: the novel tail.** Its size is set by your catalog's shape (HumanEval 19% vs ToolQA 1.2%
->   against a web-API catalog), not by real unmet need.
+> - **Fails: the novel tail.** Its size is set by your catalog's shape — demonstrated causally in
+>   §4.7, not merely inferred: holding everything else fixed and adding non-web-API tools cuts the
+>   residual by 58% and collapses the corpus effect from a 0.178 spread to 0.047. And what survives
+>   carries no quality signal (§4.9).
 > - **Fails: cross-model convergence.** Real and enormous (z = 58), but it concentrates on
 >   already-built tools; breadth and coverage are uncorrelated (ρ = 0.15, p = 0.09), so high
 >   convergence does not flag gaps.
@@ -418,7 +603,19 @@ reassuring convergent evidence that ~250–300 concepts is the natural granulari
 
 **Surprises.** (1) The inverted corpus effect (§4.5) — we pre-registered the opposite prediction.
 (2) Gap-forcing made models *less* novel, not more. (3) Qwen3-235B's 80% abstention rate; it is not
-malfunctioning (98% parse validity) — it simply judges that existing tools suffice.
+malfunctioning (98% parse validity) — it simply judges that existing tools suffice. (4) **The
+judge-disagreement result (§4.8).** We expected the control arm to either validate or invalidate the
+93.9% figure. Instead it did something worse: two competent held-out judges, shown identical
+evidence, agreed at κ = 0.16. Novelty adjudication turns out to be far less reproducible than the
+tight CIs in this literature (ours included, in session 1) imply.
+
+**A second methodological finding.** Extending a catalog is not a free improvement — it buys coverage
+and it buys false positives, and the two must be separated. Adding 10,535 tools flipped 179
+proposals, but auditing showed the flips are only 79% genuine, and the failure concentrates exactly
+where the name view is weakest: CLI binaries, whose names are short English words, confirmed at 43%
+against 93% for stdlib. Any future work that grows a reference catalog to shrink a novelty residual
+should audit the flips rather than report the raw delta; we would have overstated E7 by 0.7
+percentage points had we not.
 
 **A methodological finding worth recording.** Our first BM25 calibration set the cutoff to the median
 score a catalog tool gets when queried with its own text. That is a near-self-match, so the cutoff
@@ -431,35 +628,59 @@ in aggregate metrics; per-view firing rates should always be reported.
 
 ## 6. Limitations
 
-1. **The audit's control arm is missing.** The pre-registered covered-arm control (does the judge say
-   "exists" for matched proposals?) did not complete — the judge API throttled to ~1 call/min. So
-   93.9% survival shows matcher–judge agreement, not a controlled precision estimate. **This is the
-   single biggest threat to the H3 result.**
-2. **H6 (blind utility rating) was not run at all**, for the same reason. We therefore cannot say
-   whether unmatched proposals are rated as *useful* as matched ones — only that they are coherent.
-   `src/rate.py` is implemented and ready.
-3. **The systematic taxonomy of the residual was not run.** §4.5's two-population split rests on our
-   own reading of the 307 unmatched proposals, not on a blind classification. It is presented as
-   illustrative qualitative analysis, not a measurement. `src/taxonomy.py` is implemented.
-4. **Catalog composition dominates the novelty metric.** This is the deepest limitation and is itself
-   a finding (§4.5). "Novel" here means "absent from 49K mostly-web-APIs", not "absent from the
-   world". A catalog including code interpreters, MCP filesystem servers and CLI tools would shrink
-   the residual further.
-5. **Near-threshold matches.** 22.5% of covered proposals sit within 0.05 of τ; some (e.g.
+*Limitations 1–3 were session 1's three largest, and are now **resolved**; they are kept here with
+their resolutions so the record of what was and was not controlled stays visible.*
+
+1. ~~**The audit's control arm is missing.**~~ **Resolved (§4.8).** Both arms completed with a local
+   judge. The control shows a 22.2% false-novel rate, and correcting for it drops novelty from 7.8%
+   to 3.4% on the original catalog. What replaces this limitation is a **larger** one: the two judges
+   agree at only κ = 0.16, so the *judge*, not the control, is now the dominant source of uncertainty
+   in every novelty figure in this report.
+2. ~~**H6 (blind utility rating) was not run at all.**~~ **Resolved (§4.9), and answered null:** novel
+   and covered proposals are statistically indistinguishable on all four dimensions. **This is a null,
+   not a demonstration of equivalence.** At n = 118 the minimum difference detectable with 80% power
+   ranges from 0.32 rating points (`specific`, pooled SD 0.61) to 0.57 (`useful`, pooled SD 1.10);
+   the observed differences are 0.01–0.24, all below their respective floors. A real difference of a
+   quarter-point on `useful` — the one dimension that matters most for "worth building" — would not
+   have been detected here.
+3. ~~**The systematic taxonomy was not run.**~~ **Resolved (§4.9).** Blind classification of 120
+   unmatched proposals confirms the informal two-population reading (26% trivial primitives, 42%
+   subsumable by a code interpreter). Single judge, single pass — the class boundaries are not
+   validated against a second annotator.
+4. **Catalog composition dominates the novelty metric.** This was the deepest limitation and is now
+   the study's central *finding* (§4.7). But it does not go away with the extended catalog — it only
+   moves. "Novel" now means "absent from 59,582 web APIs plus Python plus the CLI plus a handful of
+   agent benchmarks", still not "absent from the world". The extended catalog remains
+   **conservative** in three known ways: this container's man pages were stripped so only 735 of ~848
+   PATH binaries could be described (D9); `toollibgen`'s ~470 MB of generated tool libraries were
+   git-LFS stubs and could not be fetched (D12); and the ~11,497 mined agent skills cited in the
+   literature review have no public data dump. Each omission means the true residual is *smaller*
+   than 3.5%, not larger.
+5. **Extending a catalog manufactures false positives as well as coverage.** 20.7% of the 179 flips
+   failed adversarial audit, concentrated in CLI matches (57% failed). We correct for this (4.18%
+   audit-corrected vs 3.52% raw), but the correction rests on the same single judge whose
+   reproducibility limitation 1 flags.
+6. **Conditions B and C are not independent of the proposal set in one respect.** BFCL and τ-bench
+   appear in both the extended catalog and (for τ-bench/ToolQA) the `agentic` problem corpus. A
+   proposal elicited on a τ-bench problem can match a τ-bench tool. This is legitimate — those tools
+   genuinely exist — but it means the `agentic` stratum's already-low residual (1.2% → 0.6%) is the
+   least informative cell in the design.
+7. **Near-threshold matches.** 22.5% of covered proposals sit within 0.05 of τ; some (e.g.
    `quantum_mechanics_calculator` → "Volume of a Sphere", sim 0.78) are semantically related but
    functionally inadequate. Coverage is therefore probably a slight *over*-estimate — which cuts
    against our headline, so the direction is conservative for the "most cases are obvious" claim but
    optimistic for it against the residual.
-6. **Two strata lost to budget.** MMLU-Pro (38% collected) and SWE-bench Verified (0%) were dropped
+8. **Two strata lost to budget.** MMLU-Pro (38% collected) and SWE-bench Verified (0%) were dropped
    for balance. We cannot speak to software-repair tooling.
-7. **Single elicitation sample per (model, problem, condition)** at temperature 0.7. Within-model
+9. **Single elicitation sample per (model, problem, condition)** at temperature 0.7. Within-model
    variance is not separated from between-model variance; the convergence figure mixes both.
-8. **The permutation null uses 200 permuted datasets**, flooring p at ~0.005. Effect sizes (z ≈ 58)
+10. **The permutation null uses 200 permuted datasets**, flooring p at ~0.005. Effect sizes (z ≈ 58)
    make the conclusion robust regardless.
-9. **LLM-as-judge throughout, with no second opinion.** The audit judge is held out from the
-   proposer pool, which removes self-favouring bias but not shared-pretraining bias. The attempted
-   second judge was degenerate (§4.3), so every audit number rests on one model's verdicts.
-10. **No human baseline.** MetaTool's headline contrast is 96% (human) vs 0.9–6.6% (model) on
+11. **LLM-as-judge throughout.** Session 2 obtained the second opinion session 1 lacked, and it
+   *disagreed* (κ = 0.16). Both judges are held out from the proposer pool, which removes
+   self-favouring bias but not shared-pretraining bias, and neither has been validated against
+   ground truth — there is none. We now report novelty as a range across judges rather than a point.
+12. **No human baseline.** MetaTool's headline contrast is 96% (human) vs 0.9–6.6% (model) on
    knowing a tool is absent. We have no human-annotated sample, so we cannot say how a human
    would score the same 307 unmatched proposals — which is precisely the comparison that would
    settle whether the residual contains ideas *we* wouldn't have had.
@@ -470,21 +691,30 @@ in aggregate metrics; per-view firing rates should always be reported.
 
 **Direct answer.** LLMs asked what tool would solve a problem overwhelmingly ask for tools that
 already exist (92.2%), and they do so with striking cross-model consensus (0.90 vs 0.46 null). They
-do occasionally propose genuinely novel, coherent capabilities — 7.8% of proposals match nothing in
-a 49K-tool catalog and 93.9% of those survive adversarial scrutiny — but that residual is dominated
-by the arbitrary shape of the reference catalog, and it contains as many one-line code primitives as
-real ideas. **Elicitation is not, on this evidence, a good discovery instrument for what to build.**
+do occasionally propose genuinely novel, coherent capabilities, but the residual is **much smaller
+than it first appears and shrinks under every control we added**: 7.8% against a web-API catalog,
+3.5% once real non-web-API tools are counted (4.2% after auditing every flip), and ~1.5–3.4% after
+correcting for a 22.2% judge false-positive rate — of which a further 42% is subsumable by a plain
+code interpreter. What survives is coherent and well-formed, but a blind judge cannot tell it apart
+from the obvious majority on any quality dimension. **Elicitation is not, on this evidence, a good
+discovery instrument for what to build**, and the two sessions together show why in a way one
+session could not: the "novel" signal was measuring the reference catalog, and manipulating the
+catalog while holding everything else fixed makes most of it disappear (McNemar p = 2.9 × 10⁻⁴⁰).
 Its useful product is the demand-vs-supply ratio: it reliably shows which *categories* of capability
 are over- and under-served, at a cost of a few dollars and no engineering.
 
 **Recommended follow-ups, in priority order.**
-1. **Finish the two missing controls** — the covered-arm audit and the blind utility rating. Both
-   are implemented; they need only an unthrottled judge. These would convert H3 from "agreement" to
-   "precision" and settle whether the residual is useful or merely unmatched.
-2. **Re-run against a catalog that includes non-API tools** (code interpreter, MCP filesystem/shell
-   servers, CLI utilities, the 11,497 mined agent skills). Our strongest prediction is that the
-   residual collapses well below 7.8% and the corpus effect in §4.5 largely disappears. That is a
-   sharp, falsifiable test of the catalog-composition explanation.
+1. **Establish how reproducible novelty adjudication is at all.** This is now the binding constraint,
+   and it displaced the controls that motivated session 2. Two competent held-out judges agreed at
+   κ = 0.16 on identical evidence. Before any further work on residual size, run ≥5 judges across
+   families plus a human-annotated subsample on the same items and report the *spread*. If judges
+   cannot be brought into agreement, "novel tool" is not a measurable construct at this granularity
+   and the field's point estimates (ours included) are over-precise.
+2. **Push the catalog further and see where the residual asymptotes.** Session 2 stopped at 59,582
+   tools and was conservative in three documented ways (no man pages, `toollibgen` behind git-LFS, no
+   public agent-skill dump). Fetching those would sharpen the estimate; more importantly, plotting
+   residual against catalog size and composition would show whether it converges to a stable floor —
+   the number that would actually deserve to be called "unmet need" — or keeps falling.
 3. **Validate the demand-vs-supply signal prospectively**: does elevated elicited demand in a
    category predict subsequent real-world tool creation in MCP registries or skill marketplaces?
    That would turn §4.6 from a description into a forecast.
@@ -493,9 +723,14 @@ are over- and under-served, at a cost of a few dollars and no engineering.
    and reliability.
 
 **Open question raised.** Every mechanism that failed here failed the same way: it measured the
-*reference catalog* rather than the *world*. Whether "what tools are worth building" can be
-estimated at all without a ground-truth inventory of what exists — which nobody has — is the real
-obstacle, and it is a data problem before it is a modelling problem.
+*reference catalog* rather than the *world*. Session 2 turned that from a suspicion into a
+measurement — and in doing so replaced it with a harder question. We can now say how much of the
+"novel" signal a bigger catalog removes (58%) and how much a control arm removes (a further ~56% of
+what is left). What we cannot say is what the *right* catalog is, because no ground-truth inventory
+of existing tools exists; and the two judges we asked to substitute for one disagreed at κ = 0.16.
+So "what tools are worth building" remains estimable only relative to an inventory nobody has, by an
+adjudication procedure that does not yet reproduce. It is a data problem and a measurement problem
+before it is a modelling problem.
 
 ---
 
@@ -508,12 +743,17 @@ RefTool (2505.21413) · Inside the Skill Market (2607.09065) · SoK: Agentic Ski
 MCP Tool Descriptions Are Smelly! (2602.14878) · MCPToolBench++ (2508.07575) ·
 To Call or Not to Call (2605.00737). Full synthesis: `literature_review.md`.
 
-**Data.** WildChat-1M · WildBench v2 · ToolQA · τ-bench · GSM8K · MATH-500 · HumanEval ·
-ToolEnv2404/StableToolBench · Gorilla APIBench · MCPToolBench++.
+**Data.** *Problems:* WildChat-1M · WildBench v2 · ToolQA · τ-bench · GSM8K · MATH-500 · HumanEval.
+*Base catalog:* ToolEnv2404/StableToolBench · Gorilla APIBench · MCPToolBench++.
+*Extended catalog (session 2):* Python 3 standard library · NumPy/pandas/SciPy/scikit-learn/SymPy/
+NetworkX/Pillow/Matplotlib · installed PATH binaries · BFCL v3 · τ-bench · ToolQA · MetaTool plugin
+set · CRAFT · CREATOR · HuggingGPT/TaskBench/EasyTool · (sensitivity arm) ToolACE · Hermes
+Function-Calling.
 
 **Models.** GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro, Qwen3-235B-A22B, Kimi-K2-0905,
-DeepSeek-V3.1, Llama-4-Maverick (proposers, via OpenRouter); Cohere command-a-plus-05-2026
-(held-out judge); Qwen3-Embedding-0.6B (retrieval).
+DeepSeek-V3.1, Llama-4-Maverick (proposers, via OpenRouter); Cohere command-a-plus-05-2026 and
+Mistral-Small-24B-Instruct-2501 (held-out judges, session 1 and 2 respectively);
+Mistral-7B-Instruct-v0.3 (judge that failed, reported in §4.3); Qwen3-Embedding-0.6B (retrieval).
 
 **Tools.** PyTorch 2.13, transformers 5.14, sentence-transformers 5.6, scikit-learn, SciPy 1.18,
 NumPy, matplotlib, rank_bm25 (as a correctness reference for our vectorised BM25).

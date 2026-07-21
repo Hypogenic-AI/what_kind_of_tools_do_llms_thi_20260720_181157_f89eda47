@@ -255,3 +255,79 @@ with CIs; (2) shows convergence is above the permutation null *and* dissociable 
 **null** (residual is junk, convergence uninformative) is also a success: it would be direct
 evidence against using elicitation as a build-prioritisation instrument, which is currently an
 untested but intuitively appealing idea.
+
+---
+
+# Session 2 (2026-07-21) — Pre-registration addendum
+
+Session 1 ended with three arms unfinished and one explanation untested. Both hosted API budgets
+are now **exhausted** (OpenRouter: "Key limit exceeded (total limit)"; OpenAI: `insufficient_quota`),
+so no new elicitation is possible and the proposal set is frozen at the 3,944 specs collected in
+session 1. Everything below is therefore either (a) a re-analysis of frozen proposals against a new
+catalog, or (b) a judged arm re-run on local GPU. **These predictions were written before the
+experiments were run**, and are restatements of REPORT §7 follow-ups #1 and #2.
+
+## H7 (new) — The novel residual measures catalog composition, not unmet need
+
+Session 1's central negative result was an *inference from a pattern*: novelty concentrated in
+`code_execution` (25.4%) and was zero for `web_browsing`, and the reference catalog is 96.6%
+RapidAPI endpoints. That is an explanation, not a test. E7 manipulates exactly the variable the
+explanation names, holding proposals, encoder, retrieval views, union rule and τ fixed.
+
+| Condition | Catalog | Rationale |
+|---|---|---|
+| **A** | 49,047 — RapidAPI/ToolEnv + Gorilla APIBench + MCPToolBench++ | the session-1 catalog; also a reproducibility check |
+| **B** | A + 10,535 real non-web-API tools | Python stdlib, scientific-Python API, installed CLI binaries, BFCL function schemas, τ-bench, ToolQA, MetaTool plugins, CRAFT/CREATOR generated libraries, HuggingGPT local models |
+| **C** | B + 18,459 ToolACE/Hermes schemas | sensitivity arm only — these are LLM-*synthesised* schemas with no implementation, the same circularity that got API-Bank excluded in session 1 (D4) |
+
+**Pre-registered predictions.** P1: pooled residual falls well below 7.8% under B.
+P2: the residual stops concentrating in `code_execution` / `verification_checking`.
+P3: the corpus effect flattens — HumanEval, highest under A at 19.0%, falls most.
+**Falsified if** the residual barely moves, which would mean the residual is a real capability gap
+and the session-1 explanation is wrong.
+
+Only the BM25 cutoff is recalibrated per condition (BM25 scores depend on corpus IDF and average
+document length, so a fixed numeric cutoff is not comparable across catalogs of different size);
+it is recalibrated by the identical Youden-J procedure on the identical labelled pairs. τ is
+asserted equal to the stored session-1 value.
+
+## E3-control, E6, taxonomy — completed with a local judge
+
+Judge: **Mistral-Small-24B-Instruct-2501**, run locally on 2×A6000. Still held out (Mistral is not
+one of the seven proposer families). Deliberately the *same family* as the failed Mistral-7B judge,
+holding family fixed and changing only scale, to test whether that judge's degeneracy
+(novel-rate 0/132, κ≈0) was a capacity failure. Prompts are imported verbatim from `audit.py`,
+`rate.py`, `taxonomy.py`; only the transport changes (batched local generation instead of one
+hosted request per item). Reliability is measured three ways before anything is claimed:
+item-level agreement with the hosted Cohere judge on the 132-item overlap (raw + Cohen's κ),
+arm discrimination (Fisher exact, novel vs covered), and a non-degeneracy floor.
+
+**The covered arm is the control session 1 never ran.** With a control false-novel rate *f* and a
+novel-arm survival *s*, the corrected residual is `raw × (s − f) / (1 − f)` — the correction the
+primary analysis explicitly could not compute.
+
+## Deviations recorded in session 2
+
+**D9 — CLI tools harvested via `--help`, not `man`.** This container is a minimised Ubuntu image
+with man-db and every man page removed (`find /usr/share/man -type f` → 0). `load_cli()` falls back
+to `<cmd> --help`, keyed on output length rather than exit status (many tools print usage and exit
+non-zero). Yields 735 of ~848 PATH executables. The 113 that print nothing are simply absent, so
+the extended catalog *under*-represents CLI tooling — conservative w.r.t. P1.
+
+**D10 — Two recon-identified sources rejected after inspection.** A first version of
+`build_catalog_ext.py` recursively harvested any `{name, description}` pair under
+`code/jarvis-hugginggpt` and `code/toolqa`, yielding 8,673 entries. Inspection showed these were
+RapidAPI *parameter* fields, not tools ("tcin — The value of tcin field returned in
+.../products/v2/list"). Indexing them would have padded the catalog with junk that arbitrary
+proposals could match on, manufacturing exactly the coverage increase E7 is meant to test for.
+Replaced with targeted parsers (HuggingGPT's `p0_models.jsonl` model pool, ToolQA's policy prompt).
+Likewise `turtle` was dropped from the stdlib module list — 121 short motion-verb names
+(`forward`, `circle`) that no problem in the corpus calls for.
+
+**D11 — ToolACE/Hermes kept out of the primary comparison.** Recon confirmed ToolACE's schemas are
+LLM-synthesised *from RapidAPI seeds* and are largely redundant with ToolEnv. They enter only as
+condition C.
+
+**D12 — `toollibgen`'s tool libraries were unavailable.** `code/toollibgen/src/sample_hash/*.json`
+are git-LFS pointer stubs (~470 MB unfetched). This is the single richest non-web tool library that
+could have been added; its absence again makes B conservative.

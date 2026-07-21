@@ -14,6 +14,18 @@ Stage order and why:
   7. rate              E6: blind two-judge utility rating
   8. converge          E4/E5: convergence vs permutation null + demand map
   9. analyze           statistics, multiple-comparison correction, figures
+
+Session-2 stages (stages 10-14). These need NO API keys -- they re-analyse the frozen proposal set
+and judge locally on GPU -- so they reproduce exactly on any CUDA machine:
+ 10. build_catalog_ext  28,994 non-web-API tools (stdlib, pydata, CLI, BFCL, tau-bench, ToolQA,
+                        MetaTool, CRAFT/CREATOR, local models, + synthetic-FC sensitivity arm)
+ 11. match_ext          E7: re-match every proposal under catalogs A / B / C
+ 12. judge_local        Mistral-Small-24B: audit BOTH arms, blind rating, residual taxonomy
+ 13. audit_flips        E7b: adversarially audit every novel->covered flip
+ 14. analyze_e7         session-2 statistics + fig5/fig6
+
+Run the second session on its own with:
+    python src/run_all.py build_catalog_ext match_ext judge_local audit_flips analyze_e7
 """
 import os
 import subprocess
@@ -21,11 +33,14 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# `rate` and `taxonomy` are in the optional tail: they are implemented but were not run in the
-# reported study because the judge API throttled (see REPORT.md section 6). They are safe to run and
-# analyze.py picks their outputs up automatically if results/ratings.json / taxonomy.json exist.
+# `rate` and `taxonomy` invoke the HOSTED judge and were never completed (it throttled; see REPORT
+# section 6). Their session-2 equivalents run inside `judge_local`, which reuses their exact prompts
+# over a local model. They are kept in the list because they work given an unthrottled key, and
+# analyze.py picks up results/ratings.json / taxonomy.json automatically if they ever produce them.
 STAGES = ["build_data", "embed", "retrieve_context", "elicit", "match",
-          "audit", "converge", "rate", "taxonomy", "analyze"]
+          "audit", "converge", "rate", "taxonomy", "analyze",
+          # --- session 2: no API keys required ---
+          "build_catalog_ext", "match_ext", "judge_local", "audit_flips", "analyze_e7"]
 
 ENV = dict(os.environ)
 ENV.setdefault("HF_HOME", os.path.join(ROOT, ".cache/hf"))

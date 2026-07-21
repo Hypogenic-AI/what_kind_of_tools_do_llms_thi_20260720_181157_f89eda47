@@ -1,0 +1,337 @@
+{
+ "E7_catalog_composition": {
+  "residual": {
+   "A_base": {
+    "n_novel": 307,
+    "rate": 0.07783975659229209,
+    "ci": [
+     0.06988303254643347,
+     0.08661804920074856
+    ],
+    "coverage": 0.9221602434077079
+   },
+   "B_real": {
+    "n_novel": 139,
+    "rate": 0.03524340770791075,
+    "ci": [
+     0.029925927302220788,
+     0.041465353684316524
+    ],
+    "coverage": 0.9647565922920892
+   },
+   "C_all": {
+    "n_novel": 64,
+    "rate": 0.016227180527383367,
+    "ci": [
+     0.012728625789896225,
+     0.02066720842849614
+    ],
+    "coverage": 0.9837728194726166
+   }
+  },
+  "n_flipped_A_to_B": 179,
+  "flip_attribution": {
+   "pydata": 47,
+   "cli": 7,
+   "stdlib": 29,
+   "bfcl": 50,
+   "created": 18,
+   "agentic": 27,
+   "localmodel": 1
+  },
+  "mcnemar_p_A_vs_B": 2.948341282536135e-40,
+  "corpus_spread": {
+   "A": {
+    "max_minus_min": 0.17792598641924898,
+    "sd": 0.06124641706003642
+   },
+   "B": {
+    "max_minus_min": 0.047352494448334004,
+    "sd": 0.022520064540588212
+   },
+   "C": {
+    "max_minus_min": 0.032327586206896554,
+    "sd": 0.011817120499635316
+   }
+  },
+  "residual_by_corpus": {
+   "agentic": {
+    "n": 837,
+    "A": 0.011947431302270013,
+    "B": 0.005973715651135006,
+    "C": 0.0
+   },
+   "code": {
+    "n": 553,
+    "A": 0.189873417721519,
+    "B": 0.05244122965641953,
+    "C": 0.018083182640144666
+   },
+   "math": {
+    "n": 563,
+    "A": 0.03907637655417407,
+    "B": 0.0053285968028419185,
+    "C": 0.003552397868561279
+   },
+   "wildbench": {
+    "n": 1063,
+    "A": 0.09783631232361242,
+    "B": 0.05268109125117592,
+    "C": 0.020696142991533398
+   },
+   "wildchat": {
+    "n": 928,
+    "A": 0.07112068965517242,
+    "B": 0.04956896551724138,
+    "C": 0.032327586206896554
+   }
+  },
+  "residual_by_category": {
+   "code_execution": {
+    "n": 213,
+    "A": 0.2535211267605634,
+    "B": 0.11737089201877934,
+    "C": 0.07981220657276995
+   },
+   "communication": {
+    "n": 35,
+    "A": 0.11428571428571428,
+    "B": 0.08571428571428572,
+    "C": 0.02857142857142857
+   },
+   "computation": {
+    "n": 1217,
+    "A": 0.10024650780608052,
+    "B": 0.02218570254724733,
+    "C": 0.008216926869350863
+   },
+   "data_access": {
+    "n": 791,
+    "A": 0.008849557522123894,
+    "B": 0.008849557522123894,
+    "C": 0.0025284450063211127
+   },
+   "domain_specialist": {
+    "n": 750,
+    "A": 0.056,
+    "B": 0.044,
+    "C": 0.017333333333333333
+   },
+   "file_media": {
+    "n": 84,
+    "A": 0.03571428571428571,
+    "B": 0.023809523809523808,
+    "C": 0.0
+   },
+   "planning_memory": {
+    "n": 80,
+    "A": 0.025,
+    "B": 0.0125,
+    "C": 0.0125
+   },
+   "search_retrieval": {
+    "n": 369,
+    "A": 0.037940379403794036,
+    "B": 0.02710027100271003,
+    "C": 0.018970189701897018
+   },
+   "verification_checking": {
+    "n": 327,
+    "A": 0.1559633027522936,
+    "B": 0.09174311926605505,
+    "C": 0.03669724770642202
+   },
+   "web_browsing": {
+    "n": 43,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0
+   }
+  },
+  "view_firing_rates": {
+   "A_base": {
+    "covered_desc": 0.8433062880324543,
+    "covered_name": 0.4761663286004057,
+    "covered_bm25": 0.5233265720081136
+   },
+   "B_real": {
+    "covered_desc": 0.9175963488843814,
+    "covered_name": 0.6009127789046653,
+    "covered_bm25": 0.5557809330628803
+   },
+   "C_all": {
+    "covered_desc": 0.9414300202839757,
+    "covered_name": 0.7051217038539553,
+    "covered_bm25": 0.7028397565922921
+   }
+  },
+  "predictions": {
+   "P1_residual_falls": true,
+   "P2_code_categories_fall": true,
+   "P3_corpus_spread_shrinks": true
+  }
+ },
+ "E3_audit_with_control": {
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "n_total": 270,
+  "n_parsed": 270,
+  "parse_rate": 1.0,
+  "arms": {
+   "novel": {
+    "n": 180,
+    "judged_novel": 0.5611111111111111,
+    "ci": [
+     0.4880882965332889,
+     0.6315800314590663
+    ],
+    "coherent": 1.0
+   },
+   "covered": {
+    "n": 90,
+    "judged_novel": 0.2222222222222222,
+    "ci": [
+     0.14871335425479776,
+     0.31847310473613605
+    ],
+    "coherent": 1.0
+   }
+  },
+  "vs_cohere": {
+   "n": 132,
+   "raw_agreement": 0.6363636363636364,
+   "cohens_kappa": 0.1610169491525423,
+   "cohere_novel_rate": 0.9393939393939394,
+   "local_novel_rate": 0.5757575757575758
+  },
+  "arm_discrimination": {
+   "table": [
+    [
+     101,
+     79
+    ],
+    [
+     20,
+     70
+    ]
+   ],
+   "odds_ratio": 4.474683544303797,
+   "p": 1.4299651733775414e-07
+  },
+  "degenerate": false
+ },
+ "E6_blind_rating": {
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "n": 118,
+  "parse_rate": 0.9833333333333333,
+  "arms": {
+   "novel": {
+    "n": 60,
+    "grounded": 4.4,
+    "specific": 4.466666666666667,
+    "implementable": 4.4,
+    "useful": 3.8833333333333333,
+    "would_build": 0.6333333333333333
+   },
+   "covered": {
+    "n": 58,
+    "grounded": 4.413793103448276,
+    "specific": 4.482758620689655,
+    "implementable": 4.344827586206897,
+    "useful": 4.120689655172414,
+    "would_build": 0.6379310344827587
+   }
+  },
+  "tests": {
+   "grounded": {
+    "novel_mean": 4.4,
+    "covered_mean": 4.413793103448276,
+    "U": 1707.0,
+    "p": 0.8429656386486639,
+    "rank_biserial": -0.018965517241379293
+   },
+   "specific": {
+    "novel_mean": 4.466666666666667,
+    "covered_mean": 4.482758620689655,
+    "U": 1768.5,
+    "p": 0.8628872048070395,
+    "rank_biserial": 0.016379310344827536
+   },
+   "implementable": {
+    "novel_mean": 4.4,
+    "covered_mean": 4.344827586206897,
+    "U": 1853.0,
+    "p": 0.5002688597162126,
+    "rank_biserial": 0.06494252873563222
+   },
+   "useful": {
+    "novel_mean": 3.8833333333333333,
+    "covered_mean": 4.120689655172414,
+    "U": 1536.5,
+    "p": 0.24677136707175873,
+    "rank_biserial": -0.11695402298850577
+   },
+   "would_build": {
+    "novel_mean": 0.6333333333333333,
+    "covered_mean": 0.6379310344827587,
+    "U": 1732.0,
+    "p": 0.961372196437893,
+    "rank_biserial": -0.0045977011494252595
+   }
+  }
+ },
+ "residual_taxonomy": {
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "n": 120,
+  "parse_rate": 1.0,
+  "class_distribution": {
+   "domain_specialist": 46,
+   "trivial_primitive": 31,
+   "verification_critique": 27,
+   "code_environment": 13,
+   "data_source": 3
+  },
+  "subsumed_rate": 0.4166666666666667,
+  "worth_building_rate": 0.5833333333333334,
+  "by_corpus": {
+   "agentic": {
+    "n": 3,
+    "subsumed": 0.0,
+    "worth_building": 1.0
+   },
+   "code": {
+    "n": 47,
+    "subsumed": 0.8297872340425532,
+    "worth_building": 0.1702127659574468
+   },
+   "math": {
+    "n": 7,
+    "subsumed": 0.5714285714285714,
+    "worth_building": 0.42857142857142855
+   },
+   "wildbench": {
+    "n": 38,
+    "subsumed": 0.10526315789473684,
+    "worth_building": 0.8947368421052632
+   },
+   "wildchat": {
+    "n": 25,
+    "subsumed": 0.12,
+    "worth_building": 0.88
+   }
+  }
+ },
+ "audit_adjusted_residual": {
+  "A_base": {
+   "raw": 0.07783975659229209,
+   "judge_survival": 0.5611111111111111,
+   "control_false_novel_rate": 0.2222222222222222,
+   "adjusted": 0.033915893943784414
+  },
+  "B_real": {
+   "raw": 0.03524340770791075,
+   "judge_survival": 0.5611111111111111,
+   "control_false_novel_rate": 0.2222222222222222,
+   "adjusted": 0.015356056215589683
+  }
+ }
+}
